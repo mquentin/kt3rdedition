@@ -189,6 +189,11 @@
     .eq p { font-size: 11px; color: var(--dim); line-height: 1.5; padding-left: 10px; }
     .eq p b { color: var(--text); }
 
+    /* ── WEAPON RULES GLOSSARY ── */
+    .wr-glossary { column-count: 3; column-gap: 14px; }
+    .wr-def { break-inside: avoid; margin-bottom: 5px; font-size: 10.5px; color: var(--dim); line-height: 1.4; }
+    .wr-def b { color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
+
     footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; border-top: 1px solid var(--border); letter-spacing: 1px; }
 
     /* ── PRINT ── */
@@ -205,7 +210,7 @@
       .tag { font-size: 6px; padding: 1px 3px; }
 
       .page { padding: 3px 0 0; max-width: 100%; }
-      .section { margin-bottom: 3px; }
+      .section { margin-bottom: 2px; }
 
       .info-band { display: grid; grid-template-columns: 1fr 2.2fr 1.6fr 1.6fr; gap: 3px; margin-bottom: 3px; align-items: start; }
       .top-row, .ploys-section, .ploys-row { display: contents; }
@@ -216,9 +221,9 @@
       .box-body .comp-note { font-size: 5.3px; }
       .rule-cell { padding: 2px 5px; }
       .rule-name { font-size: 6px; margin-bottom: 1px; }
-      .rule-cell p { font-size: 5.3px; line-height: 1.05; padding-left: 5px; margin-bottom: 1px; }
+      .rule-cell p { font-size: 5.3px; line-height: 1.02; padding-left: 5px; margin-bottom: 1px; }
       .rule-cell ul { margin-left: 5px; }
-      .rule-cell ul li { font-size: 5.3px; line-height: 1.05; }
+      .rule-cell ul li { font-size: 5.3px; line-height: 1.02; }
       .sec-title { font-size: 6px; margin-bottom: 1px; padding-bottom: 1px; }
       .rules-grid { grid-template-columns: 1fr; }
 
@@ -226,9 +231,9 @@
       .ploy-list { display: flex; flex-direction: column; gap: 1px; }
       .ploy-item { padding: 2px 4px 2px 5px; border-left-width: 2px; }
       .ploy-name { font-size: 6px; margin-bottom: 1px; }
-      .ploy-text p { font-size: 5.3px; line-height: 1.05; padding-left: 4px; margin-bottom: 1px; }
+      .ploy-text p { font-size: 5.3px; line-height: 1.02; padding-left: 4px; margin-bottom: 1px; }
       .ploy-text ul { margin-left: 4px; }
-      .ploy-text ul li { font-size: 5.3px; line-height: 1.05; }
+      .ploy-text ul li { font-size: 5.3px; line-height: 1.02; }
 
       /* 4-col grid; the ability-heavy leader spans 2 rows in col 1 so the three
          medium cards define row 1's height and the rest pack around it, instead
@@ -249,19 +254,24 @@
       .abilities { padding: 2px 4px; gap: 1px; }
       .ab-head { margin-bottom: 1px; }
       .ab-name { font-size: 6px; }
-      .ab p { font-size: 5.3px; line-height: 1.05; padding-left: 4px; margin-bottom: 0.5px; }
+      .ab p { font-size: 5.3px; line-height: 1.02; padding-left: 4px; margin-bottom: 0.5px; }
       .ab ul { margin-left: 4px; }
-      .ab ul li { font-size: 5.3px; line-height: 1.05; }
+      .ab ul li { font-size: 5.3px; line-height: 1.02; }
       .ab-cost, .ab-tag { font-size: 5.3px; padding: 0 2px; }
 
       .equip-grid { grid-template-columns: repeat(4, 1fr); }
-      .eq { padding: 2px 4px; border-top-width: 2px; }
-      .eq-name { font-size: 6px; margin-bottom: 1px; }
-      .eq p { font-size: 5.4px; line-height: 1.08; }
+      .eq { padding: 1px 4px; border-top-width: 2px; }
+      .eq-name { font-size: 5.6px; margin-bottom: 1px; }
+      .eq p { font-size: 5px; line-height: 1.02; }
+
+      .weapon-rules { margin-bottom: 1px; }
+      .wr-glossary { column-count: 5; column-gap: 5px; }
+      .wr-def { font-size: 4.4px; line-height: 1.0; margin-bottom: 1px; }
 
       footer { padding: 2px; font-size: 6px; }
 
       .op { break-inside: avoid; }
+      .wr-def { break-inside: avoid; }
       .ploy-item { break-inside: avoid; }
       .eq { break-inside: avoid; }
       .rule-cell { break-inside: avoid; }
@@ -619,9 +629,29 @@
     </div>
   </div>
 
+  <!-- Weapon rules glossary: only rules used by this team, whether in a weapon
+       profile's Règles column or referenced in a ploy / aptitude / faction rule.
+       (Précision from the faction rule; Inexorable from the Amplification ploy.) -->
+  <div class="section weapon-rules">
+    <div class="sec-title">Règles des Armes</div>
+    <div class="wr-glossary">
+      <p class="wr-def"><b>Choc</b> — La première fois de chaque séquence que vous frappez avec une réussite critique, vous défaussez en plus une des réussites normales non résolues de votre adversaire (ou une réussite critique s'il n'y a pas de réussite normale).</p>
+      <p class="wr-def"><b>Déflagration x</b> — La cible que vous avez sélectionnée est la cible principale. Après avoir tiré sur la cible principale, tirez avec cette arme contre chaque cible secondaire, dans l'ordre de votre choix (résolvez chaque séquence séparément). Les cibles secondaires sont les autres agents à x de la cible principale et visibles d'elle, ex : Déflagration 2" (ce sont toutes des cibles éligibles, même avec un ordre de Dissimulation). Les cibles secondaires sont à couvert et masquées si la cible principale l'est aussi.</p>
+      <p class="wr-def"><b>Étourdissante</b> — Si vous conservez au moins une réussite critique, soustrayez 1 à la caractéristique de LPA de l'agent contre lequel cette arme est utilisée jusqu'à la fin de sa prochaine activation.</p>
+      <p class="wr-def"><b>Fatale</b> — Si vous ne conservez aucune réussite critique, vous pouvez changer une de vos réussites normales en réussite critique. Les règles d'armes Dévastatrice et Perforante Critiques s'appliquent toujours, mais pas Vengeresse et Fracassante.</p>
+      <p class="wr-def"><b>Inexorable</b> — Vous pouvez relancer n'importe lesquels de vos dés d'attaque d'un résultat donné (par exemple, les résultats de 2).</p>
+      <p class="wr-def"><b>Létale x+</b> — Vos réussites dont le résultat est supérieur ou égal à x sont des réussites critiques, ex : Létal 5+.</p>
+      <p class="wr-def"><b>Perforante x</b> — Le défenseur prend x dés de défense en moins, ex : Perforante 1. Si la règle est Perforante Critique x, elle ne s'applique que si vous conservez au moins une réussite critique.</p>
+      <p class="wr-def"><b>Portée x</b> — Seuls les agents à la distance x de l'agent actif peuvent être des cibles éligibles, par exemple Portée 9".</p>
+      <p class="wr-def"><b>Précision x</b> — Vous pouvez conserver jusqu'à x dés d'attaque comme réussites normales sans les jeter.</p>
+      <p class="wr-def"><b>Torrent x</b> — Choisissez normalement une cible éligible en tant que cible principale, puis choisissez n'importe quel nombre d'autres cibles éligibles à x de la première en tant que cibles secondaires, mais hors de portée de contrôle de tout agent ami, ex : Torrent 2". Tirez avec cette arme contre toutes ces cibles, dans l'ordre de votre choix (résolvez chaque séquence séparément).</p>
+      <p class="wr-def"><b>Traqueuse</b> — Quand vous choisissez une cible éligible, les agents ne peuvent pas utiliser le terrain comme couvert. Si la règle est Traqueuse Légère, les agents ne peuvent pas utiliser le terrain Léger comme couvert. Même si cela permet de cibler ces agents (à condition qu'ils soient visibles), cela ne leur retire pas leur sauvegarde de couvert (s'ils en ont une).</p>
+    </div>
+  </div>
+
 </div>
 
-<footer>Cercle Canoptek · Kill Team 2024 · Source : kt.wargamebuilder.com/fr/killteam/view/71</footer>
+<footer>Cercle Canoptek · Kill Team 2024 · Source : kt.wargamebuilder.com/fr/killteam/view/71 · Règles des armes : Règles Abrégées de Kill Team (warhammer-community.com)</footer>
 
 </body>
 </html>

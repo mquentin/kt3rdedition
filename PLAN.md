@@ -59,8 +59,11 @@ Operatives grid (auto-fill, ~340px min per card)
 Équipement de Faction (auto-fill grid)
   └── One cell per item
 
+Règles des Armes (weapon rules glossary — COMPULSORY, multi-column)
+  └── One short entry per weapon rule used by this team (weapon profiles OR other rules text)
+
 Footer
-  └── Source URL (e.g. "Source : kt.wargamebuilder.com/fr/killteam/view/56")
+  └── Source URL + weapon-rules source (e.g. "Source : kt.wargamebuilder.com/fr/killteam/view/56 · Règles des armes : Règles Abrégées de Kill Team (warhammer-community.com)")
 ```
 
 ### Operative card structure (top to bottom)
@@ -77,6 +80,16 @@ Abilities (if any): Name [cost] [Psychique tag] + indented description
 ```
 [PC pip column] | [Name + indented description]
 ```
+
+### Weapon rules glossary — COMPULSORY
+
+Every sheet **must** include a small French weapon-rules explainer ("RÈGLES DES ARMES") near the footer — a short glossary defining rules such as Brutale, Perforante x, Choc, Déflagration x, Fatale, Portée x, etc.
+
+- **Source (verbatim):** copy the definitions word-for-word from the "RÈGLES DES ARMES" section of the latest **Règles Abrégées de Kill Team** (Kill Team Lite Rules), downloaded from https://www.warhammer-community.com/en-gb/downloads/kill-team/ (use the French `..._kt_lite_rules_...pdf`, e.g. https://assets.warhammer-community.com/fre_jul25_kt_lite_rules-nbkiv4eyi5-7p2ihqalg2.pdf — always check the downloads page for a newer edition first).
+- **Only include rules actually used:** add a glossary entry **only** for a weapon rule that appears either in the *Règles* column of at least one weapon profile, **or** in any other rules text for this team (Subterfuges / ploys, agent aptitudes & actions, or the main faction rule). Do **not** dump the full rules list. A parameterised rule keeps its `x` form (e.g. `Perforante x`, `Létale x+`) and the single official entry that already covers its variants (e.g. the `Perforante x` entry covers *Perforante Critiques x*).
+- **Exclude:** any weapon rule not referenced anywhere for this team, and bespoke weapon abilities marked with `*` and defined on the operative's own card (e.g. *Bannissement Dimensionnel*). Beware of an ability that merely shares a rule's name rather than referencing the rule (e.g. the *Vermine Inexorable* aptitude is not a reference to the *Inexorable* weapon rule).
+- **Layout:** render as a multi-column block (`column-count`) with the rule name bold; keep it very compact in print (~4.4–5px) — this section is added last, so re-verify the one-page constraint (Step 7) after adding it.
+- **Footer:** cite the weapon-rules source alongside the kill team source URL.
 
 ---
 
