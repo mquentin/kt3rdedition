@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cercle Canoptek — Kill Team</title>
+  <style>
+    :root {
+      --bg:       #f4f2ee;
+      --bg2:      #ffffff;
+      --bg3:      #eeece8;
+      --border:   #d4d0cb;
+      --text:     #1c1a16;
+      --dim:      #6a6258;
+      --accent:   #2e1a5e;
+      --accent2:  #5c3a96;
+      --blue:     #1a3464;
+      --blue-bg:  #e6ecf6;
+      --blue-bdr: #9ab0d8;
+      --red:      #6e1a1a;
+      --red-bg:   #f6e6e6;
+      --red-bdr:  #d89a9a;
+      --gold:     #6a4e08;
+      --gold-bg:  #fdf4dc;
+      --gold-bdr: #c8a020;
+      --melee:    #7a2020;
+      --ranged:   #1a3a6a;
+      --green:    #1a4a2a;
+      --green-bg: #e6f4ea;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 3px solid var(--accent2);
+    }
+    header h1 { font-size: 22px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; line-height: 1; }
+    .header-sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6; margin-top: 2px; }
+    .header-tags { margin-left: auto; display: flex; gap: 5px; flex-wrap: wrap; }
+    .tag { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; background: rgba(255,255,255,0.1); color: #fff; padding: 2px 7px; border: 1px solid rgba(255,255,255,0.2); }
+
+    /* ── PAGE ── */
+    .page { max-width: 1400px; margin: 0 auto; padding: 14px 14px 40px; }
+
+    /* ── SECTION TITLE ── */
+    .sec-title {
+      font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); border-bottom: 2px solid var(--accent);
+      padding-bottom: 3px; margin-bottom: 8px;
+    }
+    .section { margin-bottom: 14px; }
+
+    /* ── TOP ROW: Composition + Faction Rules ── */
+    .top-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 750px) { .top-row { grid-template-columns: 1fr; } }
+
+    .box { background: var(--bg2); border: 1px solid var(--border); }
+    .box-title {
+      font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--dim); background: var(--bg3); border-bottom: 1px solid var(--border);
+      padding: 5px 10px;
+    }
+    .box-body { padding: 9px 10px; font-size: 11.5px; line-height: 1.55; }
+    .box-body b { color: var(--accent); }
+    .box-body .comp-opt { color: var(--dim); font-size: 11px; padding-left: 12px; display: block; }
+    .box-body .comp-note { color: var(--dim); font-size: 10.5px; font-style: italic; }
+
+    .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+    .rule-cell { background: var(--bg2); padding: 9px 10px; }
+    .rule-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .rule-cell p { font-size: 11px; color: var(--text); line-height: 1.5; padding-left: 10px; margin-bottom: 4px; }
+    .rule-cell p:last-child { margin-bottom: 0; }
+    .rule-cell ul { margin: 3px 0 0 10px; padding-left: 12px; }
+    .rule-cell ul li { font-size: 11px; color: var(--text); line-height: 1.5; }
+
+    /* ── PLOYS ── */
+    .ploys-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 700px) { .ploys-row { grid-template-columns: 1fr; } }
+
+    .ploy-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+
+    .ploy-item { background: var(--bg2); padding: 6px 9px 6px 10px; border-left: 3px solid var(--border); }
+    .ploy-item.strat { border-left-color: var(--blue); }
+    .ploy-item.fight { border-left-color: var(--red); }
+
+    .ploy-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+    .ploy-item.strat .ploy-name { color: var(--blue); }
+    .ploy-item.fight .ploy-name { color: var(--red); }
+    .ploy-text p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; margin-bottom: 4px; }
+    .ploy-text p:last-child { margin-bottom: 0; }
+    .ploy-text p b { color: var(--text); }
+    .ploy-text ul { margin: 3px 0 0 10px; padding-left: 12px; }
+    .ploy-text ul li { font-size: 11px; color: var(--dim); line-height: 1.45; }
+
+    .ploy-group-title {
+      font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      padding: 5px 8px; border-bottom: 1px solid var(--border);
+    }
+    .strat-title { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-bdr); }
+    .fight-title { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-bdr); }
+
+    /* ── OPERATIVES ── */
+    .ops-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; }
+
+    .op { background: var(--bg2); border: 1px solid var(--border); }
+    .op.leader { border-color: var(--gold-bdr); }
+
+    .op-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 5px 9px; background: var(--bg3); border-bottom: 1px solid var(--border);
+    }
+    .op.leader .op-head { background: var(--gold-bg); border-bottom-color: var(--gold-bdr); }
+
+    .op-name { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+    .op.leader .op-name { color: var(--gold); }
+
+    .op-meta { display: flex; gap: 6px; align-items: center; }
+    .leader-badge {
+      font-size: 8px; letter-spacing: 1px; text-transform: uppercase;
+      background: var(--gold-bg); color: var(--gold);
+      padding: 1px 5px; border: 1px solid var(--gold-bdr);
+    }
+
+    .stat-bar { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); border-bottom: 1px solid var(--border); }
+    .sc { background: var(--bg2); text-align: center; padding: 4px 2px; }
+    .sl { font-size: 7.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); display: block; }
+    .sv { font-size: 14px; font-weight: 800; color: var(--accent); display: block; line-height: 1.1; }
+
+    /* Weapons */
+    table.wt { width: 100%; border-collapse: collapse; font-size: 10.5px; border-bottom: 1px solid var(--border); }
+    table.wt th {
+      font-size: 8px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim);
+      font-weight: 600; text-align: left; padding: 3px 7px 2px;
+      background: var(--bg3); border-bottom: 1px solid var(--border);
+    }
+    table.wt th:not(:first-child) { text-align: center; }
+    table.wt td { padding: 3px 7px; border-bottom: 1px solid #edeae5; vertical-align: top; }
+    table.wt tr:last-child td { border-bottom: none; }
+    table.wt td:not(:first-child) { text-align: center; }
+
+    .wn { font-weight: 600; }
+    .wr { font-size: 10px; color: var(--dim); font-style: italic; }
+    .rt { display: inline-block; font-size: 7.5px; font-weight: 700; padding: 0 3px; margin-left: 3px; vertical-align: middle; }
+    .rt-r { color: var(--ranged); background: var(--blue-bg); }
+    .rt-m { color: var(--melee); background: var(--red-bg); }
+
+    /* Abilities */
+    .abilities { padding: 7px 9px; display: flex; flex-direction: column; gap: 5px; }
+    .ab-head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
+    .ab-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent2); }
+    .ab-cost {
+      font-size: 8px; font-weight: 700; background: #ede6f7; color: var(--accent);
+      padding: 0 5px; border: 1px solid var(--accent2); white-space: nowrap;
+    }
+    .ab-tag {
+      font-size: 8px; font-weight: 700; background: var(--green-bg); color: var(--green);
+      padding: 0 5px; border: 1px solid #7ab890; white-space: nowrap;
+    }
+    .ab p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; margin-bottom: 3px; }
+    .ab p:last-child { margin-bottom: 0; }
+    .ab p b { color: var(--text); }
+    .ab p.restr { font-style: italic; color: #8a827a; }
+    .ab ul { margin: 3px 0 0 10px; padding-left: 12px; }
+    .ab ul li { font-size: 11px; color: var(--dim); line-height: 1.5; }
+
+    /* Keywords */
+    .keywords { display: none; }
+
+    /* ── EQUIPMENT ── */
+    .equip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; background: var(--border); }
+    .eq { background: var(--bg2); padding: 9px 10px; border-top: 3px solid var(--gold-bdr); }
+    .eq-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .eq p { font-size: 11px; color: var(--dim); line-height: 1.5; padding-left: 10px; }
+    .eq p b { color: var(--text); }
+
+    footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; border-top: 1px solid var(--border); letter-spacing: 1px; }
+
+    /* ── PRINT ── */
+    @page { size: landscape; margin: 8mm 10mm; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+      body { font-size: 6.5px; background: #fff; line-height: 1.1; }
+
+      header { padding: 2px 8px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--accent2); }
+      header h1 { font-size: 11px; }
+      .header-sub { font-size: 6.5px; margin-top: 0; }
+      .tag { font-size: 6px; padding: 1px 3px; }
+
+      .page { padding: 3px 0 0; max-width: 100%; }
+      .section { margin-bottom: 3px; }
+
+      .info-band { display: grid; grid-template-columns: 1fr 2.2fr 1.6fr 1.6fr; gap: 3px; margin-bottom: 3px; align-items: start; }
+      .top-row, .ploys-section, .ploys-row { display: contents; }
+
+      .box-title { padding: 1px 5px; font-size: 5.8px; }
+      .box-body { padding: 2px 5px; font-size: 5.6px; line-height: 1.08; }
+      .box-body .comp-opt { font-size: 5.3px; padding-left: 6px; }
+      .box-body .comp-note { font-size: 5.3px; }
+      .rule-cell { padding: 2px 5px; }
+      .rule-name { font-size: 6px; margin-bottom: 1px; }
+      .rule-cell p { font-size: 5.3px; line-height: 1.05; padding-left: 5px; margin-bottom: 1px; }
+      .rule-cell ul { margin-left: 5px; }
+      .rule-cell ul li { font-size: 5.3px; line-height: 1.05; }
+      .sec-title { font-size: 6px; margin-bottom: 1px; padding-bottom: 1px; }
+      .rules-grid { grid-template-columns: 1fr; }
+
+      .ploy-group-title { padding: 1px 4px; font-size: 5.8px; }
+      .ploy-list { display: flex; flex-direction: column; gap: 1px; }
+      .ploy-item { padding: 2px 4px 2px 5px; border-left-width: 2px; }
+      .ploy-name { font-size: 6px; margin-bottom: 1px; }
+      .ploy-text p { font-size: 5.3px; line-height: 1.05; padding-left: 4px; margin-bottom: 1px; }
+      .ploy-text ul { margin-left: 4px; }
+      .ploy-text ul li { font-size: 5.3px; line-height: 1.05; }
+
+      /* 4-col grid; the ability-heavy leader spans 2 rows in col 1 so the three
+         medium cards define row 1's height and the rest pack around it, instead
+         of a rigid row being stretched to the tallest card. */
+      .ops-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: min-content; grid-auto-flow: row dense; gap: 3px; align-items: start; }
+      .op.leader { grid-row: span 2; }
+      .op-head { padding: 2px 4px; }
+      .op-name { font-size: 6.2px; }
+      .leader-badge { font-size: 5.3px; padding: 0 2px; }
+      .sl { font-size: 5.3px; }
+      .sv { font-size: 7.5px; }
+      .sc { padding: 1px 2px; }
+      table.wt { font-size: 5.7px; }
+      table.wt thead { display: none; }
+      table.wt td { padding: 1px 3px; }
+      .wr { font-size: 5.4px; }
+      .rt { font-size: 5.3px; padding: 0 2px; }
+      .abilities { padding: 2px 4px; gap: 1px; }
+      .ab-head { margin-bottom: 1px; }
+      .ab-name { font-size: 6px; }
+      .ab p { font-size: 5.3px; line-height: 1.05; padding-left: 4px; margin-bottom: 0.5px; }
+      .ab ul { margin-left: 4px; }
+      .ab ul li { font-size: 5.3px; line-height: 1.05; }
+      .ab-cost, .ab-tag { font-size: 5.3px; padding: 0 2px; }
+
+      .equip-grid { grid-template-columns: repeat(4, 1fr); }
+      .eq { padding: 2px 4px; border-top-width: 2px; }
+      .eq-name { font-size: 6px; margin-bottom: 1px; }
+      .eq p { font-size: 5.4px; line-height: 1.08; }
+
+      footer { padding: 2px; font-size: 6px; }
+
+      .op { break-inside: avoid; }
+      .ploy-item { break-inside: avoid; }
+      .eq { break-inside: avoid; }
+      .rule-cell { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Cercle Canoptek</h1>
+    <div class="header-sub">Kill Team 2024 · Sécurité / Reconnaissance</div>
+  </div>
+  <div class="header-tags">
+    <span class="tag">Cercle Canoptek</span>
+    <span class="tag">Nécron</span>
+    <span class="tag">Canoptek</span>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="info-band">
+  <div class="top-row">
+
+    <div class="box">
+      <div class="box-title">Composition — Fire Team Cercle Canoptek</div>
+      <div class="box-body">
+        <b>1 agent GÉOMANCIEN</b><br>
+        <b>2 agents ARPENTEUR SÉPULCRAL</b> avec une des options suivantes (choisissez séparément pour chaque agent) :
+        <span class="comp-opt">· Faucheuse Gauss jumelée ; griffes</span>
+        <span class="comp-opt">· Isolateur transdimensionnel ; griffes*</span>
+        <b>1 agent ACCÉLÉRATEUR</b><br>
+        <b>1 agent RÉANIMATEUR</b><br>
+        <b>3 agents GUERRIER</b> avec une des options suivantes (choisissez séparément pour chaque agent) :
+        <span class="comp-opt">· Scalpel Gauss ; griffes et queue</span>
+        <span class="comp-opt">· Projecteur Tesla ; griffes et queue</span>
+        <span class="comp-note">*Votre kill team ne peut inclure qu'un seul isolateur transdimensionnel.</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Règles de Faction</div>
+      <div class="rules-grid">
+        <div class="rule-cell" style="grid-column: 1 / -1;">
+          <div class="rule-name">Matrice d'obélisques nodaux</div>
+          <p>En tant que <b>MANŒUVRE STRATÉGIQUE</b> au premier tournant, placez vos trois marqueurs OBÉLISQUE NODAL entièrement sur votre territoire. En tant que <b>MANŒUVRE STRATÉGIQUE</b> à chaque tournant après le premier, vous pouvez déplacer chacun de vos marqueurs OBÉLISQUE NODAL de jusqu'à <b>3"</b> horizontalement.</p>
+          <p>Un marqueur OBÉLISQUE NODAL contrôle les autres marqueurs situés à <b>1"</b> qu'aucun agent ennemi ne conteste (dans ce contexte, considérez vos marqueurs OBÉLISQUE NODAL comme des agents amis). Si plusieurs joueurs sont censés utiliser leurs marqueurs OBÉLISQUE NODAL pour contrôler le même marqueur, aucun marqueur OBÉLISQUE NODAL ne le contrôle.</p>
+          <p>Quand un de vos marqueurs OBÉLISQUE NODAL est horizontalement à <b>6"</b> d'un autre de vos marqueurs OBÉLISQUE NODAL, ces marqueurs et la zone qui les sépare créent une MATRICE D'OBÉLISQUES NODAUX qui s'étend verticalement au-dessus et en dessous (en d'autres termes, la hauteur réelle sur la killzone n'est pas prise en compte). Si vos trois marqueurs OBÉLISQUE NODAL remplissent cette condition, ils créent une zone combinée de MATRICE D'OBÉLISQUES NODAUX.</p>
+          <p>Quand un agent CERCLE CANOPTEK ami est dans votre MATRICE D'OBÉLISQUES NODAUX :</p>
+          <ul>
+            <li>Les armes de sa carte technique ont la règle <b>Précision 1</b>.</li>
+            <li>Ajoutez <b>1</b> à sa caractéristique de LPA (jusqu'à un maximum de <b>3</b>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section ploys-section">
+    <div class="ploys-row">
+
+      <div class="ploy-group">
+        <div class="ploy-group-title strat-title">Subterfuges Stratégiques</div>
+        <div class="ploy-list">
+
+          <div class="ploy-item strat">
+            <div class="ploy-text">
+              <div class="ploy-name">Hyperbouclier</div>
+              <p>Chaque fois qu'un agent tire sur un agent CERCLE CANOPTEK ami, si votre MATRICE D'OBÉLISQUES NODAUX est interposée ou si cet agent ami est dans votre MATRICE D'OBÉLISQUES NODAUX, vous pouvez relancer n'importe lesquels de vos dés de défense d'un résultat donné (ex : les résultats de 2).</p>
+            </div>
+          </div>
+
+          <div class="ploy-item strat">
+            <div class="ploy-text">
+              <div class="ploy-name">Amplification transdynamique</div>
+              <p>Quand un agent CERCLE CANOPTEK ami tire, si votre MATRICE D'OBÉLISQUES NODAUX est interposée, ou si la cible est dans votre MATRICE D'OBÉLISQUES NODAUX, les armes de cet agent ami ont la règle <b>Inexorable</b>.</p>
+            </div>
+          </div>
+
+          <div class="ploy-item strat">
+            <div class="ploy-text">
+              <div class="ploy-name">Répulsion cryptogravitique</div>
+              <p>Une fois par action, la première fois qu'un agent ennemi est censé se déplacer dans votre MATRICE D'OBÉLISQUES NODAUX, la distance compte comme étant de <b>1"</b> de plus. Notez que cela signifie que si l'agent ennemi n'a pas assez de distance de mouvement (par exemple parce que c'est la fin de son mouvement), il ne peut pas se déplacer dans votre MATRICE D'OBÉLISQUES NODAUX.</p>
+            </div>
+          </div>
+
+          <div class="ploy-item strat">
+            <div class="ploy-text">
+              <div class="ploy-name">Siphon d'âmes</div>
+              <p>Quand un agent ennemi est dans votre MATRICE D'OBÉLISQUES NODAUX, ou quand il combat ou riposte contre un agent CERCLE CANOPTEK ami qui est dans votre MATRICE D'OBÉLISQUES NODAUX, soustrayez <b>1</b> aux deux caractéristiques de Dégâts des armes de mêlée de l'agent ennemi (jusqu'à un minimum de <b>2</b>) jusqu'à la fin de l'activation/contre-attaque. Notez que si l'agent ennemi se déplace à travers votre MATRICE D'OBÉLISQUES NODAUX, vous appliquez ce changement à la fin de cette action de mouvement, jusqu'à la fin de l'activation/contre-attaque.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="ploy-group">
+        <div class="ploy-group-title fight-title">Subterfuges d'Affrontement</div>
+        <div class="ploy-list">
+
+          <div class="ploy-item fight">
+            <div class="ploy-text">
+              <div class="ploy-name">Flash répulsif</div>
+              <p>Utilisez ce subterfuge d'affrontement quand un dé d'attaque inflige des Dégâts Normaux à un agent CERCLE CANOPTEK ami. Si votre MATRICE D'OBÉLISQUES NODAUX est interposée, ou si cet agent ami est dans votre MATRICE D'OBÉLISQUES NODAUX, ignorez ces dégâts infligés. Notez que c'est votre adversaire qui détermine si elle est interposée (c'est-à-dire qu'il choisit depuis quels points du socle de son agent il trace les lignes de ciblage).</p>
+            </div>
+          </div>
+
+          <div class="ploy-item fight">
+            <div class="ploy-text">
+              <div class="ploy-name">Animer les obélisques nodaux</div>
+              <p>Utilisez ce subterfuge d'affrontement quand c'est à votre tour d'activer ou de contre-attaquer. À la place, déplacez n'importe quel nombre de marqueurs OBÉLISQUE NODAL. Leur distance de mouvement combinée est de <b>6"</b> maximum horizontalement, et les distances sont toujours arrondies au pouce supérieur (donc si vous déplacez un marqueur de 1.5", il compte comme ayant été déplacé de 2"). Par exemple, vous pouvez déplacer un marqueur de 6", ou trois marqueurs de 1" chaque, ou toute autre combinaison qui ne dépasse pas 6". Vous pouvez aussi les déplacer de 0" (afin de sauter une activation). Dans tous les cas, votre adversaire s'active ensuite normalement.</p>
+            </div>
+          </div>
+
+          <div class="ploy-item fight">
+            <div class="ploy-text">
+              <div class="ploy-name">Réponse nodale</div>
+              <p>Utilisez ce subterfuge d'affrontement pendant l'activation d'un agent CERCLE CANOPTEK ami, avant qu'il effectue une action ou après qu'il a effectué une action. Vous pouvez soit changer un des subterfuges stratégiques que vous avez utilisé pendant ce tournant (ne payez des PC supplémentaires que si le nouveau subterfuge coûte plus cher), soit utiliser tout de suite un subterfuge stratégique (payez normalement ses PC).</p>
+            </div>
+          </div>
+
+          <div class="ploy-item fight">
+            <div class="ploy-text">
+              <div class="ploy-name">Séide sacrificiel</div>
+              <p>Utilisez ce subterfuge d'affrontement quand un agent GÉOMANCIEN CERCLE CANOPTEK ami est choisi comme cible éligible d'une action Tirer ou pour être combattu pendant l'action Combattre. Choisissez 1 autre agent CANOPTEK CERCLE CANOPTEK ami visible du premier agent ami et à <b>3"</b> de lui pour qu'il devienne la cible éligible ou soit combattu (selon ce qui convient) à sa place (même si l'agent ami choisi n'est normalement pas éligible). S'il s'agit de l'action Combattre, traitez l'autre agent comme étant à portée de contrôle de l'agent qui combat pour la durée de l'action. S'il s'agit de l'action Tirer, cet autre agent n'est à couvert ou masqué que si la cible originelle l'était.</p>
+              <p>Ce subterfuge n'a pas d'effet s'il s'agit de l'action Tirer et si l'arme de tir a la règle <b>Déflagration</b> ou <b>Torrent</b>.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div><!-- end info-band -->
+
+  <!-- Operatives -->
+  <div class="section">
+    <div class="ops-grid">
+
+      <!-- GÉOMANCIEN (LEADER) -->
+      <div class="op leader">
+        <div class="op-head">
+          <span class="op-name">Géomancien</span>
+          <div class="op-meta"><span class="leader-badge">Chef</span></div>
+        </div>
+        <div class="stat-bar">
+          <div class="sc"><span class="sl">LPA</span><span class="sv">3</span></div>
+          <div class="sc"><span class="sl">M</span><span class="sv">6"</span></div>
+          <div class="sc"><span class="sl">SVG</span><span class="sv">3+</span></div>
+          <div class="sc"><span class="sl">PV</span><span class="sv">14</span></div>
+        </div>
+        <table class="wt">
+          <thead><tr><th>Arme</th><th>A</th><th>T</th><th>D/DC</th><th>Règles</th></tr></thead>
+          <tbody>
+            <tr><td class="wn">Sismolance (antimatière)<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>4/5</td><td class="wr">Perforante 1, Perforante Critiques 2</td></tr>
+            <tr><td class="wn">Sismolance (séisme)<span class="rt rt-r">TIR</span></td><td>5</td><td>3+</td><td>1/2</td><td class="wr">Déflagration 2", Étourdissante, Traqueuse légère</td></tr>
+            <tr><td class="wn">Sismolance (balayage)<span class="rt rt-m">MEL</span></td><td>4</td><td>4+</td><td>4/5</td><td class="wr">Choc, Étourdissante, Fatale</td></tr>
+          </tbody>
+        </table>
+        <div class="abilities">
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Contrôle d'Obélisque Nodal</span></div>
+            <p>Quand cet agent va effectuer une action de mission (sauf Récupérer, voir Opés Approuvées 2025), si cela nécessite que cet agent contrôle un marqueur d'objectif, vous pouvez à la place déterminer le contrôle depuis un de vos marqueurs d'OBÉLISQUE NODAL (voir la règle de faction Matrice d'Obélisques Nodaux). Quand cet agent va effectuer l'action Actionner une Écoutille, vous pouvez à la place ouvrir ou fermer une écoutille dont le point d'accès se trouve à <b>1"</b> d'un de vos marqueurs d'OBÉLISQUE NODAL. Notez que vous devez toujours remplir les conditions de l'action Actionner une Écoutille.</p>
+          </div>
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Perturbation géomantique</span><span class="ab-cost">1 PA</span></div>
+            <p>Choisissez un point sur un élément de terrain ; ce point doit être visible par et à <b>8"</b> de cet agent. Jetez séparément <b>2D6</b> pour chaque agent à <b>2"</b> de ce point. Si le résultat est supérieur aux PV restants de cet agent, infligez-lui des dégâts égaux à la différence.</p>
+            <p class="restr">Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi, ou tant qu'il a un ordre de Dissimulation.</p>
+          </div>
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Contrôle canoptek</span><span class="ab-cost">1 PA</span></div>
+            <p><b>SOUTIEN</b>. Choisissez 1 agent CANOPTEK CERCLE CANOPTEK ami visible de cet agent et à <b>6"</b> de lui. Sinon, vous pouvez choisir un agent CANOPTEK CERCLE CANOPTEK ami visible par cet agent et dans votre MATRICE D'OBÉLISQUES NODAUX (SOUTIEN ne s'applique pas à cette sélection). L'agent choisi peut immédiatement effectuer gratuitement une action de 1PA ; il ne peut pas se déplacer de plus de <b>2"</b> ou être retiré et replacé à plus de <b>2"</b> pendant cette action.</p>
+            <p class="restr">Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi ou quand il contre-attaque.</p>
+          </div>
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Brèche moléculaire</span><span class="ab-cost">1 PA</span></div>
+            <p><b>SOUTIEN</b>. Choisissez 1 agent CERCLE CANOPTEK ami visible de cet agent et à <b>6"</b> de lui. Sinon, vous pouvez choisir un agent CERCLE CANOPTEK ami visible par cet agent et dans votre MATRICE D'OBÉLISQUES NODAUX (SOUTIEN ne s'applique pas à cette sélection).</p>
+            <p>La prochaine fois que l'agent choisi effectue une action qui le fait se déplacer, ne le déplacez pas. À la place, retirez-le de la killzone et placez-le à nouveau entièrement à une distance inférieure ou égale à sa caractéristique de Mouvement (ou <b>3"</b> en cas de Sprint) de sa position d'origine, en mesurant seulement la distance horizontale (sur une killzone qui utilise les règles de combats rapprochés, ex : Killzone : Monde-nécropole, cette distance peut être mesurée par-dessus et à travers un terrain de type Mur et l'agent peut être placé de l'autre côté). Notez qu'il ne gagne pas de distance supplémentaire quand il effectue l'action Charger. Il doit être placé à un endroit où il peut être placé, et sauf s'il s'agit de l'action Charger, il ne peut pas être placé à portée de contrôle d'un agent ennemi.</p>
+            <p class="restr">Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi.</p>
+          </div>
+        </div>
+        <div class="keywords">CERCLE CANOPTEK · NÉCRON · LEADER · CRYPTEK · GÉOMANCIEN</div>
+      </div>
+
+      <!-- MACROCYTE ACCÉLÉRATEUR -->
+      <div class="op">
+        <div class="op-head">
+          <span class="op-name">Macrocyte accélérateur</span>
+        </div>
+        <div class="stat-bar">
+          <div class="sc"><span class="sl">LPA</span><span class="sv">2</span></div>
+          <div class="sc"><span class="sl">M</span><span class="sv">7"</span></div>
+          <div class="sc"><span class="sl">SVG</span><span class="sv">4+</span></div>
+          <div class="sc"><span class="sl">PV</span><span class="sv">7</span></div>
+        </div>
+        <table class="wt">
+          <thead><tr><th>Arme</th><th>A</th><th>T</th><th>D/DC</th><th>Règles</th></tr></thead>
+          <tbody>
+            <tr><td class="wn">Étincelle<span class="rt rt-r">TIR</span></td><td>4</td><td>4+</td><td>2/3</td><td class="wr">Perforante 1, Portée 4"</td></tr>
+            <tr><td class="wn">Griffes et étincelle<span class="rt rt-m">MEL</span></td><td>3</td><td>4+</td><td>3/4</td><td class="wr">Étourdissante, Létale 5+</td></tr>
+          </tbody>
+        </table>
+        <div class="abilities">
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Surcharge</span><span class="ab-cost">1 PA</span></div>
+            <p>Choisissez 1 autre agent CANOPTEK CERCLE CANOPTEK ami visible par cet agent et à <b>3"</b> de lui. Sinon, si cet agent est dans votre MATRICE D'OBÉLISQUES NODAUX, vous pouvez choisir un autre agent CANOPTEK CERCLE CANOPTEK ami dans votre MATRICE D'OBÉLISQUES NODAUX. Jusqu'à la fin de la prochaine activation de l'agent choisi, ajoutez <b>1</b> à sa caractéristique de LPA.</p>
+            <p class="restr">Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi.</p>
+          </div>
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Surtension crâniale</span><span class="ab-cost">1 PA</span></div>
+            <p>Choisissez 1 agent ennemi visible par cet agent et à <b>3"</b> de lui. Sinon, si cet agent est dans votre MATRICE D'OBÉLISQUES NODAUX, vous pouvez choisir un agent ennemi dans votre MATRICE D'OBÉLISQUES NODAUX. Jusqu'à la fin de la prochaine activation de l'agent ennemi, soustrayez <b>1</b> à sa caractéristique de LPA.</p>
+            <p class="restr">Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi.</p>
+          </div>
+        </div>
+        <div class="keywords">CERCLE CANOPTEK · NÉCRON · CANOPTEK · MACROCYTE · ACCÉLÉRATEUR</div>
+      </div>
+
+      <!-- MACROCYTE RÉANIMATEUR -->
+      <div class="op">
+        <div class="op-head">
+          <span class="op-name">Macrocyte réanimateur</span>
+        </div>
+        <div class="stat-bar">
+          <div class="sc"><span class="sl">LPA</span><span class="sv">2</span></div>
+          <div class="sc"><span class="sl">M</span><span class="sv">7"</span></div>
+          <div class="sc"><span class="sl">SVG</span><span class="sv">4+</span></div>
+          <div class="sc"><span class="sl">PV</span><span class="sv">7</span></div>
+        </div>
+        <table class="wt">
+          <thead><tr><th>Arme</th><th>A</th><th>T</th><th>D/DC</th><th>Règles</th></tr></thead>
+          <tbody>
+            <tr><td class="wn">Faisceau atomiseur<span class="rt rt-r">TIR</span></td><td>4</td><td>4+</td><td>3/4</td><td class="wr">Létale 5+, Portée 6"</td></tr>
+            <tr><td class="wn">Griffes et queue<span class="rt rt-m">MEL</span></td><td>4</td><td>4+</td><td>3/4</td><td class="wr">—</td></tr>
+          </tbody>
+        </table>
+        <div class="abilities">
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Réanimer</span></div>
+            <p>Une fois par tournant, quand un autre agent CERCLE CANOPTEK ami devrait être neutralisé, si ce dernier est visible par cet agent et à <b>6"</b> de lui, ou si lui et cet agent sont dans votre MATRICE D'OBÉLISQUES NODAUX, vous pouvez utiliser cette règle, tant qu'aucun des deux agents n'est à portée de contrôle d'un agent ennemi. Dans ce cas, l'autre agent ami n'est pas neutralisé et a <b>1 PV</b> restant et ne peut pas être neutralisé pour le restant de cette action. Après cette action, il peut faire immédiatement une action Sprinter gratuite, mais doit la terminer à portée de contrôle de cet agent ou dans votre MATRICE D'OBÉLISQUES NODAUX. Soustrayez <b>1</b> de la LPA des deux agents jusqu'à la fin de leurs prochaines activations respectives, et si cette règle a été utilisée pendant l'activation de l'autre agent ami, cette activation se termine. Vous ne pouvez pas utiliser cette règle si cet agent est neutralisé, ou s'il s'agit d'une action Tirer et que cet agent devrait être une cible principale ou secondaire.</p>
+          </div>
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Faisceau de nanoscarabées</span><span class="ab-cost">1 PA</span></div>
+            <p>Choisissez 1 agent CERCLE CANOPTEK ami visible par cet agent et à <b>6"</b> de lui. Sinon, si cet agent est dans votre MATRICE D'OBÉLISQUES NODAUX, vous pouvez choisir un autre agent CERCLE CANOPTEK ami dans votre MATRICE D'OBÉLISQUES NODAUX. L'agent choisi récupère jusqu'à <b>3D3 PV perdus</b>. Cela ne peut pas être un agent pour lequel la règle Réanimer a été utilisée pendant ce tournant.</p>
+            <p class="restr">Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi, ou plus d'une fois par tournant.</p>
+          </div>
+        </div>
+        <div class="keywords">CERCLE CANOPTEK · NÉCRON · CANOPTEK · MACROCYTE · RÉANIMATEUR</div>
+      </div>
+
+      <!-- MACROCYTE GUERRIER -->
+      <div class="op">
+        <div class="op-head">
+          <span class="op-name">Macrocyte guerrier</span>
+        </div>
+        <div class="stat-bar">
+          <div class="sc"><span class="sl">LPA</span><span class="sv">2</span></div>
+          <div class="sc"><span class="sl">M</span><span class="sv">7"</span></div>
+          <div class="sc"><span class="sl">SVG</span><span class="sv">4+</span></div>
+          <div class="sc"><span class="sl">PV</span><span class="sv">7</span></div>
+        </div>
+        <table class="wt">
+          <thead><tr><th>Arme</th><th>A</th><th>T</th><th>D/DC</th><th>Règles</th></tr></thead>
+          <tbody>
+            <tr><td class="wn">Projecteur Tesla (concentré)<span class="rt rt-r">TIR</span></td><td>4</td><td>4+</td><td>2/3</td><td class="wr">—</td></tr>
+            <tr><td class="wn">Projecteur Tesla (éclair vivant)<span class="rt rt-r">TIR</span></td><td>4</td><td>4+</td><td>2/3</td><td class="wr">Déflagration 2"</td></tr>
+            <tr><td class="wn">Scalpel Gauss<span class="rt rt-r">TIR</span></td><td>4</td><td>4+</td><td>2/3</td><td class="wr">Perforante 1</td></tr>
+            <tr><td class="wn">Griffes et queue<span class="rt rt-m">MEL</span></td><td>3</td><td>4+</td><td>3/4</td><td class="wr">—</td></tr>
+          </tbody>
+        </table>
+        <div class="abilities">
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Défense Agressive</span></div>
+            <p>Si cet agent est neutralisé par un agent ennemi à <b>2"</b> de lui, jetez un <b>D3</b> : sur <b>2+</b>, infligez <b>1 dégât</b> à l'agent ennemi.</p>
+          </div>
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Assemblage Dispensable</span></div>
+            <p>Cet agent est ignoré pour l'opé de Nettoyage/Élimination de votre adversaire (quand il est neutralisé et pour déterminer votre nombre initial d'agents). Il est aussi ignoré pour les conditions de victoire et le marquage de PdV si l'une ou l'autre de ces conditions nécessitent que des agents « s'échappent », « survivent » ou soient neutralisés par des agents ennemis (si cet agent s'échappe/survit/est neutralisé, pour déterminer combien d'agents doivent s'échapper/survivre/être neutralisés, etc.).</p>
+          </div>
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Vermine Inexorable</span></div>
+            <p>En tant que <b>MANŒUVRE STRATÉGIQUE</b> à chaque tournant après le premier, si vous avez moins de trois agents GUERRIER CERCLE CANOPTEK amis qui ne sont pas neutralisés, vous pouvez en placer un autre préparé et avec un ordre de Dissimulation entièrement sur votre zone d'insertion (vous pouvez choisir ses options d'arme normalement).</p>
+          </div>
+        </div>
+        <div class="keywords">CERCLE CANOPTEK · NÉCRON · CANOPTEK · MACROCYTE · GUERRIER</div>
+      </div>
+
+      <!-- ARPENTEUR SÉPULCRAL -->
+      <div class="op">
+        <div class="op-head">
+          <span class="op-name">Arpenteur sépulcral</span>
+        </div>
+        <div class="stat-bar">
+          <div class="sc"><span class="sl">LPA</span><span class="sv">2</span></div>
+          <div class="sc"><span class="sl">M</span><span class="sv">5"</span></div>
+          <div class="sc"><span class="sl">SVG</span><span class="sv">3+</span></div>
+          <div class="sc"><span class="sl">PV</span><span class="sv">18</span></div>
+        </div>
+        <table class="wt">
+          <thead><tr><th>Arme</th><th>A</th><th>T</th><th>D/DC</th><th>Règles</th></tr></thead>
+          <tbody>
+            <tr><td class="wn">Faucheuse Gauss jumelée (balayage)<span class="rt rt-r">TIR</span></td><td>4</td><td>4+</td><td>4/5</td><td class="wr">Fatale, Perforante 1, Torrent 1"</td></tr>
+            <tr><td class="wn">Faucheuse Gauss jumelée (concentré)<span class="rt rt-r">TIR</span></td><td>5</td><td>4+</td><td>4/5</td><td class="wr">Fatale, Perforante 1</td></tr>
+            <tr><td class="wn">Isolateur transdimensionnel<span class="rt rt-r">TIR</span></td><td>5</td><td>4+</td><td>5/6</td><td class="wr">Bannissement Dimensionnel*</td></tr>
+            <tr><td class="wn">Griffes<span class="rt rt-m">MEL</span></td><td>4</td><td>4+</td><td>4/4</td><td class="wr">—</td></tr>
+          </tbody>
+        </table>
+        <div class="abilities">
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Arme Sentinelle</span></div>
+            <p>Quand votre adversaire choisit une cible éligible, si cet agent a un ordre de Dissimulation, il ne peut pas utiliser le terrain Léger comme couvert. Même si cela peut permettre de prendre cet agent pour cible (à condition qu'il soit visible), cela n'annule pas sa sauvegarde de couvert (le cas échéant).</p>
+          </div>
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Inflexible</span></div>
+            <p>Quand vous déterminez le contrôle d'un marqueur, vous pouvez considérer la caractéristique de LPA de cet agent comme étant de <b>3</b>. Dans ce cas, cela prend le pas sur toute autre règle, et tout changement à sa caractéristique de LPA est ignoré dans le cadre de la règle Inflexible.</p>
+          </div>
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">*Bannissement Dimensionnel</span></div>
+            <p>Après que cet agent a utilisé cette arme, si vous avez infligé des dégâts ou conservé une ou plusieurs réussites critiques, jetez <b>2D6</b> si la cible n'a pas été neutralisée : si le résultat est supérieur aux PV restants de la cible, cette dernière est neutralisée (ce qui prend le pas sur les règles qui évitent d'être incapacité, ex. Médic!, Frénésie de RAVAGEUR AFFREGOR) et votre adversaire ne peut pas placer de marqueur de Réanimation (CERCLE HIÉROTEK) pour l'agent concerné, le cas échéant.</p>
+          </div>
+        </div>
+        <div class="keywords">CERCLE CANOPTEK · NÉCRON · CANOPTEK · ARPENTEUR SÉPULCRAL</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Equipment -->
+  <div class="section">
+    <div class="sec-title">Équipement de Faction</div>
+    <div class="equip-grid">
+
+      <div class="eq">
+        <div class="eq-name">Canopes à nanoscarabées</div>
+        <p>Quand un agent CERCLE CANOPTEK ami est activé, il récupère <b>D3 PV perdus</b>.</p>
+      </div>
+
+      <div class="eq">
+        <div class="eq-name">Disrupteur de phase</div>
+        <p>Une fois par tournant, quand un agent tire sur un agent GÉOMANCIEN CERCLE CANOPTEK ami, au début de l'étape Jeter les Dés de Défense, vous pouvez utiliser cette règle. Dans ce cas, dégradez de <b>1</b> le x de la règle <b>Perforante</b> (le cas échéant) jusqu'à la fin de cette séquence. Notez que la règle Perforante 1 serait donc ignorée.</p>
+      </div>
+
+      <div class="eq">
+        <div class="eq-name">Obélisques nodaux éveillés</div>
+        <p>Après avoir révélé cette option d'équipement, jetez un <b>D3</b>. Vous pouvez utiliser le subterfuge d'affrontement Animer les Obélisques Nodaux pour <b>0PC</b> autant de fois pendant la bataille que le résultat du D3.</p>
+      </div>
+
+      <div class="eq">
+        <div class="eq-name">Manipulateur de matrice</div>
+        <p>Une fois par bataille, pendant l'activation ou la contre-attaque d'un agent CERCLE CANOPTEK ami, vous pouvez utiliser cette règle. Dans ce cas, jusqu'à la fin de l'activation/contre-attaque, un agent GÉOMANCIEN CERCLE CANOPTEK ami compte comme votre quatrième marqueur d'OBÉLISQUE NODAL.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer>Cercle Canoptek · Kill Team 2024 · Source : kt.wargamebuilder.com/fr/killteam/view/71</footer>
+
+</body>
+</html>
