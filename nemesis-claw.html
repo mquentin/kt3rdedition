@@ -205,13 +205,13 @@
     footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; border-top: 1px solid var(--border); letter-spacing: 1px; }
 
     /* ── PRINT ── */
-    @page { size: landscape; margin: 10mm; }
+    @page { size: landscape; margin: 0; }
 
     @media print {
       /* Preserve all colours and backgrounds */
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-      body { font-size: 6.5px; background: #fff; line-height: 1.05; }
+      body { font-size: 6.5px; background: #fff; line-height: 1.05; padding: 10mm; }
 
       /* Single-line header */
       header { padding: 2px 8px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--accent2); }

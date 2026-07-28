@@ -17,7 +17,14 @@ No printed text may be smaller than ~4pt (`5.3px` at 96dpi) — this includes bo
 **The only exception is the weapon-rules glossary (Règles des Armes):** because it is bulky reference text, it may drop below 4pt to save space. It must, however, stay large enough to print cleanly on a standard consumer printer — treat **~3pt (`4px`) as its hard floor**, and make it larger when the page has room.
 
 **1c. Printer-safe margins — HARD CONSTRAINT.**
-The page must keep a **minimum 10mm margin on all four sides** (`@page { size: landscape; margin: 10mm; }`). Most consumer inkjet/laser printers have an unprintable border of ≤6mm, so 10mm guarantees content is never clipped on A4. Do **not** shrink the margin below 10mm to win space — reclaim inside the content area instead. Every fit check (Step 7) must be run at these 10mm margins (printable area ≈ 277 × 190 mm on A4 landscape).
+The page must keep a **minimum 10mm margin on all four sides.** Most consumer inkjet/laser printers have an unprintable border of ≤6mm, so 10mm guarantees content is never clipped on A4.
+
+**Bake the margin into the content as padding — do NOT rely on `@page { margin }`.** Chrome's print/PDF engine frequently *ignores* `@page` margins (and the browser's own "Margins" dropdown can zero them), which prints the sheet edge-to-edge. Put the padding on **`body`**, not `.page` — the `<header>` and `<footer>` are siblings of `.page`, so padding on `.page` leaves them bleeding to the edges. `body` wraps all three:
+```css
+@page { size: landscape; margin: 0; }
+@media print { body { padding: 10mm; } }   /* the 10mm padding IS the margin, on every side */
+```
+With `box-sizing: border-box`, the content area becomes ≈ 277 × 190 mm on A4 landscape. Do **not** shrink the padding below 10mm to win space — reclaim inside the content instead. Always confirm the margin by **measuring the rasterised PDF's borders on all four sides** (Step 7) — a page-count check alone will *not* catch a missing margin.
 
 **Also — never put `opacity`/transparency on text (or on an element wrapping text).** Semi-transparent text is rasterised on PDF export and prints blurry; use a solid (muted) colour instead so glyphs stay crisp vector text. A quick test: after exporting to PDF, the text must be *selectable/extractable* — if it isn't, it was rasterised and will print fuzzy.
 
@@ -167,16 +174,16 @@ Light theme:
 The goal is to fit the entire faction on **one A4 landscape page**.
 
 ```css
-@page { size: landscape; margin: 10mm; }   /* 10mm all sides — printer-safe, see #1c */
+@page { size: landscape; margin: 0; }   /* margin via body padding, NOT @page — see #1c */
 
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { font-size: 5.3px; background: #fff; line-height: 1.0; }  /* 5.3px = 4pt floor, see #1b */
+  body { font-size: 5.3px; background: #fff; line-height: 1.0; padding: 10mm; }  /* padding = printer-safe margin; 5.3px base = 4pt floor */
   .page { padding: 3px 0 0; max-width: 100%; }
 }
 ```
 
-Use `margin: 10mm` on all four sides (**hard constraint #1c**) — most modern printers (inkjet and laser) have an unprintable border of only 3–6mm, so 10mm guarantees nothing is clipped on A4. Printable area is then ≈ 277 × 190 mm.
+The printer-safe 10mm margin (**hard constraint #1c**) is applied as **`body` padding** (which wraps header + `.page` + footer), not `@page { margin }` — Chrome's PDF engine often ignores `@page` margins and prints edge-to-edge, and `.page` padding would leave the header/footer bleeding off the page. With `body` padding the content area is ≈ 277 × 190 mm on A4 landscape and a uniform margin renders on all four sides.
 
 **Fitting technique (how these sheets were tuned):**
 1. Set every text element to the 4pt floor (`5.3px`) — except the glossary (`.wr-def`), which may go down to ~`4px` (see #1b).
@@ -333,13 +340,14 @@ python3 -c "import re;print('pages',re.findall(rb'/Count\s+(\d+)',open('/tmp/t.p
 ```
 
 Checklist (all must hold):
-- **Page count is exactly 1** at A4 landscape + 10mm margins (constraints #1, #1c).
+- **Page count is exactly 1** at A4 landscape (constraint #1).
+- **Margin ≥ 10mm on all four sides (constraint #1c).** Page-count does NOT verify this — a header/footer bleeding off-page still counts as one page. Rasterise the PDF (`sips -s format png t.pdf --out t.png`) and measure the white border on each edge (scan for the first/last non-white row & column). All four must be ≈10mm. If any edge is ~0, the margin is on `.page` instead of `body`, or `@page { margin }` was (silently) ignored.
 - **No text below the 4pt floor** (`5.3px`) except the glossary, which is ≥ `4px` (constraint #1b). Grep the `@media print` block for the smallest `font-size`.
 - **No blurry text:** every text run must be *extractable* from the PDF. If a word isn't (e.g. `pdftotext`/`pypdf` can't find it), it was rasterised — almost always because of `opacity`/transparency on that element. Remove the transparency (use a solid colour) and re-check.
 - **Verbatim intact:** the only non-source text is the summary tags; nothing else changed.
 
 ### Manual spot-check (optional)
 
-Open in a browser, `Ctrl/Cmd+P`, paper **A4** / orientation **Landscape** / margins **Custom = 10mm** all sides, disable browser headers/footers, confirm 1 page and that the small text is legible.
+Open in a browser, `Ctrl/Cmd+P`, paper **A4** / orientation **Landscape** / margins **None** (the sheet supplies its own 10mm via `.page` padding — setting the dialog to 10mm too would double it), disable browser headers/footers, confirm 1 page, a visible ~10mm white border on all sides, and that the small text is legible.
 
 If it overflows: reclaim via `line-height`/padding/margins — never by dropping text below 4pt (glossary below ~3pt) and never by shrinking the 10mm margin. If it under-fills, spend the slack on readability (see #1b).
