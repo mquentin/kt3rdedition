@@ -12,6 +12,8 @@ Every layout, font size, and spacing decision must serve this goal. If content o
 **2. Exact wording from the source.**
 Every rule, ability, ploy, and equipment description must be copied verbatim from kt.wargamebuilder.com. Do not paraphrase, summarise, or rewrite. Bold tags may be added on terms already emphasised in the source. No other editorial changes.
 
+The **only** permitted exception is the compulsory **ploy summary tag** (see Step 2 → *Ploy summary tag*): a 4–5 word plain-language summary added after each Subterfuge's name. This is the single place on the sheet where you write your own words instead of the source's — nothing else may deviate from the source wording.
+
 ---
 
 ## Step 1 — Fetch the page
@@ -78,8 +80,18 @@ Abilities (if any): Name [cost] [Psychique tag] + indented description
 ### Ploy row structure
 
 ```
-[PC pip column] | [Name + indented description]
+[colour pip / left border] | [Name]
+                             [4–5 word summary tag — COMPULSORY]
+                             [indented verbatim description]
 ```
+
+### Ploy summary tag — COMPULSORY (hard constraint)
+
+After the name of **every** Subterfuge Stratégique and Subterfuge d'Affrontement, add a short **4–5 word** plain-language summary of what the ploy does — on the same line as the name, or as a small subline beneath it. Examples: `boost offensif`, `boost défensif`, `soin`, `protection contre estropié`, `relance de défense`, `repositionnement`.
+
+- This tag is **the only exception to constraint #2** — it is your own summary, not source text. Everything else stays verbatim.
+- Style it so it reads as meta, not rule text (e.g. small italic in the ploy's colour), so no one mistakes it for the source wording.
+- Keep it to 4–5 words; it must not replace or truncate the full verbatim description, which still appears below.
 
 ### Weapon rules glossary — COMPULSORY
 

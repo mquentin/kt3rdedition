@@ -99,9 +99,13 @@
     .ploy-item.strat { border-left-color: var(--blue); }
     .ploy-item.fight { border-left-color: var(--red); }
 
-    .ploy-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+    .ploy-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1px; }
     .ploy-item.strat .ploy-name { color: var(--blue); }
     .ploy-item.fight .ploy-name { color: var(--red); }
+    /* Editorial 4-5 word summary — the ONLY non-verbatim text on the sheet */
+    .ploy-sum { font-size: 8.5px; font-style: italic; letter-spacing: 0.3px; margin-bottom: 3px; opacity: 0.85; }
+    .ploy-item.strat .ploy-sum { color: var(--blue); }
+    .ploy-item.fight .ploy-sum { color: var(--red); }
     .ploy-text p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; margin-bottom: 4px; }
     .ploy-text p:last-child { margin-bottom: 0; }
     .ploy-text p b { color: var(--text); }
@@ -230,10 +234,11 @@
       .ploy-group-title { padding: 1px 4px; font-size: 5.8px; }
       .ploy-list { display: flex; flex-direction: column; gap: 1px; }
       .ploy-item { padding: 2px 4px 2px 5px; border-left-width: 2px; }
-      .ploy-name { font-size: 6px; margin-bottom: 1px; }
-      .ploy-text p { font-size: 5.3px; line-height: 1.02; padding-left: 4px; margin-bottom: 1px; }
+      .ploy-name { font-size: 6px; margin-bottom: 0; }
+      .ploy-sum { font-size: 4.8px; margin-bottom: 0.5px; }
+      .ploy-text p { font-size: 5px; line-height: 1.0; padding-left: 4px; margin-bottom: 1px; }
       .ploy-text ul { margin-left: 4px; }
-      .ploy-text ul li { font-size: 5.3px; line-height: 1.02; }
+      .ploy-text ul li { font-size: 5px; line-height: 1.0; }
 
       /* 4-col grid; the ability-heavy leader spans 2 rows in col 1 so the three
          medium cards define row 1's height and the rest pack around it, instead
@@ -266,7 +271,7 @@
 
       .weapon-rules { margin-bottom: 1px; }
       .wr-glossary { column-count: 5; column-gap: 5px; }
-      .wr-def { font-size: 4.4px; line-height: 1.0; margin-bottom: 1px; }
+      .wr-def { font-size: 4.2px; line-height: 1.0; margin-bottom: 1px; }
 
       footer { padding: 2px; font-size: 6px; }
 
@@ -342,6 +347,7 @@
           <div class="ploy-item strat">
             <div class="ploy-text">
               <div class="ploy-name">Hyperbouclier</div>
+              <div class="ploy-sum">Relance de défense (Matrice)</div>
               <p>Chaque fois qu'un agent tire sur un agent CERCLE CANOPTEK ami, si votre MATRICE D'OBÉLISQUES NODAUX est interposée ou si cet agent ami est dans votre MATRICE D'OBÉLISQUES NODAUX, vous pouvez relancer n'importe lesquels de vos dés de défense d'un résultat donné (ex : les résultats de 2).</p>
             </div>
           </div>
@@ -349,6 +355,7 @@
           <div class="ploy-item strat">
             <div class="ploy-text">
               <div class="ploy-name">Amplification transdynamique</div>
+              <div class="ploy-sum">Boost offensif : tir inexorable</div>
               <p>Quand un agent CERCLE CANOPTEK ami tire, si votre MATRICE D'OBÉLISQUES NODAUX est interposée, ou si la cible est dans votre MATRICE D'OBÉLISQUES NODAUX, les armes de cet agent ami ont la règle <b>Inexorable</b>.</p>
             </div>
           </div>
@@ -356,6 +363,7 @@
           <div class="ploy-item strat">
             <div class="ploy-text">
               <div class="ploy-name">Répulsion cryptogravitique</div>
+              <div class="ploy-sum">Gêne le mouvement ennemi</div>
               <p>Une fois par action, la première fois qu'un agent ennemi est censé se déplacer dans votre MATRICE D'OBÉLISQUES NODAUX, la distance compte comme étant de <b>1"</b> de plus. Notez que cela signifie que si l'agent ennemi n'a pas assez de distance de mouvement (par exemple parce que c'est la fin de son mouvement), il ne peut pas se déplacer dans votre MATRICE D'OBÉLISQUES NODAUX.</p>
             </div>
           </div>
@@ -363,6 +371,7 @@
           <div class="ploy-item strat">
             <div class="ploy-text">
               <div class="ploy-name">Siphon d'âmes</div>
+              <div class="ploy-sum">Réduit les dégâts de mêlée</div>
               <p>Quand un agent ennemi est dans votre MATRICE D'OBÉLISQUES NODAUX, ou quand il combat ou riposte contre un agent CERCLE CANOPTEK ami qui est dans votre MATRICE D'OBÉLISQUES NODAUX, soustrayez <b>1</b> aux deux caractéristiques de Dégâts des armes de mêlée de l'agent ennemi (jusqu'à un minimum de <b>2</b>) jusqu'à la fin de l'activation/contre-attaque. Notez que si l'agent ennemi se déplace à travers votre MATRICE D'OBÉLISQUES NODAUX, vous appliquez ce changement à la fin de cette action de mouvement, jusqu'à la fin de l'activation/contre-attaque.</p>
             </div>
           </div>
@@ -377,6 +386,7 @@
           <div class="ploy-item fight">
             <div class="ploy-text">
               <div class="ploy-name">Flash répulsif</div>
+              <div class="ploy-sum">Ignore des dégâts normaux</div>
               <p>Utilisez ce subterfuge d'affrontement quand un dé d'attaque inflige des Dégâts Normaux à un agent CERCLE CANOPTEK ami. Si votre MATRICE D'OBÉLISQUES NODAUX est interposée, ou si cet agent ami est dans votre MATRICE D'OBÉLISQUES NODAUX, ignorez ces dégâts infligés. Notez que c'est votre adversaire qui détermine si elle est interposée (c'est-à-dire qu'il choisit depuis quels points du socle de son agent il trace les lignes de ciblage).</p>
             </div>
           </div>
@@ -384,6 +394,7 @@
           <div class="ploy-item fight">
             <div class="ploy-text">
               <div class="ploy-name">Animer les obélisques nodaux</div>
+              <div class="ploy-sum">Repositionne les obélisques nodaux</div>
               <p>Utilisez ce subterfuge d'affrontement quand c'est à votre tour d'activer ou de contre-attaquer. À la place, déplacez n'importe quel nombre de marqueurs OBÉLISQUE NODAL. Leur distance de mouvement combinée est de <b>6"</b> maximum horizontalement, et les distances sont toujours arrondies au pouce supérieur (donc si vous déplacez un marqueur de 1.5", il compte comme ayant été déplacé de 2"). Par exemple, vous pouvez déplacer un marqueur de 6", ou trois marqueurs de 1" chaque, ou toute autre combinaison qui ne dépasse pas 6". Vous pouvez aussi les déplacer de 0" (afin de sauter une activation). Dans tous les cas, votre adversaire s'active ensuite normalement.</p>
             </div>
           </div>
@@ -391,6 +402,7 @@
           <div class="ploy-item fight">
             <div class="ploy-text">
               <div class="ploy-name">Réponse nodale</div>
+              <div class="ploy-sum">Flexibilité des subterfuges strat.</div>
               <p>Utilisez ce subterfuge d'affrontement pendant l'activation d'un agent CERCLE CANOPTEK ami, avant qu'il effectue une action ou après qu'il a effectué une action. Vous pouvez soit changer un des subterfuges stratégiques que vous avez utilisé pendant ce tournant (ne payez des PC supplémentaires que si le nouveau subterfuge coûte plus cher), soit utiliser tout de suite un subterfuge stratégique (payez normalement ses PC).</p>
             </div>
           </div>
@@ -398,6 +410,7 @@
           <div class="ploy-item fight">
             <div class="ploy-text">
               <div class="ploy-name">Séide sacrificiel</div>
+              <div class="ploy-sum">Protège le Géomancien (redirection)</div>
               <p>Utilisez ce subterfuge d'affrontement quand un agent GÉOMANCIEN CERCLE CANOPTEK ami est choisi comme cible éligible d'une action Tirer ou pour être combattu pendant l'action Combattre. Choisissez 1 autre agent CANOPTEK CERCLE CANOPTEK ami visible du premier agent ami et à <b>3"</b> de lui pour qu'il devienne la cible éligible ou soit combattu (selon ce qui convient) à sa place (même si l'agent ami choisi n'est normalement pas éligible). S'il s'agit de l'action Combattre, traitez l'autre agent comme étant à portée de contrôle de l'agent qui combat pour la durée de l'action. S'il s'agit de l'action Tirer, cet autre agent n'est à couvert ou masqué que si la cible originelle l'était.</p>
               <p>Ce subterfuge n'a pas d'effet s'il s'agit de l'action Tirer et si l'arme de tir a la règle <b>Déflagration</b> ou <b>Torrent</b>.</p>
             </div>
