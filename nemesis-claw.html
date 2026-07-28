@@ -110,6 +110,10 @@
     .ploy-sum { font-size: 8.5px; font-style: italic; letter-spacing: 0.3px; margin-bottom: 3px; opacity: 0.85; }
     .ploy-item.strat .ploy-sum { color: var(--blue); }
     .ploy-item.fight .ploy-sum { color: var(--red); }
+    /* Summary tags for faction rules / abilities / equipment (editorial, non-verbatim) */
+    .rule-sum { font-size: 9px; font-style: italic; color: var(--accent2); margin: 0 0 3px; }
+    .ab-sum { font-size: 9px; font-style: italic; color: var(--accent2); margin: 0 0 2px; }
+    .eq-sum { font-size: 9px; font-style: italic; color: var(--gold); margin: 0 0 3px; }
     .ploy-text p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; }
     .ploy-text p b { color: var(--text); }
 
@@ -241,6 +245,9 @@
       .ploy-text { padding: 2px 4px; }
       .ploy-name { font-size: 6px; margin-bottom: 0; }
       .ploy-sum { font-size: 4.8px; margin-bottom: 0.5px; }
+      .rule-sum { font-size: 4.4px; margin-bottom: 0.5px; }
+      .ab-sum { font-size: 4.4px; margin-bottom: 0.3px; }
+      .eq-sum { font-size: 4.4px; margin-bottom: 0.3px; }
       .ploy-text p { font-size: 5.4px; line-height: 1.05; padding-left: 4px; }
 
       /* Operatives: 4 columns, weapon thead hidden (A/T/D/Règles is self-evident) */
@@ -319,10 +326,12 @@
       <div class="rules-grid">
         <div class="rule-cell">
           <div class="rule-name">Drapé de nuit</div>
+          <div class="rule-sum">Masqué à distance, terrain lourd</div>
           <p>Quand un agent ennemi tire sur un agent GRIFFE NÉMÉSIS ami, cet agent ami est masqué si les deux critères suivants se vérifient : il est à plus de 8" des agents ennemis dont il est visible ; il a un terrain Lourd à portée de contrôle, ou n'importe quelle partie de son socle est sous un terrain de type Promontoire.</p>
         </div>
         <div class="rule-cell">
           <div class="rule-name">Astartes</div>
+          <div class="rule-sum">Double action, contre-attaque libre</div>
           <p>À chaque activation d'agent GRIFFE NÉMÉSIS ami, il peut effectuer soit deux actions Tirer, soit deux actions Combattre. S'il s'agit de deux actions Tirer, vous devez choisir un pistolet bolter, un bolter ou un pistolet bolter à lunette pour au moins l'une d'elles.<br>Chaque agent GRIFFE NÉMÉSIS ami peut contre-attaquer quel que soit son ordre.</p>
         </div>
       </div>
@@ -455,6 +464,7 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Prescience</span><span class="ab-tag">Psychique</span></div>
+            <div class="ab-sum">Points de prescience (esquive/saut)</div>
             <p>À l'étape Préparer de chaque phase de Stratégie, vous gagnez <b>D3 points de Prescience</b>. À la fin de chaque tournant, défaussez vos points. Vous pouvez les dépenser à la phase d'Affrontement (une fois par tournant chacun) :</p>
             <ul>
               <li><b>Pressentiment :</b> Quand c'est votre tour d'activer un agent ami, vous pouvez dépenser 1 point pour sauter cette activation.</li>
@@ -464,6 +474,7 @@
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Prémonition</span><span class="ab-cost">1 PA</span><span class="ab-tag">Psychique</span></div>
+            <div class="ab-sum">Convertit prescience en PC</div>
             <p>Dépensez 1 de vos points de Prescience pour gagner <b>1 PC</b>. Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi, ni plus d'une fois par tournant.</p>
           </div>
         </div>
@@ -493,14 +504,17 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Poison Terrochimique</span></div>
+            <div class="ab-sum">Dégâts au pion terrochimique</div>
             <p>Quand un agent avec un de vos pions Terrochimiques est activé, infligez-lui <b>D3 dégâts</b>.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Terrochimique</span></div>
+            <div class="ab-sum">Empoisonne sur réussite critique</div>
             <p>À l'étape Résoudre les Dés d'Attaque, si vous infligez des dégâts grâce à une réussite critique, l'agent contre lequel l'arme est utilisée gagne un de vos pions de Terrochimique (s'il n'en a pas déjà un).</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Empoisonner l'Objectif</span><span class="ab-cost">1 PA</span></div>
+            <div class="ab-sum">Piège empoisonné sur objectif</div>
             <p>Choisissez un marqueur d'objectif que cet agent contrôle, ce marqueur gagne un de vos pions de Terrochimique. La première fois qu'un agent ennemi sans un de vos pions de Terrochimique est à portée de contrôle de ce marqueur, il gagne le pion puis <b>2D3 dégâts</b> lui sont infligés. Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi.</p>
           </div>
         </div>
@@ -577,10 +591,12 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Crisseur</span></div>
+            <div class="ab-sum">Interdit les relances ennemies</div>
             <p>Quand un agent ennemi à <b>3"</b> de cet agent tire, combat ou riposte, votre adversaire ne peut pas relancer ses dés d'attaque.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Soif de Cruauté</span></div>
+            <div class="ab-sum">Boost mêlée contre blessé</div>
             <p>Quand cet agent combat contre un agent ennemi <b>blessé</b>, les griffes Lightning de cet agent ont la règle <b>Létale 4+</b>.</p>
           </div>
         </div>
@@ -608,10 +624,12 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Faites-leur la Peau</span></div>
+            <div class="ab-sum">Bloque un ennemi (objectifs)</div>
             <p>Une fois par tournant, quand cet agent neutralise un agent ennemi à sa portée de contrôle, vous pouvez choisir un autre agent ennemi visible de cet agent et à <b>6"</b> de lui ou de l'agent ennemi neutralisé. Jusqu'au début du prochain tournant, cet autre agent ennemi ne peut ni contrôler de marqueurs ni effectuer l'action Ramasser un Marqueur ou des actions de mission.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Tyran des Fosses de Dépeçage</span></div>
+            <div class="ab-sum">Réduit les dégâts subis</div>
             <p>Quand cet agent combat ou riposte, les Dégâts Normaux et Critiques de <b>3 ou plus</b> lui infligent <b>1 dégât de moins</b>.</p>
           </div>
         </div>
@@ -639,10 +657,12 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Porte-icône</span></div>
+            <div class="ab-sum">Bonus de contrôle d'objectifs</div>
             <p>Quand vous déterminez le contrôle d'un marqueur, traitez la LPA de cet agent comme <b>supérieure de 1</b>. Il ne s'agit pas d'une modification de sa LPA, d'autres modifications peuvent donc se cumuler avec cette règle.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Imitation Déconcertante</span><span class="ab-cost">1 PA</span><span class="ab-tag">Psychique</span></div>
+            <div class="ab-sum">Perturbe un agent ennemi</div>
             <p>Choisissez 1 agent ennemi à <b>6"</b> de cet agent, puis choisissez 1 des choses suivantes (une fois par bataille chacun) :</p>
             <ul>
               <li>Jusqu'à la fin de sa prochaine activation, soustrayez <b>1 à sa LPA</b>.</li>
@@ -678,6 +698,7 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Tortionnaire cruel</span></div>
+            <div class="ab-sum">Létale contre ennemi affaibli</div>
             <p>Quand cet agent tire sur, combat ou riposte contre un agent ennemi <b>estropié</b>, ou un agent ennemi qui a une caractéristique de Points de Vie de <b>7 ou moins</b>, ses armes ont la règle <b>Létale 5+</b>.</p>
           </div>
         </div>
@@ -694,21 +715,25 @@
 
       <div class="eq">
         <div class="eq-name">Chaînes de sujétion</div>
+        <div class="eq-sum">Empêche la retraite ennemie</div>
         <p>Quand un agent ennemi va effectuer l'action Battre en Retraite alors qu'il est à portée de contrôle d'un agent GRIFFE NÉMÉSIS ami, s'il n'y a pas d'autre agent ennemi à portée de contrôle de l'agent ami, vous pouvez utiliser cette règle. Jetez <b>deux D6</b>, ou <b>un D6</b> si l'agent ennemi a une caractéristique de PV plus élevée. Si au moins un dé donne <b>4+</b>, l'agent ennemi ne peut pas effectuer cette action, aucun PA n'est dépensé et vous ne pouvez plus utiliser cette règle pendant ce tournant.</p>
       </div>
 
       <div class="eq">
         <div class="eq-name">Brouilleurs de transmissions</div>
+        <div class="eq-sum">Bloque l'amélioration de LPA</div>
         <p>Quand un agent ennemi est à <b>3"</b> d'un agent GRIFFE NÉMÉSIS ami, la caractéristique de LPA de l'agent ennemi ne peut pas être améliorée. Notez que cela n'affecte pas les caractéristiques de LPA déjà modifiées.</p>
       </div>
 
       <div class="eq">
         <div class="eq-name">Trophée macabre</div>
+        <div class="eq-sum">Réduit les attaques ennemies</div>
         <p>Une fois par bataille, quand un agent GRIFFE NÉMÉSIS ami neutralise un agent ennemi à <b>2"</b> de lui, cet agent ami gagne un pion de Trophée Macabre (s'il n'en a pas déjà un). Quand un agent ami avec ce pion est à <b>2"</b> et visible d'un agent ennemi, soustrayez <b>1 à la caractéristique d'Attaques</b> des armes dudit agent ennemi.</p>
       </div>
 
       <div class="eq">
         <div class="eq-name">Peau dépecée</div>
+        <div class="eq-sum">Empêche relances de 1 ennemies</div>
         <p>Quand un agent ennemi tire sur, combat ou riposte contre un agent GRIFFE NÉMÉSIS ami à <b>2"</b> de lui, votre adversaire ne peut pas relancer ses dés d'attaque dont le résultat est <b>1</b>.</p>
       </div>
 

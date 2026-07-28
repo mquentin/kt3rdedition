@@ -112,6 +112,10 @@
     .ploy-sum { font-size: 8.5px; font-style: italic; letter-spacing: 0.3px; margin-bottom: 3px; opacity: 0.85; }
     .ploy-item.strat .ploy-sum { color: var(--blue); }
     .ploy-item.fight .ploy-sum { color: var(--red); }
+    /* Summary tags for faction rules / abilities / equipment (editorial, non-verbatim) */
+    .rule-sum { font-size: 9px; font-style: italic; color: var(--accent2); margin: 0 0 3px; }
+    .ab-sum { font-size: 9px; font-style: italic; color: var(--accent2); margin: 0 0 2px; }
+    .eq-sum { font-size: 9px; font-style: italic; color: var(--gold); margin: 0 0 3px; }
     .ploy-text p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; }
     .ploy-text p b { color: var(--text); }
     .ploy-text ul { margin: 3px 0 0 10px; padding-left: 12px; }
@@ -219,7 +223,7 @@
     @media print {
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-      body { font-size: 7px; background: #fff; line-height: 1.15; }
+      body { font-size: 7px; background: #fff; line-height: 1.08; }
 
       header { padding: 2px 8px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--accent2); }
       header h1 { font-size: 11px; }
@@ -227,18 +231,18 @@
       .tag { font-size: 6px; padding: 1px 3px; }
 
       .page { padding: 3px 0 0; max-width: 100%; }
-      .section { margin-bottom: 4px; }
+      .section { margin-bottom: 2px; }
 
-      .info-band { display: grid; grid-template-columns: 1fr 2.2fr 1.6fr 1.6fr; gap: 4px; margin-bottom: 4px; align-items: start; }
+      .info-band { display: grid; grid-template-columns: 1fr 2.2fr 1.6fr 1.6fr; gap: 3px; margin-bottom: 3px; align-items: start; }
       .top-row, .ploys-section, .ploys-row { display: contents; }
 
-      .box-title { padding: 1px 5px; font-size: 6px; }
-      .box-body { padding: 2px 5px; font-size: 6.5px; line-height: 1.15; }
+      .box-title { padding: 1px 5px; font-size: 5.8px; }
+      .box-body { padding: 2px 5px; font-size: 5.6px; line-height: 1.08; }
       .rule-cell { padding: 2px 5px; }
-      .rule-name { font-size: 6.5px; margin-bottom: 1px; }
-      .rule-cell p { font-size: 6px; line-height: 1.15; padding-left: 5px; }
+      .rule-name { font-size: 6px; margin-bottom: 1px; }
+      .rule-cell p { font-size: 5.3px; line-height: 1.05; padding-left: 5px; }
       .rule-cell ul { margin-left: 5px; }
-      .rule-cell ul li { font-size: 6px; line-height: 1.15; }
+      .rule-cell ul li { font-size: 5.3px; line-height: 1.05; }
       .sec-title { font-size: 6px; margin-bottom: 2px; padding-bottom: 1px; }
       .rules-grid { grid-template-columns: 1fr 1fr; }
 
@@ -249,11 +253,14 @@
       .pip-cost { font-size: 9px; }
       .pip-label { font-size: 6px; }
       .ploy-text { padding: 2px 4px; }
-      .ploy-name { font-size: 6.5px; margin-bottom: 0; }
-      .ploy-sum { font-size: 4.8px; margin-bottom: 0.5px; }
-      .ploy-text p { font-size: 6px; line-height: 1.15; padding-left: 4px; }
+      .ploy-name { font-size: 6px; margin-bottom: 0; }
+      .ploy-sum { font-size: 4.6px; margin-bottom: 0.5px; }
+      .rule-sum { font-size: 4.4px; margin-bottom: 0.4px; }
+      .ab-sum { font-size: 4.4px; margin-bottom: 0.3px; }
+      .eq-sum { font-size: 4.4px; margin-bottom: 0.3px; }
+      .ploy-text p { font-size: 5.3px; line-height: 1.05; padding-left: 4px; }
       .ploy-text ul { margin-left: 4px; }
-      .ploy-text ul li { font-size: 6px; line-height: 1.15; }
+      .ploy-text ul li { font-size: 5.3px; line-height: 1.05; }
 
       .ops-grid { grid-template-columns: repeat(4, 1fr); gap: 3px; }
       .op-head { padding: 2px 4px; }
@@ -270,20 +277,20 @@
       .rt { font-size: 5.5px; padding: 0 2px; }
       .abilities { padding: 2px 4px; gap: 1px; }
       .ab-head { margin-bottom: 1px; }
-      .ab-name { font-size: 6.5px; }
-      .ab p { font-size: 6px; line-height: 1.15; padding-left: 4px; }
+      .ab-name { font-size: 6px; }
+      .ab p { font-size: 5.3px; line-height: 1.05; padding-left: 4px; }
       .ab ul { margin-left: 4px; }
-      .ab ul li { font-size: 6px; line-height: 1.15; }
-      .ab-cost, .ab-tag, .ab-strat { font-size: 5.5px; padding: 0 2px; }
+      .ab ul li { font-size: 5.3px; line-height: 1.05; }
+      .ab-cost, .ab-tag, .ab-strat { font-size: 5.3px; padding: 0 2px; }
 
       .equip-grid { grid-template-columns: repeat(4, 1fr); }
       .eq { padding: 2px 4px; border-top-width: 2px; }
-      .eq-name { font-size: 6.5px; margin-bottom: 1px; }
-      .eq p { font-size: 6px; line-height: 1.15; }
+      .eq-name { font-size: 6px; margin-bottom: 1px; }
+      .eq p { font-size: 5.3px; line-height: 1.05; }
 
       .weapon-rules { margin-bottom: 1px; }
       .wr-glossary { column-count: 5; column-gap: 5px; }
-      .wr-def { font-size: 4.6px; line-height: 1.05; margin-bottom: 1px; }
+      .wr-def { font-size: 4.3px; line-height: 1.0; margin-bottom: 0.5px; }
 
       footer { padding: 2px; font-size: 6.5px; }
 
@@ -328,10 +335,12 @@
       <div class="rules-grid">
         <div class="rule-cell">
           <div class="rule-name">Tunnel</div>
+          <div class="rule-sum">crée un réseau souterrain</div>
           <p>À la fin de l'étape Placer les Agents, placez votre marqueur de Tunnel numéro 0 sur le sol de la killzone, entièrement dans votre zone d'insertion et au contact de votre bord de killzone. En guise de MANŒUVRE STRATÉGIQUE aux quatre premiers tournants, vous pouvez placer votre marqueur de Tunnel du numéro suivant sur le sol de la killzone entièrement à <b>5"</b> de votre marqueur de Tunnel précédent. Une fois cinq marqueurs de Tunnel placés, n'en placez pas plus. Vos marqueurs de Tunnel et la zone entre vos marqueurs qui se suivent créent votre TUNNEL.</p>
         </div>
         <div class="rule-cell">
           <div class="rule-name">Instincts prédateurs</div>
+          <div class="rule-sum">double attaque et contre-attaque</div>
           <p>Pendant l'activation de chaque agent RÔDEUR ami, il peut effectuer deux actions Combattre. Chaque agent RÔDEUR ami peut contre-attaquer quel que soit son ordre. Quand il le fait :</p>
           <ul>
             <li>Vous pouvez d'abord changer son ordre, ou bien changer son ordre au lieu d'effectuer une action (en ce dernier cas, il compte quand même comme ayant contre-attaqué à ce tournant).</li>
@@ -340,6 +349,7 @@
         </div>
         <div class="rule-cell" style="grid-column: 1 / -1;">
           <div class="rule-name">Creuser</div>
+          <div class="rule-sum">déploiement et déplacement souterrain</div>
           <p>Quand vous placez une kill team de RÔDEURS avant la bataille, vos deux premiers agents doivent être placés normalement. Chaque autre agent RÔDEUR ami placé ensuite peut être placé sous terre (mis de côté). À la phase d'Affrontement, les agents RÔDEURS amis placés sous terre sont activés et peuvent contre-attaquer normalement. Quand un agent RÔDEUR ami est sous terre, il ne peut effectuer aucune autre action que Creuser. À la fin de la bataille, chaque agent RÔDEUR ami qui est sous terre est neutralisé.<br>
           <b>Creuser (1 PA) :</b> Si cet agent est sous terre, placez-le sur votre TUNNEL à un endroit où il peut être placé (il n'est plus sous terre). Jusqu'à la fin de l'activation ou de la contre-attaque, soustrayez <b>2"</b> à sa caractéristique de Mouvement. Sinon, si cet agent est sur la killzone et sur votre TUNNEL, retirez-le de la killzone : il est à présent sous terre. Un agent ne peut pas effectuer cette action tant qu'il porte un marqueur, ou s'il n'est ni sous terre, ni sur votre TUNNEL.</p>
         </div>
@@ -479,6 +489,7 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Crête Neuroprédatrice</span></div>
+            <div class="ab-sum">gêne les ennemis proches</div>
             <p>Quand vous déterminez le contrôle d'un marqueur, traitez la somme des caractéristiques de LPA des agents ennemis qui le contestent comme étant inférieure de <b>1</b> si au moins un de ces agents ennemis est à <b>3"</b> de cet agent. Quand un agent ennemi est à <b>3"</b> de cet agent :</p>
             <ul>
               <li>Votre adversaire doit dépenser <b>1PA supplémentaire</b> pour que cet agent ennemi effectue l'action Ramasser un Marqueur et les actions de mission.</li>
@@ -487,6 +498,7 @@
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Lien Synaptique</span><span class="ab-strat">Manœuvre Strat.</span></div>
+            <div class="ab-sum">gagne des PC (risqué)</div>
             <p>Si cet agent n'est pas neutralisé. Jetez <b>1 D6</b> et comparez le résultat au numéro du tournant actuel ; si le résultat est :</p>
             <ul>
               <li>Au moins deux fois plus grand, vous gagnez <b>1PC</b>.</li>
@@ -520,10 +532,12 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">*Poison</span></div>
+            <div class="ab-sum">poison : dégâts à l'activation</div>
             <p>À l'étape Résoudre les Dés d'Attaque, si vous infligez des dégâts avec une ou plusieurs réussites critiques, l'agent contre lequel cette arme est utilisée gagne un de vos pions de Poison (s'il n'en a pas déjà un). Chaque fois qu'un agent qui a un de vos pions de Poison est activé, infligez-lui <b>D3 dégâts</b>.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Fente Toxique</span><span class="ab-cost">1 PA</span></div>
+            <div class="ab-sum">dégâts et poison souterrains</div>
             <p>Choisissez 1 agent ennemi à <b>2"</b> de cet agent. Sinon, si cet agent est sous terre, choisissez 1 agent ennemi sur votre TUNNEL. Infligez <b>D3+2 dégâts</b> à cet agent ennemi et il gagne un de vos pions de Poison (s'il n'en a pas déjà un). Cet agent peut effectuer cette action tant qu'il est sous terre.</p>
           </div>
         </div>
@@ -551,10 +565,12 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Embuscade Souterraine</span></div>
+            <div class="ab-sum">interruption depuis le tunnel</div>
             <p>Une fois par tournant lors de la phase d'Affrontement, après qu'un agent ennemi a effectué une action lors de laquelle il s'est déplacé de plus de <b>2"</b> et finit à <b>2"</b> de votre TUNNEL, si cet agent est sous terre et est soit préparé, soit n'a pas contre-attaqué pendant ce tournant, vous pouvez interrompre pour utiliser cette règle. En ce cas, activez ou contre-attaquez avec cet agent, mais il doit combattre contre ou tirer sur cet agent ennemi en premier. Après avoir résolu l'activation/contre-attaque de cet agent, continuez l'activation/contre-attaque de l'agent ennemi.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Chasseur Hypersensoriel</span></div>
+            <div class="ab-sum">charge en dissimulation</div>
             <p>Cet agent peut effectuer l'action Charger alors qu'il a un ordre de Dissimulation s'il a effectué l'action Creuser pendant la même activation/contre-attaque.</p>
           </div>
         </div>
@@ -584,10 +600,12 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">*Poison</span></div>
+            <div class="ab-sum">poison : dégâts à l'activation</div>
             <p>À l'étape Résoudre les Dés d'Attaque, si vous infligez des dégâts avec une ou plusieurs réussites critiques, l'agent contre lequel cette arme est utilisée gagne un de vos pions de Poison (s'il n'en a pas déjà un). Chaque fois qu'un agent qui a un de vos pions de Poison est activé, infligez-lui <b>D3 dégâts</b>.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Gonfler le sac dorsal</span><span class="ab-cost">1 PA</span></div>
+            <div class="ab-sum">boost du trait venimeux</div>
             <p>Jusqu'à ce que cet agent ait tiré avec son trait venimeux, qu'il ait effectué de nouveau cette action ou effectué l'action Creuser (selon ce qui survient en premier), tous les profils de son trait venimeux ont la règle d'arme <b>Létale 5+</b>, ont leur caractéristique d'Attaque augmentée de <b>1</b>, et la règle Portée 8" est retirée.</p>
           </div>
         </div>
@@ -615,6 +633,7 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Comportement Instinctif</span></div>
+            <div class="ab-sum">létale contre cibles affaiblies</div>
             <p>Quand cet agent tire sur, combat ou riposte contre un agent ennemi <b>estropié</b>, ou un agent ennemi qui a effectué l'action Battre en Retraite pendant ce tournant, ses armes ont la règle <b>Létale 5+</b>.</p>
           </div>
         </div>
@@ -642,10 +661,12 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Carapace Renforcée</span></div>
+            <div class="ab-sum">réduit les gros dégâts</div>
             <p>Les Dégâts Normaux et Critiques de <b>4 ou plus</b> infligent <b>1 dégât de moins</b> à cet agent.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">*Broyer</span></div>
+            <div class="ab-sum">dégâts bonus en mêlée</div>
             <p>Chaque fois que vous frappez, tirez au dé avec votre adversaire, en ajoutant <b>1</b> à votre résultat si l'agent contre lequel cette arme est utilisée a une caractéristique de PV de <b>9 ou moins</b>. Si vous gagnez, infligez à l'agent concerné autant de dégâts que la différence entre les résultats des dés (jusqu'à un maximum de <b>3 dégâts supplémentaires</b>).</p>
           </div>
         </div>
@@ -662,21 +683,25 @@
 
       <div class="eq">
         <div class="eq-name">Chromatospores de camouflage</div>
+        <div class="eq-sum">sauvegarde de couvert bonus</div>
         <p>Chaque fois qu'un agent tire sur un agent RÔDEUR ami, si vous pouvez conserver une ou plusieurs sauvegardes de couvert, vous pouvez conserver <b>1 sauvegarde de couvert supplémentaire</b>. Ceci ne se cumule pas avec les sauvegardes améliorées par le terrain de type Promontoire.</p>
       </div>
 
       <div class="eq">
         <div class="eq-name">Sang acide</div>
+        <div class="eq-sum">riposte de dégâts en mêlée</div>
         <p>Quand un agent RÔDEUR ami combat ou riposte, chaque fois qu'un dé d'attaque lui inflige des dégâts, jetez <b>1 D6</b> : sur <b>5+</b>, infligez <b>1 dégât</b> à l'agent ennemi à cette séquence.</p>
       </div>
 
       <div class="eq">
         <div class="eq-name">Chair métamorphique</div>
+        <div class="eq-sum">soin à l'activation</div>
         <p>Quand un agent RÔDEUR ami est activé, il récupère jusqu'à <b>D3 PV perdus</b>.</p>
       </div>
 
       <div class="eq">
         <div class="eq-name">Sens amplifiés</div>
+        <div class="eq-sum">relance de l'initiative</div>
         <p>Une fois par bataille, après avoir tiré au dé pour décider l'initiative, si un agent RÔDEUR ami est sous terre et si un agent ennemi est à <b>5"</b> de votre TUNNEL, vous pouvez relancer votre dé.</p>
       </div>
 

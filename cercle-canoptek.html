@@ -106,6 +106,10 @@
     .ploy-sum { font-size: 8.5px; font-style: italic; letter-spacing: 0.3px; margin-bottom: 3px; opacity: 0.85; }
     .ploy-item.strat .ploy-sum { color: var(--blue); }
     .ploy-item.fight .ploy-sum { color: var(--red); }
+    /* Summary tags for faction rules / abilities / equipment (editorial, non-verbatim) */
+    .rule-sum { font-size: 9px; font-style: italic; color: var(--accent2); margin: 0 0 3px; }
+    .ab-sum { font-size: 9px; font-style: italic; color: var(--accent2); margin: 0 0 2px; }
+    .eq-sum { font-size: 9px; font-style: italic; color: var(--gold); margin: 0 0 3px; }
     .ploy-text p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; margin-bottom: 4px; }
     .ploy-text p:last-child { margin-bottom: 0; }
     .ploy-text p b { color: var(--text); }
@@ -225,7 +229,7 @@
       .box-body .comp-note { font-size: 5.3px; }
       .rule-cell { padding: 2px 5px; }
       .rule-name { font-size: 6px; margin-bottom: 1px; }
-      .rule-cell p { font-size: 5.3px; line-height: 1.02; padding-left: 5px; margin-bottom: 1px; }
+      .rule-cell p { font-size: 5.1px; line-height: 1.0; padding-left: 5px; margin-bottom: 1px; }
       .rule-cell ul { margin-left: 5px; }
       .rule-cell ul li { font-size: 5.3px; line-height: 1.02; }
       .sec-title { font-size: 6px; margin-bottom: 1px; padding-bottom: 1px; }
@@ -236,6 +240,9 @@
       .ploy-item { padding: 2px 4px 2px 5px; border-left-width: 2px; }
       .ploy-name { font-size: 6px; margin-bottom: 0; }
       .ploy-sum { font-size: 4.8px; margin-bottom: 0.5px; }
+      .rule-sum { font-size: 4.4px; margin-bottom: 0.5px; }
+      .ab-sum { font-size: 4.4px; margin-bottom: 0.3px; }
+      .eq-sum { font-size: 4.4px; margin-bottom: 0.3px; }
       .ploy-text p { font-size: 5px; line-height: 1.0; padding-left: 4px; margin-bottom: 1px; }
       .ploy-text ul { margin-left: 4px; }
       .ploy-text ul li { font-size: 5px; line-height: 1.0; }
@@ -259,19 +266,19 @@
       .abilities { padding: 2px 4px; gap: 1px; }
       .ab-head { margin-bottom: 1px; }
       .ab-name { font-size: 6px; }
-      .ab p { font-size: 5.3px; line-height: 1.02; padding-left: 4px; margin-bottom: 0.5px; }
+      .ab p { font-size: 5px; line-height: 1.0; padding-left: 4px; margin-bottom: 0.5px; }
       .ab ul { margin-left: 4px; }
-      .ab ul li { font-size: 5.3px; line-height: 1.02; }
+      .ab ul li { font-size: 5px; line-height: 1.0; }
       .ab-cost, .ab-tag { font-size: 5.3px; padding: 0 2px; }
 
       .equip-grid { grid-template-columns: repeat(4, 1fr); }
       .eq { padding: 1px 4px; border-top-width: 2px; }
       .eq-name { font-size: 5.6px; margin-bottom: 1px; }
-      .eq p { font-size: 5px; line-height: 1.02; }
+      .eq p { font-size: 4.7px; line-height: 1.0; }
 
       .weapon-rules { margin-bottom: 1px; }
       .wr-glossary { column-count: 5; column-gap: 5px; }
-      .wr-def { font-size: 4.2px; line-height: 1.0; margin-bottom: 1px; }
+      .wr-def { font-size: 4px; line-height: 1.0; margin-bottom: 0.5px; }
 
       footer { padding: 2px; font-size: 6px; }
 
@@ -323,6 +330,7 @@
       <div class="rules-grid">
         <div class="rule-cell" style="grid-column: 1 / -1;">
           <div class="rule-name">Matrice d'obélisques nodaux</div>
+          <div class="rule-sum">Zone de contrôle et bonus</div>
           <p>En tant que <b>MANŒUVRE STRATÉGIQUE</b> au premier tournant, placez vos trois marqueurs OBÉLISQUE NODAL entièrement sur votre territoire. En tant que <b>MANŒUVRE STRATÉGIQUE</b> à chaque tournant après le premier, vous pouvez déplacer chacun de vos marqueurs OBÉLISQUE NODAL de jusqu'à <b>3"</b> horizontalement.</p>
           <p>Un marqueur OBÉLISQUE NODAL contrôle les autres marqueurs situés à <b>1"</b> qu'aucun agent ennemi ne conteste (dans ce contexte, considérez vos marqueurs OBÉLISQUE NODAL comme des agents amis). Si plusieurs joueurs sont censés utiliser leurs marqueurs OBÉLISQUE NODAL pour contrôler le même marqueur, aucun marqueur OBÉLISQUE NODAL ne le contrôle.</p>
           <p>Quand un de vos marqueurs OBÉLISQUE NODAL est horizontalement à <b>6"</b> d'un autre de vos marqueurs OBÉLISQUE NODAL, ces marqueurs et la zone qui les sépare créent une MATRICE D'OBÉLISQUES NODAUX qui s'étend verticalement au-dessus et en dessous (en d'autres termes, la hauteur réelle sur la killzone n'est pas prise en compte). Si vos trois marqueurs OBÉLISQUE NODAL remplissent cette condition, ils créent une zone combinée de MATRICE D'OBÉLISQUES NODAUX.</p>
@@ -450,20 +458,24 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Contrôle d'Obélisque Nodal</span></div>
+            <div class="ab-sum">Contrôle d'objectifs à distance</div>
             <p>Quand cet agent va effectuer une action de mission (sauf Récupérer, voir Opés Approuvées 2025), si cela nécessite que cet agent contrôle un marqueur d'objectif, vous pouvez à la place déterminer le contrôle depuis un de vos marqueurs d'OBÉLISQUE NODAL (voir la règle de faction Matrice d'Obélisques Nodaux). Quand cet agent va effectuer l'action Actionner une Écoutille, vous pouvez à la place ouvrir ou fermer une écoutille dont le point d'accès se trouve à <b>1"</b> d'un de vos marqueurs d'OBÉLISQUE NODAL. Notez que vous devez toujours remplir les conditions de l'action Actionner une Écoutille.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Perturbation géomantique</span><span class="ab-cost">1 PA</span></div>
+            <div class="ab-sum">Dégâts de zone sur terrain</div>
             <p>Choisissez un point sur un élément de terrain ; ce point doit être visible par et à <b>8"</b> de cet agent. Jetez séparément <b>2D6</b> pour chaque agent à <b>2"</b> de ce point. Si le résultat est supérieur aux PV restants de cet agent, infligez-lui des dégâts égaux à la différence.</p>
             <p class="restr">Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi, ou tant qu'il a un ordre de Dissimulation.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Contrôle canoptek</span><span class="ab-cost">1 PA</span></div>
+            <div class="ab-sum">Action gratuite pour un Canoptek</div>
             <p><b>SOUTIEN</b>. Choisissez 1 agent CANOPTEK CERCLE CANOPTEK ami visible de cet agent et à <b>6"</b> de lui. Sinon, vous pouvez choisir un agent CANOPTEK CERCLE CANOPTEK ami visible par cet agent et dans votre MATRICE D'OBÉLISQUES NODAUX (SOUTIEN ne s'applique pas à cette sélection). L'agent choisi peut immédiatement effectuer gratuitement une action de 1PA ; il ne peut pas se déplacer de plus de <b>2"</b> ou être retiré et replacé à plus de <b>2"</b> pendant cette action.</p>
             <p class="restr">Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi ou quand il contre-attaque.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Brèche moléculaire</span><span class="ab-cost">1 PA</span></div>
+            <div class="ab-sum">Téléportation d'un allié</div>
             <p><b>SOUTIEN</b>. Choisissez 1 agent CERCLE CANOPTEK ami visible de cet agent et à <b>6"</b> de lui. Sinon, vous pouvez choisir un agent CERCLE CANOPTEK ami visible par cet agent et dans votre MATRICE D'OBÉLISQUES NODAUX (SOUTIEN ne s'applique pas à cette sélection).</p>
             <p>La prochaine fois que l'agent choisi effectue une action qui le fait se déplacer, ne le déplacez pas. À la place, retirez-le de la killzone et placez-le à nouveau entièrement à une distance inférieure ou égale à sa caractéristique de Mouvement (ou <b>3"</b> en cas de Sprint) de sa position d'origine, en mesurant seulement la distance horizontale (sur une killzone qui utilise les règles de combats rapprochés, ex : Killzone : Monde-nécropole, cette distance peut être mesurée par-dessus et à travers un terrain de type Mur et l'agent peut être placé de l'autre côté). Notez qu'il ne gagne pas de distance supplémentaire quand il effectue l'action Charger. Il doit être placé à un endroit où il peut être placé, et sauf s'il s'agit de l'action Charger, il ne peut pas être placé à portée de contrôle d'un agent ennemi.</p>
             <p class="restr">Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi.</p>
@@ -493,11 +505,13 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Surcharge</span><span class="ab-cost">1 PA</span></div>
+            <div class="ab-sum">Boost de LPA allié</div>
             <p>Choisissez 1 autre agent CANOPTEK CERCLE CANOPTEK ami visible par cet agent et à <b>3"</b> de lui. Sinon, si cet agent est dans votre MATRICE D'OBÉLISQUES NODAUX, vous pouvez choisir un autre agent CANOPTEK CERCLE CANOPTEK ami dans votre MATRICE D'OBÉLISQUES NODAUX. Jusqu'à la fin de la prochaine activation de l'agent choisi, ajoutez <b>1</b> à sa caractéristique de LPA.</p>
             <p class="restr">Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Surtension crâniale</span><span class="ab-cost">1 PA</span></div>
+            <div class="ab-sum">Réduit la LPA ennemie</div>
             <p>Choisissez 1 agent ennemi visible par cet agent et à <b>3"</b> de lui. Sinon, si cet agent est dans votre MATRICE D'OBÉLISQUES NODAUX, vous pouvez choisir un agent ennemi dans votre MATRICE D'OBÉLISQUES NODAUX. Jusqu'à la fin de la prochaine activation de l'agent ennemi, soustrayez <b>1</b> à sa caractéristique de LPA.</p>
             <p class="restr">Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi.</p>
           </div>
@@ -526,10 +540,12 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Réanimer</span></div>
+            <div class="ab-sum">Empêche une neutralisation alliée</div>
             <p>Une fois par tournant, quand un autre agent CERCLE CANOPTEK ami devrait être neutralisé, si ce dernier est visible par cet agent et à <b>6"</b> de lui, ou si lui et cet agent sont dans votre MATRICE D'OBÉLISQUES NODAUX, vous pouvez utiliser cette règle, tant qu'aucun des deux agents n'est à portée de contrôle d'un agent ennemi. Dans ce cas, l'autre agent ami n'est pas neutralisé et a <b>1 PV</b> restant et ne peut pas être neutralisé pour le restant de cette action. Après cette action, il peut faire immédiatement une action Sprinter gratuite, mais doit la terminer à portée de contrôle de cet agent ou dans votre MATRICE D'OBÉLISQUES NODAUX. Soustrayez <b>1</b> de la LPA des deux agents jusqu'à la fin de leurs prochaines activations respectives, et si cette règle a été utilisée pendant l'activation de l'autre agent ami, cette activation se termine. Vous ne pouvez pas utiliser cette règle si cet agent est neutralisé, ou s'il s'agit d'une action Tirer et que cet agent devrait être une cible principale ou secondaire.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Faisceau de nanoscarabées</span><span class="ab-cost">1 PA</span></div>
+            <div class="ab-sum">Soin d'un allié</div>
             <p>Choisissez 1 agent CERCLE CANOPTEK ami visible par cet agent et à <b>6"</b> de lui. Sinon, si cet agent est dans votre MATRICE D'OBÉLISQUES NODAUX, vous pouvez choisir un autre agent CERCLE CANOPTEK ami dans votre MATRICE D'OBÉLISQUES NODAUX. L'agent choisi récupère jusqu'à <b>3D3 PV perdus</b>. Cela ne peut pas être un agent pour lequel la règle Réanimer a été utilisée pendant ce tournant.</p>
             <p class="restr">Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi, ou plus d'une fois par tournant.</p>
           </div>
@@ -560,14 +576,17 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Défense Agressive</span></div>
+            <div class="ab-sum">Riposte à la neutralisation</div>
             <p>Si cet agent est neutralisé par un agent ennemi à <b>2"</b> de lui, jetez un <b>D3</b> : sur <b>2+</b>, infligez <b>1 dégât</b> à l'agent ennemi.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Assemblage Dispensable</span></div>
+            <div class="ab-sum">Ignoré pour les opés adverses</div>
             <p>Cet agent est ignoré pour l'opé de Nettoyage/Élimination de votre adversaire (quand il est neutralisé et pour déterminer votre nombre initial d'agents). Il est aussi ignoré pour les conditions de victoire et le marquage de PdV si l'une ou l'autre de ces conditions nécessitent que des agents « s'échappent », « survivent » ou soient neutralisés par des agents ennemis (si cet agent s'échappe/survit/est neutralisé, pour déterminer combien d'agents doivent s'échapper/survivre/être neutralisés, etc.).</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Vermine Inexorable</span></div>
+            <div class="ab-sum">Renfort d'un guerrier</div>
             <p>En tant que <b>MANŒUVRE STRATÉGIQUE</b> à chaque tournant après le premier, si vous avez moins de trois agents GUERRIER CERCLE CANOPTEK amis qui ne sont pas neutralisés, vous pouvez en placer un autre préparé et avec un ordre de Dissimulation entièrement sur votre zone d'insertion (vous pouvez choisir ses options d'arme normalement).</p>
           </div>
         </div>
@@ -597,14 +616,17 @@
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Arme Sentinelle</span></div>
+            <div class="ab-sum">Annule le couvert léger</div>
             <p>Quand votre adversaire choisit une cible éligible, si cet agent a un ordre de Dissimulation, il ne peut pas utiliser le terrain Léger comme couvert. Même si cela peut permettre de prendre cet agent pour cible (à condition qu'il soit visible), cela n'annule pas sa sauvegarde de couvert (le cas échéant).</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Inflexible</span></div>
+            <div class="ab-sum">LPA de 3 sur objectifs</div>
             <p>Quand vous déterminez le contrôle d'un marqueur, vous pouvez considérer la caractéristique de LPA de cet agent comme étant de <b>3</b>. Dans ce cas, cela prend le pas sur toute autre règle, et tout changement à sa caractéristique de LPA est ignoré dans le cadre de la règle Inflexible.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">*Bannissement Dimensionnel</span></div>
+            <div class="ab-sum">Neutralisation directe possible</div>
             <p>Après que cet agent a utilisé cette arme, si vous avez infligé des dégâts ou conservé une ou plusieurs réussites critiques, jetez <b>2D6</b> si la cible n'a pas été neutralisée : si le résultat est supérieur aux PV restants de la cible, cette dernière est neutralisée (ce qui prend le pas sur les règles qui évitent d'être incapacité, ex. Médic!, Frénésie de RAVAGEUR AFFREGOR) et votre adversaire ne peut pas placer de marqueur de Réanimation (CERCLE HIÉROTEK) pour l'agent concerné, le cas échéant.</p>
           </div>
         </div>
@@ -621,21 +643,25 @@
 
       <div class="eq">
         <div class="eq-name">Canopes à nanoscarabées</div>
+        <div class="eq-sum">Soin à l'activation</div>
         <p>Quand un agent CERCLE CANOPTEK ami est activé, il récupère <b>D3 PV perdus</b>.</p>
       </div>
 
       <div class="eq">
         <div class="eq-name">Disrupteur de phase</div>
+        <div class="eq-sum">Réduit la Perforante ennemie</div>
         <p>Une fois par tournant, quand un agent tire sur un agent GÉOMANCIEN CERCLE CANOPTEK ami, au début de l'étape Jeter les Dés de Défense, vous pouvez utiliser cette règle. Dans ce cas, dégradez de <b>1</b> le x de la règle <b>Perforante</b> (le cas échéant) jusqu'à la fin de cette séquence. Notez que la règle Perforante 1 serait donc ignorée.</p>
       </div>
 
       <div class="eq">
         <div class="eq-name">Obélisques nodaux éveillés</div>
+        <div class="eq-sum">Anime les obélisques gratuitement</div>
         <p>Après avoir révélé cette option d'équipement, jetez un <b>D3</b>. Vous pouvez utiliser le subterfuge d'affrontement Animer les Obélisques Nodaux pour <b>0PC</b> autant de fois pendant la bataille que le résultat du D3.</p>
       </div>
 
       <div class="eq">
         <div class="eq-name">Manipulateur de matrice</div>
+        <div class="eq-sum">Géomancien = 4e obélisque</div>
         <p>Une fois par bataille, pendant l'activation ou la contre-attaque d'un agent CERCLE CANOPTEK ami, vous pouvez utiliser cette règle. Dans ce cas, jusqu'à la fin de l'activation/contre-attaque, un agent GÉOMANCIEN CERCLE CANOPTEK ami compte comme votre quatrième marqueur d'OBÉLISQUE NODAL.</p>
       </div>
 

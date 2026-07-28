@@ -12,7 +12,7 @@ Every layout, font size, and spacing decision must serve this goal. If content o
 **2. Exact wording from the source.**
 Every rule, ability, ploy, and equipment description must be copied verbatim from kt.wargamebuilder.com. Do not paraphrase, summarise, or rewrite. Bold tags may be added on terms already emphasised in the source. No other editorial changes.
 
-The **only** permitted exception is the compulsory **ploy summary tag** (see Step 2 → *Ploy summary tag*): a 4–5 word plain-language summary added after each Subterfuge's name. This is the single place on the sheet where you write your own words instead of the source's — nothing else may deviate from the source wording.
+The **only** permitted exception is the compulsory **summary tags** (see Step 2 → *Summary tags*): a 4–5 word plain-language summary added after the name of each **Subterfuge (ploy)**, each **faction rule**, each **operative ability / aptitude / action**, and each **faction equipment item**. These summaries are the single place on the sheet where you write your own words instead of the source's — nothing else may deviate from the source wording.
 
 ---
 
@@ -49,17 +49,17 @@ Header bar
 
 Top row (2 columns)
   ├── Composition box
-  └── Faction Rules (2-column grid, one cell per rule)
+  └── Faction Rules (2-column grid, one cell per rule) — each rule name + 4–5 word summary tag
 
 Ploys (2 columns side by side)
-  ├── Subterfuges Stratégiques (left)
-  └── Subterfuges d'Affrontement (right)
+  ├── Subterfuges Stratégiques (left) — each ploy name + 4–5 word summary tag
+  └── Subterfuges d'Affrontement (right) — each ploy name + 4–5 word summary tag
 
 Operatives grid (auto-fill, ~340px min per card)
-  └── One card per operative
+  └── One card per operative — each ability/action name + 4–5 word summary tag
 
 Équipement de Faction (auto-fill grid)
-  └── One cell per item
+  └── One cell per item — each equipment name + 4–5 word summary tag
 
 Règles des Armes (weapon rules glossary — COMPULSORY, multi-column)
   └── One short entry per weapon rule used by this team (weapon profiles OR other rules text)
@@ -74,7 +74,9 @@ Footer
 Header row: Name | [Chef badge if leader]
 Stat bar: LPA | M | SVG | PV
 Weapon table: Arme | A | T | D/DC | Règles
-Abilities (if any): Name [cost] [Psychique tag] + indented description
+Abilities (if any): Name [cost] [Psychique tag]
+                    [4–5 word summary tag — COMPULSORY]
+                    + indented verbatim description
 ```
 
 ### Ploy row structure
@@ -85,13 +87,21 @@ Abilities (if any): Name [cost] [Psychique tag] + indented description
                              [indented verbatim description]
 ```
 
-### Ploy summary tag — COMPULSORY (hard constraint)
+### Summary tags — COMPULSORY (hard constraint)
 
-After the name of **every** Subterfuge Stratégique and Subterfuge d'Affrontement, add a short **4–5 word** plain-language summary of what the ploy does — on the same line as the name, or as a small subline beneath it. Examples: `boost offensif`, `boost défensif`, `soin`, `protection contre estropié`, `relance de défense`, `repositionnement`.
+After the name of **every** of the following, add a short **4–5 word** plain-language summary of what it does — on the same line as the name, or as a small subline beneath it. This applies to:
 
-- This tag is **the only exception to constraint #2** — it is your own summary, not source text. Everything else stays verbatim.
-- Style it so it reads as meta, not rule text (e.g. small italic in the ploy's colour), so no one mistakes it for the source wording.
-- Keep it to 4–5 words; it must not replace or truncate the full verbatim description, which still appears below.
+- every **Subterfuge Stratégique** and **Subterfuge d'Affrontement** (ploy),
+- every **faction rule** (Règles de Faction),
+- every **operative ability / aptitude / action** (including PA actions),
+- every **faction equipment** item.
+
+Examples of the tone: `boost offensif`, `boost défensif`, `soin`, `protection contre estropié`, `relance de défense`, `repositionnement`, `dégâts de zone`, `mouvement gratuit`.
+
+- These tags are **the only exception to constraint #2** — they are your own summary, not source text. Everything else stays verbatim.
+- Style them so they read as meta, not rule text (small italic, in the element's accent colour where one exists — e.g. ploy blue/red, ability purple, equipment gold), so no one mistakes a summary for the source wording.
+- Keep each to 4–5 words; a summary must **not** replace or truncate the full verbatim description, which still appears below/after it.
+- This adds a lot of vertical text, so it is applied before the final fit check — expect to tighten print CSS (Step 5 / Step 7) and re-verify the one-page constraint afterwards.
 
 ### Weapon rules glossary — COMPULSORY
 

@@ -48,6 +48,10 @@ header h1 { font-size: 22px; font-weight: 900; letter-spacing: 3px; text-transfo
 .ploy-sum { font-size: 8.5px; font-style: italic; letter-spacing: 0.3px; margin-bottom: 3px; opacity: 0.85; }
 .ploy-item.strat .ploy-sum { color: var(--blue); }
 .ploy-item.fight .ploy-sum { color: var(--red); }
+/* Summary tags for faction rules / abilities / equipment (editorial, non-verbatim) */
+.rule-sum { font-size: 9px; font-style: italic; color: var(--accent2); margin: 0 0 3px; }
+.ab-sum { font-size: 9px; font-style: italic; color: var(--accent2); margin: 0 0 2px; }
+.eq-sum { font-size: 9px; font-style: italic; color: var(--gold); margin: 0 0 3px; }
 .ploy-text p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; }
 .ploy-text p b { color: var(--text); }
 .ploy-group-title { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 8px; border-bottom: 1px solid var(--border); }
@@ -127,6 +131,9 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
   .ploy-text { padding: 2px 3px; }
   .ploy-name { font-size: 6px; margin-bottom: 0; }
   .ploy-sum { font-size: 4.2px; line-height: 1.0; margin-bottom: 0.5px; letter-spacing: 0.2px; }
+  .rule-sum { font-size: 3.8px; line-height: 1.0; margin-bottom: 0.2px; }
+  .ab-sum { font-size: 3.8px; line-height: 1.0; margin-bottom: 0.2px; }
+  .eq-sum { font-size: 3.8px; line-height: 1.0; margin-bottom: 0.2px; }
   .ploy-text p { font-size: 5.5px; line-height: 1.1; padding-left: 3px; }
   /* 6 columns for large roster — fits 11 ops in 2 rows instead of 3 */
   .ops-grid { grid-template-columns: repeat(6, 1fr); gap: 2px; }
@@ -198,10 +205,12 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
         <div class="rules-grid">
           <div class="rule-cell">
             <div class="rule-name">Vétérans de l'Adeptus Astartes</div>
+            <div class="rule-sum">Double tir ou double combat</div>
             <p>Pendant chaque activation d'un agent <b>DEATHWATCH</b> ami, celui-ci peut effectuer soit deux actions <b>Tirer</b>, soit deux actions <b>Combattre</b>. Dans le cas de deux actions <b>Tirer</b>, 1PA supplémentaire doit être dépensé pour la deuxième action si les deux actions utilisent un lance-grenades auxiliaire, un canon Frag, un incinérateur à plasma lourd, un bolter lourd Infernus, un pistolet à plasma ou un fusil bolter Stalker, ou si une bombe à fusion est choisie pour une des deux actions.</p>
           </div>
           <div class="rule-cell">
             <div class="rule-name">Munitions spéciales</div>
+            <div class="rule-sum">Règle d'arme au choix</div>
             <p>Une fois par tournant, quand un agent <b>DEATHWATCH</b> ami effectue l'action <b>Tirer</b>, lors de l'étape Choisir l'Arme, vous pouvez utiliser cette règle. Choisissez 1 des règles d'arme suivantes : Déflagration 1", Dévastatrice 1, Létale 5+, Perforante Critiques 1, Saturation, Fatale.</p>
           </div>
         </div>
@@ -368,10 +377,12 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Arsenal Adaptable</span></div>
+            <div class="ab-sum">Option d'équipement supplémentaire</div>
             <p>Vous pouvez choisir une option d'équipement supplémentaire.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Commandement Stratégique</span></div>
+            <div class="ab-sum">Deux subterfuges gratuits (0PC)</div>
             <p>Vous pouvez faire chacune des choses suivantes une fois par bataille si cet agent est sur la killzone : Utiliser un subterfuge stratégique <b>DEATHWATCH</b> pour 0PC. Utiliser un subterfuge d'affrontement <b>DEATHWATCH</b> pour 0PC.</p>
           </div>
         </div>
@@ -406,6 +417,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Bouclier Storm</span></div>
+            <div class="ab-sum">Réduit la Perforante ennemie</div>
             <p>Chaque fois qu'un agent tire sur cet agent, dégradez de 1 le x de la règle Perforante (le cas échéant). Notez que la règle Perforante 1 serait donc ignorée.</p>
           </div>
         </div>
@@ -445,10 +457,12 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Escrimeur Polyvalent</span></div>
+            <div class="ab-sum">Blocage anticipé et fiable</div>
             <p>Vous pouvez ignorer tout changement à la caractéristique de Touche de la lame de xénophase de cet agent. Quand cet agent combat ou riposte, vous pouvez résoudre une de vos réussites avant l'ordre normal. Dans ce cas, cette réussite doit être utilisée pour bloquer.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Balayage de Phase</span></div>
+            <div class="ab-sum">Actions Combattre gratuites en chaîne</div>
             <p>Quand cet agent effectue l'action Combattre avec ce profil d'arme, s'il n'est pas neutralisé, il peut effectuer une action Combattre gratuite après cela, mais vous devez choisir ce profil d'arme et il peut combattre seulement contre chaque agent ennemi utilisant ce profil d'arme. Cela prend le pas sur les restrictions d'action, et vous pouvez continuer à effectuer des actions Combattre gratuites jusqu'à ce que cet agent soit neutralisé ou qu'il ait combattu contre chaque agent ennemi à sa portée de contrôle.</p>
           </div>
         </div>
@@ -566,10 +580,12 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Assaut Brutal</span></div>
+            <div class="ab-sum">Marteau brutal, relance en charge</div>
             <p>Quand cet agent combat, son marteau tonnerre lourd a la règle <b>Brutale</b>. Quand cet agent effectue l'action Charger, son marteau tonnerre lourd a la règle <b>Inexorable</b> jusqu'à la fin de l'activation/contre-attaque.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Force Agressive</span></div>
+            <div class="ab-sum">Réduit les dégâts de mêlée</div>
             <p>Quand cet agent combat ou riposte, les dégâts Normaux et Critiques de 3 ou plus lui infligent 1 dégât de moins. Cela ne se cumule pas avec le subterfuge stratégique Le Bouclier Mortel.</p>
           </div>
         </div>
@@ -604,10 +620,12 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Omnibrouilleur Sophistiqué</span><span class="ab-cost">MANŒUVRE STRATÉGIQUE</span></div>
+            <div class="ab-sum">Bloque l'activation d'un ennemi</div>
             <p>Choisissez 1 agent ennemi visible par ou à 6" de cet agent, puis jetez un D6. À la phase d'Affrontement qui suit, l'agent ennemi ne peut pas activer ni effectuer d'action jusqu'à ce qu'un de ces critères se vérifie : Votre adversaire a activé un nombre d'agents ennemis égal au résultat du D6. C'est le dernier agent ennemi à être activé.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Triangulation d'Auspex</span></div>
+            <div class="ab-sum">Scan d'auspex gratuit (0PC)</div>
             <p>Le subterfuge d'affrontement Scan d'Auspex Avancé vous coûte 0PC quand ces deux critères se vérifient : Cet agent n'est pas à portée de contrôle des agents ennemis. La cible de cette action Tirer (la cible principale, le cas échéant) est visible par cet agent.</p>
           </div>
         </div>
@@ -680,10 +698,12 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Grav-chute et Lance-grappin</span></div>
+            <div class="ab-sum">Escalade et chute facilitées</div>
             <p>Quand cet agent escalade, comptez la distance verticale comme étant égale à 2" (quelle que soit la distance verticale que l'agent parcourt réellement). Quand cet agent se laisse tomber, ignorez la distance verticale.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Décapiteur Foudroyant</span></div>
+            <div class="ab-sum">Charge furtive, frappe bonus</div>
             <p>Cet agent peut effectuer l'action Charger alors qu'il a un ordre de Dissimulation. Quand cet agent combat contre un agent qui ne le voyait pas au début de l'activation/contre-attaque, la première fois que vous frappez pendant cette séquence, vous pouvez immédiatement résoudre une autre de vos réussites comme une frappe (avant votre adversaire).</p>
           </div>
         </div>
@@ -767,6 +787,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
         <div class="abilities">
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Tireur d'Élite Vigilant</span></div>
+            <div class="ab-sum">Garde répétée et polyvalente</div>
             <p>Cet agent peut effectuer l'action de Garde sur n'importe quelle killzone. Quand vous utilisez les règles de combat rapproché, une fois par tournant, après que cet agent a effectué une action Tirer gratuite en garde, il peut immédiatement effectuer une action de Garde gratuite. Cependant, s'il le fait, il ne peut pas contre-attaquer (ni se mettre deux fois en Garde si on le contre-attaque).</p>
           </div>
         </div>
@@ -782,16 +803,19 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
 
       <div class="eq">
         <div class="eq-name">Armes digitales</div>
+        <div class="eq-sum">1 dégât bonus en combat</div>
         <p>Une fois par tournant, quand un agent <b>DEATHWATCH</b> ami effectue l'action <b>Combattre</b>, au début de l'étape Jeter les Dés d'Attaque, vous pouvez utiliser cette règle. Dans ce cas, infligez 1 dégât à l'agent ennemi de cette séquence.</p>
       </div>
 
       <div class="eq">
         <div class="eq-name">Servoséide scrutavore</div>
+        <div class="eq-sum">Action de mission moins chère</div>
         <p>Une fois par tournant, pendant l'activation d'un agent <b>DEATHWATCH</b> ami, vous pouvez utiliser cette règle. Dans ce cas, pendant cette activation, cet agent peut effectuer une action de mission pour 1PA de moins. Avoir un agent ennemi à sa portée de contrôle n'empêche pas cet agent ami d'effectuer cette action de mission. Toutefois, dans un tel cas, après qu'il a effectué l'action de mission, votre adversaire et vous tirez au dé. Si votre adversaire gagne, vous ne pouvez plus utiliser cet équipement pour le restant de la bataille.</p>
       </div>
 
       <div class="eq">
         <div class="eq-name">Brassards bioradars de sanctus-v</div>
+        <div class="eq-sum">Soin ou nettoyage d'effets</div>
         <p>Une fois pendant chaque activation d'un agent <b>DEATHWATCH</b> ami, avant qu'il n'effectue une action ou après qu'il a effectué une action, s'il n'est à portée de contrôle d'aucun agent ennemi, vous pouvez utiliser cette règle. Dans ce cas, choisissez 1 des choses suivantes :</p>
         <ul class="eq-list">
           <li>L'agent ami récupère D3 PV perdus.</li>
@@ -802,6 +826,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
 
       <div class="eq">
         <div class="eq-name">Réserve de munitions</div>
+        <div class="eq-sum">Double les munitions spéciales</div>
         <p>Une fois par bataille, vous pouvez utiliser la règle de faction <b>Munitions Spéciales</b> pour deux actions Tirer pendant un tournant, mais vous devez choisir différentes règles d'arme pour chacune de ces utilisations.</p>
       </div>
 
