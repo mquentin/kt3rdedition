@@ -9,6 +9,18 @@ Source pattern: `https://kt.wargamebuilder.com/fr/killteam/view/[ID]`
 **1. Fits on one A4 landscape page when printed.**
 Every layout, font size, and spacing decision must serve this goal. If content overflows, reduce padding, font size, or restructure the layout — never remove gameplay-relevant content.
 
+**1b. Minimum font size ≈ 4pt (5.3px) — small but readable. HARD CONSTRAINT.**
+No printed text may be smaller than ~4pt (`5.3px` at 96dpi) — this includes body text, rule/ability/ploy/equipment descriptions, every summary tag, and labels/badges. Do **not** shrink type below this to make things fit. Reclaim space instead by tightening `line-height` (down to `1.0`), padding, margins and gaps, or restructuring. Constraints #1 (one page) and #1b (4pt floor) must **both** hold; if they seem to conflict, reclaim via spacing — never by going below 4pt.
+
+**Conversely, when the page has spare room, spend it on readability** rather than leaving a big empty band at the bottom: raise `line-height` back up (toward ~`1.2`) and enlarge the glossary toward 4pt. Tune this per sheet — a 5-operative team has lots of slack; an 11-operative team has almost none.
+
+**The only exception is the weapon-rules glossary (Règles des Armes):** because it is bulky reference text, it may drop below 4pt to save space. It must, however, stay large enough to print cleanly on a standard consumer printer — treat **~3pt (`4px`) as its hard floor**, and make it larger when the page has room.
+
+**1c. Printer-safe margins — HARD CONSTRAINT.**
+The page must keep a **minimum 10mm margin on all four sides** (`@page { size: landscape; margin: 10mm; }`). Most consumer inkjet/laser printers have an unprintable border of ≤6mm, so 10mm guarantees content is never clipped on A4. Do **not** shrink the margin below 10mm to win space — reclaim inside the content area instead. Every fit check (Step 7) must be run at these 10mm margins (printable area ≈ 277 × 190 mm on A4 landscape).
+
+**Also — never put `opacity`/transparency on text (or on an element wrapping text).** Semi-transparent text is rasterised on PDF export and prints blurry; use a solid (muted) colour instead so glyphs stay crisp vector text. A quick test: after exporting to PDF, the text must be *selectable/extractable* — if it isn't, it was rasterised and will print fuzzy.
+
 **2. Exact wording from the source.**
 Every rule, ability, ploy, and equipment description must be copied verbatim from kt.wargamebuilder.com. Do not paraphrase, summarise, or rewrite. Bold tags may be added on terms already emphasised in the source. No other editorial changes.
 
@@ -155,16 +167,22 @@ Light theme:
 The goal is to fit the entire faction on **one A4 landscape page**.
 
 ```css
-@page { size: landscape; margin: 8mm 10mm; }
+@page { size: landscape; margin: 10mm; }   /* 10mm all sides — printer-safe, see #1c */
 
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { font-size: 7px; background: #fff; line-height: 1.15; }
+  body { font-size: 5.3px; background: #fff; line-height: 1.0; }  /* 5.3px = 4pt floor, see #1b */
   .page { padding: 3px 0 0; max-width: 100%; }
 }
 ```
 
-Use `margin: 8mm 10mm` (top/bottom 8mm, left/right 10mm) — most modern printers (inkjet and laser) require only 3–6mm minimum, so 10mm covers virtually all printers including older office lasers.
+Use `margin: 10mm` on all four sides (**hard constraint #1c**) — most modern printers (inkjet and laser) have an unprintable border of only 3–6mm, so 10mm guarantees nothing is clipped on A4. Printable area is then ≈ 277 × 190 mm.
+
+**Fitting technique (how these sheets were tuned):**
+1. Set every text element to the 4pt floor (`5.3px`) — except the glossary (`.wr-def`), which may go down to ~`4px` (see #1b).
+2. If it overflows one page, reclaim height *without* touching font size: drop `line-height` toward `1.0`, then trim `padding`/`margin`/`gap`, then add glossary columns. Densest sheets (e.g. 11-operative Deathwatch) need `line-height: 1.0` and tight padding; small teams don't.
+3. If it *under*-fills (big empty band at the bottom), spend the slack on readability: raise `line-height` back toward `1.2` and enlarge the glossary toward `5.3px`. Tune per sheet.
+4. Never use `opacity` on text (blurry print — see #1b).
 
 ### Layout changes in print
 
@@ -298,17 +316,30 @@ This allows future updates to be traced back to their source directly from the p
 
 ---
 
-## Step 7 — Verify the non-negotiable constraints that it fits on one A4 landscape page 
+## Step 7 — Verify the non-negotiable constraints before shipping
 
-Before considering the faction sheet done, check this constraint explicitly.
+Before considering the sheet done, verify **all** of these explicitly. Do not ship if any fails.
 
-Open the HTML file in a browser and trigger print preview (`Ctrl+P` / `Cmd+P`):
+### Automated check (preferred — headless Chrome)
 
-- Set paper size to **A4**, orientation **Landscape**
-- Set margins to **Custom** matching the `@page` values (`8mm` top/bottom, `10mm` left/right)
-- Disable headers and footers (browser-added ones, not the page footer)
-- Confirm the page count is **exactly 1**
+Render the sheet to a PDF at **A4 landscape with the real 10mm margins** and confirm it is exactly one page. This catches overflow objectively (no eyeballing):
 
-If it overflows: reduce font sizes, padding, or gaps in `@media print` — do not remove content.
+```bash
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"   # or chrome/chromium
+# force A4 for the test (the sheet ships with `size: landscape`; the browser picks A4 at print time)
+python3 -c "s=open('FILE.html').read();open('/tmp/t.html','w').write(s.replace('size: landscape','size: A4 landscape'))"
+"$CHROME" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=/tmp/t.pdf "file:///tmp/t.html"
+python3 -c "import re;print('pages',re.findall(rb'/Count\s+(\d+)',open('/tmp/t.pdf','rb').read()))"   # must be 1
+```
 
-Do not ship the sheet if this constraint is not met.
+Checklist (all must hold):
+- **Page count is exactly 1** at A4 landscape + 10mm margins (constraints #1, #1c).
+- **No text below the 4pt floor** (`5.3px`) except the glossary, which is ≥ `4px` (constraint #1b). Grep the `@media print` block for the smallest `font-size`.
+- **No blurry text:** every text run must be *extractable* from the PDF. If a word isn't (e.g. `pdftotext`/`pypdf` can't find it), it was rasterised — almost always because of `opacity`/transparency on that element. Remove the transparency (use a solid colour) and re-check.
+- **Verbatim intact:** the only non-source text is the summary tags; nothing else changed.
+
+### Manual spot-check (optional)
+
+Open in a browser, `Ctrl/Cmd+P`, paper **A4** / orientation **Landscape** / margins **Custom = 10mm** all sides, disable browser headers/footers, confirm 1 page and that the small text is legible.
+
+If it overflows: reclaim via `line-height`/padding/margins — never by dropping text below 4pt (glossary below ~3pt) and never by shrinking the 10mm margin. If it under-fills, spend the slack on readability (see #1b).

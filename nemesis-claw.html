@@ -51,7 +51,7 @@
       border-bottom: 3px solid var(--accent2);
     }
     header h1 { font-size: 22px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; line-height: 1; }
-    .header-sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6; margin-top: 2px; }
+    .header-sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #aba3bf; margin-top: 2px; }
     .header-tags { margin-left: auto; display: flex; gap: 5px; flex-wrap: wrap; }
     .tag { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; background: rgba(255,255,255,0.1); color: #fff; padding: 2px 7px; border: 1px solid rgba(255,255,255,0.2); }
 
@@ -107,7 +107,7 @@
     .ploy-text { padding: 6px 9px; }
     .ploy-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text); margin-bottom: 1px; }
     /* Editorial 4-5 word summary — the ONLY non-verbatim text on the sheet */
-    .ploy-sum { font-size: 8.5px; font-style: italic; letter-spacing: 0.3px; margin-bottom: 3px; opacity: 0.85; }
+    .ploy-sum { font-size: 8.5px; font-style: italic; letter-spacing: 0.3px; margin-bottom: 3px; }
     .ploy-item.strat .ploy-sum { color: var(--blue); }
     .ploy-item.fight .ploy-sum { color: var(--red); }
     /* Summary tags for faction rules / abilities / equipment (editorial, non-verbatim) */
@@ -205,19 +205,19 @@
     footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; border-top: 1px solid var(--border); letter-spacing: 1px; }
 
     /* ── PRINT ── */
-    @page { size: landscape; margin: 8mm 10mm; }
+    @page { size: landscape; margin: 10mm; }
 
     @media print {
       /* Preserve all colours and backgrounds */
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-      body { font-size: 6.5px; background: #fff; line-height: 1.1; }
+      body { font-size: 6.5px; background: #fff; line-height: 1.05; }
 
       /* Single-line header */
       header { padding: 2px 8px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--accent2); }
-      header h1 { font-size: 11px; }
+      header h1 { font-size: 11.0px; }
       .header-sub { font-size: 6.5px; margin-top: 0; }
-      .tag { font-size: 6px; padding: 1px 3px; }
+      .tag { font-size: 6.0px; padding: 1px 3px; }
 
       .page { padding: 3px 0 0; max-width: 100%; }
       .section { margin-bottom: 2px; }
@@ -228,11 +228,11 @@
 
       /* Composition + faction rules */
       .box-title { padding: 1px 5px; font-size: 5.8px; }
-      .box-body { padding: 2px 5px; font-size: 5.8px; line-height: 1.1; }
+      .box-body { padding: 2px 5px; font-size: 5.8px; line-height: 1.05; }
       .rule-cell { padding: 2px 5px; }
-      .rule-name { font-size: 6px; margin-bottom: 1px; }
-      .rule-cell p { font-size: 5.8px; line-height: 1.08; padding-left: 5px; }
-      .sec-title { font-size: 6px; margin-bottom: 1px; padding-bottom: 1px; }
+      .rule-name { font-size: 6.0px; margin-bottom: 1px; }
+      .rule-cell p { font-size: 5.8px; line-height: 1.05; padding-left: 5px; }
+      .sec-title { font-size: 6.0px; margin-bottom: 1px; padding-bottom: 1px; }
       .rules-grid { grid-template-columns: 1fr 1fr; }
 
       /* Ploys: each group is its own column — group titles hidden (pip colour distinguishes) */
@@ -240,14 +240,14 @@
       .ploy-list { display: flex; flex-direction: column; gap: 1px; }
       .ploy-item { grid-template-columns: 28px 1fr; }
       .ploy-pip { padding: 3px 2px; }
-      .pip-cost { font-size: 9px; }
-      .pip-label { font-size: 6px; }
+      .pip-cost { font-size: 9.0px; }
+      .pip-label { font-size: 6.0px; }
       .ploy-text { padding: 2px 4px; }
-      .ploy-name { font-size: 6px; margin-bottom: 0; }
-      .ploy-sum { font-size: 4.8px; margin-bottom: 0.5px; }
-      .rule-sum { font-size: 4.4px; margin-bottom: 0.5px; }
-      .ab-sum { font-size: 4.4px; margin-bottom: 0.3px; }
-      .eq-sum { font-size: 4.4px; margin-bottom: 0.3px; }
+      .ploy-name { font-size: 6.0px; margin-bottom: 0; }
+      .ploy-sum { font-size: 5.3px; margin-bottom: 0.5px; }
+      .rule-sum { font-size: 5.3px; margin-bottom: 0.5px; }
+      .ab-sum { font-size: 5.3px; margin-bottom: 0.3px; }
+      .eq-sum { font-size: 5.3px; margin-bottom: 0.3px; }
       .ploy-text p { font-size: 5.4px; line-height: 1.05; padding-left: 4px; }
 
       /* Operatives: 4 columns, weapon thead hidden (A/T/D/Règles is self-evident) */
@@ -265,7 +265,7 @@
       .rt { font-size: 5.3px; padding: 0 2px; }
       .abilities { padding: 2px 4px; gap: 1px; }
       .ab-head { margin-bottom: 1px; }
-      .ab-name { font-size: 6px; }
+      .ab-name { font-size: 6.0px; }
       .ab p { font-size: 5.4px; line-height: 1.05; padding-left: 4px; }
       .ab ul { margin-left: 4px; }
       .ab ul li { font-size: 5.4px; line-height: 1.05; }
@@ -274,12 +274,12 @@
       /* Equipment: 4 columns */
       .equip-grid { grid-template-columns: repeat(4, 1fr); }
       .eq { padding: 1px 4px; border-top-width: 2px; }
-      .eq-name { font-size: 6px; margin-bottom: 1px; }
+      .eq-name { font-size: 6.0px; margin-bottom: 1px; }
       .eq p { font-size: 5.4px; line-height: 1.05; }
 
       .weapon-rules { margin-bottom: 1px; }
       .wr-glossary { column-count: 5; column-gap: 5px; }
-      .wr-def { font-size: 4.6px; line-height: 1.0; margin-bottom: 1px; }
+      .wr-def { font-size: 4.3px; line-height: 1.0; margin-bottom: 1px; }
 
       footer { padding: 2px; font-size: 6.5px; }
 
