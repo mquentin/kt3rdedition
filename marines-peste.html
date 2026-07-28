@@ -43,7 +43,11 @@ header h1 { font-size: 22px; font-weight: 900; letter-spacing: 3px; text-transfo
 .ploy-item.fight .pip-cost { color: var(--red); }
 .pip-label { font-size: 7px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); margin-top: 1px; }
 .ploy-text { padding: 6px 9px; }
-.ploy-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text); margin-bottom: 3px; }
+.ploy-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text); margin-bottom: 1px; }
+/* Editorial 4-5 word summary — the ONLY non-verbatim text on the sheet */
+.ploy-sum { font-size: 8.5px; font-style: italic; letter-spacing: 0.3px; margin-bottom: 3px; opacity: 0.85; }
+.ploy-item.strat .ploy-sum { color: var(--blue); }
+.ploy-item.fight .ploy-sum { color: var(--red); }
 .ploy-text p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; }
 .ploy-text p b { color: var(--text); }
 .ploy-group-title { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 8px; border-bottom: 1px solid var(--border); }
@@ -88,6 +92,9 @@ table.wt td:not(:first-child) { text-align: center; }
 .eq-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
 .eq p { font-size: 11px; color: var(--dim); line-height: 1.5; padding-left: 10px; }
 .eq p b { color: var(--text); }
+.wr-glossary { column-count: 3; column-gap: 14px; }
+.wr-def { break-inside: avoid; margin-bottom: 5px; font-size: 10.5px; color: var(--dim); line-height: 1.4; }
+.wr-def b { color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
 footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; border-top: 1px solid var(--border); letter-spacing: 1px; }
 
 @page { size: landscape; margin: 8mm 10mm; }
@@ -116,7 +123,8 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
   .pip-cost { font-size: 9px; }
   .pip-label { font-size: 6px; }
   .ploy-text { padding: 2px 4px; }
-  .ploy-name { font-size: 6.5px; margin-bottom: 1px; }
+  .ploy-name { font-size: 6.5px; margin-bottom: 0; }
+  .ploy-sum { font-size: 4.8px; margin-bottom: 0.5px; }
   .ploy-text p { font-size: 6px; line-height: 1.15; padding-left: 4px; }
   .ops-grid { grid-template-columns: repeat(4, 1fr); gap: 3px; }
   .op-head { padding: 2px 4px; }
@@ -141,11 +149,15 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
   .eq { padding: 2px 4px; border-top-width: 2px; }
   .eq-name { font-size: 6.5px; margin-bottom: 1px; }
   .eq p { font-size: 6px; line-height: 1.15; }
+  .weapon-rules { margin-bottom: 1px; }
+  .wr-glossary { column-count: 5; column-gap: 5px; }
+  .wr-def { font-size: 4.4px; line-height: 1.05; margin-bottom: 1px; }
   footer { padding: 2px; font-size: 6.5px; }
   .op { break-inside: avoid; }
   .ploy-item { break-inside: avoid; }
   .eq { break-inside: avoid; }
   .rule-cell { break-inside: avoid; }
+  .wr-def { break-inside: avoid; }
 }
 </style>
 </head>
@@ -211,6 +223,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Contagion</div>
+                <div class="ploy-sum">ralentit et affaiblit l'ennemi</div>
                 <p>Soustrayez 2" à la caractéristique de Mouvement d'un agent ennemi et diminuez la caractéristique de Touche de ses armes de 1 (cela ne se cumule pas avec le fait d'être estropié) chaque fois qu'une ou plusieurs de ces conditions se vérifient : Il a un de vos pions de Poison et est visible de (ou vice versa) et à 3" d'un ou plusieurs agents MARINES DE LA PESTE amis. Il est visible de (ou vice versa) et à 3" d'un agent PORTE-ICÔNE MARINE DE LA PESTE ami.</p>
               </div>
             </div>
@@ -221,6 +234,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Mort pesante</div>
+                <div class="ploy-sum">boost offensif : relances d'attaque</div>
                 <p>Quand un agent MARINE DE LA PESTE ami tire sur ou combat au cours d'une activation lors de laquelle il ne s'est pas déplacé de plus de 3", ou quand il riposte, ses armes ont la règle Inexorable.</p>
               </div>
             </div>
@@ -231,6 +245,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Nuage de mouches</div>
+                <div class="ploy-sum">protège en masquant les agents</div>
                 <p>Placez un de vos marqueurs de Nuage de Mouches sur la killzone. Chaque fois qu'un agent tire sur un agent MARINE DE LA PESTE ami qui est à plus de 3" de lui, si cet agent ami est entièrement à 1" de ce marqueur, cet agent ami est masqué. Lors de l'étape de Préparation de la prochaine phase de Stratégie, retirez ce marqueur.</p>
               </div>
             </div>
@@ -241,6 +256,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Nurglings</div>
+                <div class="ploy-sum">réduit les actions d'un ennemi</div>
                 <p>Choisissez 1 agent ennemi à 3" d'un agent MARINE DE LA PESTE ami, ou un agent ennemi qui a un de vos pions de Poison et qui est à 7" d'un agent MARINE DE LA PESTE ami. Jusqu'à la fin de la prochaine activation de l'agent choisi, soustrayez 1 à sa caractéristique de LPA.</p>
               </div>
             </div>
@@ -258,6 +274,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Poison virulent</div>
+                <div class="ploy-sum">empoisonne un agent ennemi</div>
                 <p>Utilisez ce subterfuge d'affrontement pendant l'activation ou la contre-attaque d'un agent MARINE DE LA PESTE ami, avant ou après qu'il a accompli une action. Un agent ennemi à 3" de cet agent, ou visible par et à 7" de cet agent, gagne un de vos pions de Poison (s'il n'en a pas déjà un).</p>
               </div>
             </div>
@@ -268,6 +285,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Mort virulente</div>
+                <div class="ploy-sum">poison de zone à la mort</div>
                 <p>Utilisez ce subterfuge d'affrontement quand un agent MARINE DE LA PESTE ami est neutralisé, avant de le retirer de la killzone. Chaque agent ennemi à 3" et visible de cet agent gagne un de vos pions de Poison (s'il n'en avait pas déjà un) ; pour chacun de ces agents ennemis qui avait déjà un de vos pions de Poison (dont ceux qui en ont gagné un au cours de cette action), infligez-lui 1 dégât à la place.</p>
               </div>
             </div>
@@ -278,6 +296,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Résistance écœurante</div>
+                <div class="ploy-sum">réduction garantie des dégâts subis</div>
                 <p>Utilisez ce subterfuge d'affrontement quand un dé d'attaque inflige des dégâts à un agent MARINE DE LA PESTE ami. Jusqu'à la fin de l'activation ou de la contre-attaque, au regard de la règle Affreusement Résistant pour cet agent, soustrayez toujours 1 aux dégâts infligés (jusqu'à un minimum de 2) ; vous n'avez pas à faire de jet.</p>
               </div>
             </div>
@@ -288,6 +307,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Malédiction pourrissante</div>
+                <div class="ploy-sum">dégâts bonus selon dés ennemis</div>
                 <p>Utilisez ce subterfuge d'affrontement quand un agent MARINE DE LA PESTE combat contre ou tire sur un agent ennemi à 3" de lui (ou à 7" de lui si cet agent ennemi a un de vos pions de Poison), après que votre adversaire a jeté ses dés d'attaque ou de défense. Pour chaque résultat de 3 qu'il obtient, infligez 1 dégât à cet agent ennemi, ce résultat ne peut pas être conservé comme une réussite et ne peut pas être relancé.</p>
               </div>
             </div>
@@ -656,10 +676,31 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
     </div>
   </div>
 
+  <!-- Weapon rules glossary: only rules used by this team, whether in a weapon
+       profile's Règles column or referenced in a ploy / aptitude / faction rule.
+       (Inexorable from the Mort pesante ploy; Déflagration/Saturation from equipment.) -->
+  <div class="section weapon-rules">
+    <div class="sec-title">Règles des Armes</div>
+    <div class="wr-glossary">
+      <p class="wr-def"><b>Brutale</b> — Votre adversaire ne peut bloquer qu'avec des réussites critiques.</p>
+      <p class="wr-def"><b>Choc</b> — La première fois de chaque séquence que vous frappez avec une réussite critique, vous défaussez en plus une des réussites normales non résolues de votre adversaire (ou une réussite critique s'il n'y a pas de réussite normale).</p>
+      <p class="wr-def"><b>Déflagration x</b> — La cible que vous avez sélectionnée est la cible principale. Après avoir tiré sur la cible principale, tirez avec cette arme contre chaque cible secondaire, dans l'ordre de votre choix (résolvez chaque séquence séparément). Les cibles secondaires sont les autres agents à x de la cible principale et visibles d'elle, ex : Déflagration 2" (ce sont toutes des cibles éligibles, même avec un ordre de Dissimulation). Les cibles secondaires sont à couvert et masquées si la cible principale l'est aussi.</p>
+      <p class="wr-def"><b>Étourdissante</b> — Si vous conservez au moins une réussite critique, soustrayez 1 à la caractéristique de LPA de l'agent contre lequel cette arme est utilisée jusqu'à la fin de sa prochaine activation.</p>
+      <p class="wr-def"><b>Fatale</b> — Si vous ne conservez aucune réussite critique, vous pouvez changer une de vos réussites normales en réussite critique. Les règles d'armes Dévastatrice et Perforante Critiques s'appliquent toujours, mais pas Vengeresse et Fracassante.</p>
+      <p class="wr-def"><b>Inexorable</b> — Vous pouvez relancer n'importe lesquels de vos dés d'attaque d'un résultat donné (par exemple, les résultats de 2).</p>
+      <p class="wr-def"><b>Létale x+</b> — Vos réussites dont le résultat est supérieur ou égal à x sont des réussites critiques, ex : Létal 5+.</p>
+      <p class="wr-def"><b>Perforante x</b> — Le défenseur prend x dés de défense en moins, ex : Perforante 1. Si la règle est Perforante Critique x, elle ne s'applique que si vous conservez au moins une réussite critique.</p>
+      <p class="wr-def"><b>Portée x</b> — Seuls les agents à la distance x de l'agent actif peuvent être des cibles éligibles, par exemple Portée 9".</p>
+      <p class="wr-def"><b>Saturation</b> — Le défenseur ne peut pas conserver des sauvegardes de couvert.</p>
+      <p class="wr-def"><b>Surchauffe</b> — Après qu'un agent a utilisé cette arme, jetez un D6. Si le résultat est inférieur à la caractéristique de Touche de l'arme, infligez à l'agent autant de dégâts que le double du résultat du dé. Si elle est utilisée plusieurs fois en une seule action (comme une arme à Déflagration), vous ne jetez qu'un seul D6.</p>
+      <p class="wr-def"><b>Torrent x</b> — Choisissez normalement une cible éligible en tant que cible principale, puis choisissez n'importe quel nombre d'autres cibles éligibles à x de la première en tant que cibles secondaires, mais hors de portée de contrôle de tout agent ami, ex : Torrent 2". Tirez avec cette arme contre toutes ces cibles, dans l'ordre de votre choix (résolvez chaque séquence séparément).</p>
+    </div>
+  </div>
+
 </div><!-- /page -->
 
 <footer>
-  Marines de la Peste &middot; Kill Team 2024 &middot; Source&nbsp;: kt.wargamebuilder.com/fr/killteam/view/60
+  Marines de la Peste &middot; Kill Team 2024 &middot; Source&nbsp;: kt.wargamebuilder.com/fr/killteam/view/60 &middot; Règles des armes&nbsp;: Règles Abrégées de Kill Team (warhammer-community.com)
 </footer>
 
 </body>

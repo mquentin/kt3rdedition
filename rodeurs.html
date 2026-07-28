@@ -107,7 +107,11 @@
     .pip-label { font-size: 7px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); margin-top: 1px; }
 
     .ploy-text { padding: 6px 9px; }
-    .ploy-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text); margin-bottom: 3px; }
+    .ploy-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text); margin-bottom: 1px; }
+    /* Editorial 4-5 word summary — the ONLY non-verbatim text on the sheet */
+    .ploy-sum { font-size: 8.5px; font-style: italic; letter-spacing: 0.3px; margin-bottom: 3px; opacity: 0.85; }
+    .ploy-item.strat .ploy-sum { color: var(--blue); }
+    .ploy-item.fight .ploy-sum { color: var(--red); }
     .ploy-text p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; }
     .ploy-text p b { color: var(--text); }
     .ploy-text ul { margin: 3px 0 0 10px; padding-left: 12px; }
@@ -202,6 +206,11 @@
     .eq p { font-size: 11px; color: var(--dim); line-height: 1.5; padding-left: 10px; }
     .eq p b { color: var(--text); }
 
+    /* ── WEAPON RULES GLOSSARY ── */
+    .wr-glossary { column-count: 3; column-gap: 14px; }
+    .wr-def { break-inside: avoid; margin-bottom: 5px; font-size: 10.5px; color: var(--dim); line-height: 1.4; }
+    .wr-def b { color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
+
     footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; border-top: 1px solid var(--border); letter-spacing: 1px; }
 
     /* ── PRINT ── */
@@ -240,7 +249,8 @@
       .pip-cost { font-size: 9px; }
       .pip-label { font-size: 6px; }
       .ploy-text { padding: 2px 4px; }
-      .ploy-name { font-size: 6.5px; margin-bottom: 1px; }
+      .ploy-name { font-size: 6.5px; margin-bottom: 0; }
+      .ploy-sum { font-size: 4.8px; margin-bottom: 0.5px; }
       .ploy-text p { font-size: 6px; line-height: 1.15; padding-left: 4px; }
       .ploy-text ul { margin-left: 4px; }
       .ploy-text ul li { font-size: 6px; line-height: 1.15; }
@@ -271,9 +281,14 @@
       .eq-name { font-size: 6.5px; margin-bottom: 1px; }
       .eq p { font-size: 6px; line-height: 1.15; }
 
+      .weapon-rules { margin-bottom: 1px; }
+      .wr-glossary { column-count: 5; column-gap: 5px; }
+      .wr-def { font-size: 4.6px; line-height: 1.05; margin-bottom: 1px; }
+
       footer { padding: 2px; font-size: 6.5px; }
 
       .op { break-inside: avoid; }
+      .wr-def { break-inside: avoid; }
       .ploy-item { break-inside: avoid; }
       .eq { break-inside: avoid; }
       .rule-cell { break-inside: avoid; }
@@ -344,6 +359,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">La mort vient du dessous</div>
+              <div class="ploy-sum">boost offensif de mêlée</div>
               <p>Quand un agent RÔDEUR ami combat :</p>
               <ul>
                 <li>S'il a effectué l'action Creuser pendant cette activation ou s'il contre-attaque, ses armes de mêlée ont la règle <b>Équilibrée</b>.</li>
@@ -356,6 +372,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Jaillissement soudain</div>
+              <div class="ploy-sum">relance de défense (tunnel)</div>
               <p>Chaque fois qu'un agent tire sur un agent RÔDEUR ami :</p>
               <ul>
                 <li>Si cet agent ami a effectué l'action Creuser pendant ce tournant, vous pouvez relancer un de vos dés de défense.</li>
@@ -368,6 +385,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Grouiller hors de vue</div>
+              <div class="ploy-sum">repositionnement souterrain gratuit</div>
               <p>Choisissez 1 agent RÔDEUR ami sur la killzone. Vous pouvez immédiatement effectuer une action Creuser gratuite avec lui. S'il est à <b>2"</b> de votre TUNNEL, il peut immédiatement effectuer une action Battre en Retraite gratuite ou de Repositionnement gratuite avant.</p>
             </div>
           </div>
@@ -376,6 +394,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Embusqués des tunnels</div>
+              <div class="ploy-sum">couvert sur le tunnel</div>
               <p>Quand un agent RÔDEUR ami est sur votre TUNNEL, il est à couvert, sauf s'il est à <b>2"</b> de l'agent actif. Traitez ceci comme un couvert fourni par un terrain Léger.</p>
             </div>
           </div>
@@ -391,6 +410,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Frappe fouisseuse</div>
+              <div class="ploy-sum">dégâts en creusant (zone)</div>
               <p>Utilisez ce subterfuge quand un agent RÔDEUR ami effectue l'action Creuser. Avant de retirer cet agent de la killzone, ou après l'avoir placé sur votre TUNNEL, infligez <b>D3+1 dégâts</b> à chaque agent ennemi à sa portée de contrôle (faites un jet séparé pour chaque). Vous ne pouvez pas utiliser ce subterfuge à la phase de Stratégie, ou pendant l'activation ou la contre-attaque d'un agent FUNESTESERRE s'il effectue l'action Fente Toxique (et vice versa).</p>
             </div>
           </div>
@@ -399,6 +419,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Frénésie meurtrière</div>
+              <div class="ploy-sum">dégâts à la mort</div>
               <p>Utilisez ce subterfuge quand un agent RÔDEUR ami est neutralisé. Avant de retirer cet agent de la killzone, infligez <b>D3 dégâts</b> à chaque agent ennemi à sa portée de contrôle (faites un jet séparé pour chaque). Si cet agent ami est un CRACHE-VENIN qui bénéficie des effets de son action Gonfler le Sac Dorsal, infligez <b>2D3 dégâts</b> à la place.</p>
             </div>
           </div>
@@ -407,6 +428,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Horreur souterraine</div>
+              <div class="ploy-sum">défenseur frappe en premier</div>
               <p>Utilisez ce subterfuge quand un agent ennemi effectue l'action Combattre et choisit de combattre un agent RÔDEUR ami sur votre TUNNEL. À l'étape Résoudre les Dés d'Attaque de cette séquence, vous résolvez le premier dé d'attaque (c.-à-d. le défenseur au lieu de l'attaquant).</p>
             </div>
           </div>
@@ -415,6 +437,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Évasion sinueuse</div>
+              <div class="ploy-sum">repli et charge facilités</div>
               <p>Utilisez ce subterfuge pendant l'activation ou la contre-attaque d'un agent RÔDEUR ami, avant ou après qu'il a effectué une action. Pendant cette activation ou contre-attaque, cet agent peut :</p>
               <ul>
                 <li>Effectuer l'action Battre en Retraite pour <b>1PA de moins</b>.</li>
@@ -660,9 +683,27 @@
     </div>
   </div>
 
+  <!-- Weapon rules glossary: only rules used by this team, whether in a weapon
+       profile's Règles column or referenced in a ploy / aptitude / faction rule.
+       (Équilibrée and Inexorable come from the ploy La mort vient du dessous.) -->
+  <div class="section weapon-rules">
+    <div class="sec-title">Règles des Armes</div>
+    <div class="wr-glossary">
+      <p class="wr-def"><b>Choc</b> — La première fois de chaque séquence que vous frappez avec une réussite critique, vous défaussez en plus une des réussites normales non résolues de votre adversaire (ou une réussite critique s'il n'y a pas de réussite normale).</p>
+      <p class="wr-def"><b>Déflagration x</b> — La cible que vous avez sélectionnée est la cible principale. Après avoir tiré sur la cible principale, tirez avec cette arme contre chaque cible secondaire, dans l'ordre de votre choix (résolvez chaque séquence séparément). Les cibles secondaires sont les autres agents à x de la cible principale et visibles d'elle, ex : Déflagration 2" (ce sont toutes des cibles éligibles, même avec un ordre de Dissimulation). Les cibles secondaires sont à couvert et masquées si la cible principale l'est aussi.</p>
+      <p class="wr-def"><b>Équilibrée</b> — Vous pouvez relancer un de vos dés d'attaque.</p>
+      <p class="wr-def"><b>Fracassante</b> — Si vous conservez au moins une réussite critique, vous pouvez conserver une de vos réussites normales comme une réussite critique à la place.</p>
+      <p class="wr-def"><b>Inexorable</b> — Vous pouvez relancer n'importe lesquels de vos dés d'attaque d'un résultat donné (par exemple, les résultats de 2).</p>
+      <p class="wr-def"><b>Létale x+</b> — Vos réussites dont le résultat est supérieur ou égal à x sont des réussites critiques, ex : Létal 5+.</p>
+      <p class="wr-def"><b>Perforante x</b> — Le défenseur prend x dés de défense en moins, ex : Perforante 1. Si la règle est Perforante Critique x, elle ne s'applique que si vous conservez au moins une réussite critique.</p>
+      <p class="wr-def"><b>Portée x</b> — Seuls les agents à la distance x de l'agent actif peuvent être des cibles éligibles, par exemple Portée 9".</p>
+      <p class="wr-def"><b>Silencieuse</b> — Un agent peut effectuer l'action Tirer avec cette arme même s'il a un ordre de Dissimulation.</p>
+    </div>
+  </div>
+
 </div>
 
-<footer>Rôdeurs · Kill Team 2024 · Source : kt.wargamebuilder.com/fr/killteam/view/67</footer>
+<footer>Rôdeurs · Kill Team 2024 · Source : kt.wargamebuilder.com/fr/killteam/view/67 · Règles des armes : Règles Abrégées de Kill Team (warhammer-community.com)</footer>
 
 </body>
 </html>

@@ -43,7 +43,11 @@ header h1 { font-size: 22px; font-weight: 900; letter-spacing: 3px; text-transfo
 .ploy-item.fight .pip-cost { color: var(--red); }
 .pip-label { font-size: 7px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); margin-top: 1px; }
 .ploy-text { padding: 6px 9px; }
-.ploy-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text); margin-bottom: 3px; }
+.ploy-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text); margin-bottom: 1px; }
+/* Editorial 4-5 word summary — the ONLY non-verbatim text on the sheet */
+.ploy-sum { font-size: 8.5px; font-style: italic; letter-spacing: 0.3px; margin-bottom: 3px; opacity: 0.85; }
+.ploy-item.strat .ploy-sum { color: var(--blue); }
+.ploy-item.fight .ploy-sum { color: var(--red); }
 .ploy-text p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; }
 .ploy-text p b { color: var(--text); }
 .ploy-group-title { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 8px; border-bottom: 1px solid var(--border); }
@@ -90,6 +94,9 @@ table.wt td:not(:first-child) { text-align: center; }
 .eq p b { color: var(--text); }
 .eq-list { margin: 3px 0 0 10px; padding-left: 12px; }
 .eq-list li { font-size: 11px; color: var(--dim); line-height: 1.5; }
+.wr-glossary { column-count: 3; column-gap: 14px; }
+.wr-def { break-inside: avoid; margin-bottom: 5px; font-size: 10.5px; color: var(--dim); line-height: 1.4; }
+.wr-def b { color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
 footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; border-top: 1px solid var(--border); letter-spacing: 1px; }
 
 @page { size: landscape; margin: 8mm 10mm; }
@@ -118,7 +125,8 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
   .pip-cost { font-size: 8px; }
   .pip-label { font-size: 5.5px; }
   .ploy-text { padding: 2px 3px; }
-  .ploy-name { font-size: 6px; margin-bottom: 1px; }
+  .ploy-name { font-size: 6px; margin-bottom: 0; }
+  .ploy-sum { font-size: 4.2px; line-height: 1.0; margin-bottom: 0.5px; letter-spacing: 0.2px; }
   .ploy-text p { font-size: 5.5px; line-height: 1.1; padding-left: 3px; }
   /* 6 columns for large roster — fits 11 ops in 2 rows instead of 3 */
   .ops-grid { grid-template-columns: repeat(6, 1fr); gap: 2px; }
@@ -146,11 +154,15 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
   .eq p { font-size: 5.5px; line-height: 1.1; }
   .eq-list { margin: 1px 0 0 4px; padding-left: 6px; }
   .eq-list li { font-size: 5.5px; line-height: 1.1; }
+  .weapon-rules { margin-bottom: 1px; }
+  .wr-glossary { column-count: 6; column-gap: 5px; }
+  .wr-def { font-size: 3.9px; line-height: 1.0; margin-bottom: 1px; }
   footer { padding: 2px; font-size: 6px; }
   .op { break-inside: avoid; }
   .ploy-item { break-inside: avoid; }
   .eq { break-inside: avoid; }
   .rule-cell { break-inside: avoid; }
+  .wr-def { break-inside: avoid; }
 }
 </style>
 </head>
@@ -211,6 +223,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Tactiques de mission</div>
+                <div class="ploy-sum">Relance d'attaque selon l'ordre</div>
                 <p>Choisissez Dissimulation ou Engagement. Quand un agent <b>DEATHWATCH</b> ami tire sur ou combat contre un agent ennemi qui a cet ordre, les armes de cet agent ami ont la règle <b>Équilibrée</b>.</p>
               </div>
             </div>
@@ -222,6 +235,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">La longue veille</div>
+                <div class="ploy-sum">Relance de défense sur territoire</div>
                 <p>Chaque fois qu'un agent tire sur un agent <b>DEATHWATCH</b> ami entièrement sur votre territoire, vous pouvez relancer un de vos dés de défense.</p>
               </div>
             </div>
@@ -233,6 +247,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Le bouclier mortel</div>
+                <div class="ploy-sum">Réduit les dégâts normaux subis</div>
                 <p>Quand un agent <b>DEATHWATCH</b> ami est entièrement sur le territoire adverse, les Dégâts Normaux de 4 ou plus lui infligent 1 dégât de moins.</p>
               </div>
             </div>
@@ -244,6 +259,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Et ils ne connaîtront pas la peur</div>
+                <div class="ploy-sum">Protection contre l'état estropié</div>
                 <p>Vous pouvez ignorer les modifications aux caractéristiques des agents <b>DEATHWATCH</b> amis dues au fait d'être estropié (y compris pour les caractéristiques de leurs armes).</p>
               </div>
             </div>
@@ -263,6 +279,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Ne tolérez pas le xéno</div>
+                <div class="ploy-sum">Relance d'attaque contre les xénos</div>
                 <p>Utilisez ce subterfuge d'affrontement après avoir jeté vos dés d'attaque pour un agent <b>DEATHWATCH</b> ami, s'il tire sur ou combat contre un agent qui n'a pas le mot-clé <b>CHAOS</b> ou <b>IMPERIUM</b>. Vous pouvez relancer un ou plusieurs de vos dés d'attaque.</p>
               </div>
             </div>
@@ -274,6 +291,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Traçage d'auspicateur</div>
+                <div class="ploy-sum">Change l'ordre en contre-attaque</div>
                 <p>Utilisez ce subterfuge d'affrontement quand un agent <b>DEATHWATCH</b> ami contre-attaque, avant qu'il effectue la moindre action. Vous pouvez changer son ordre.</p>
               </div>
             </div>
@@ -285,6 +303,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Scan d'auspex avancé</div>
+                <div class="ploy-sum">Perce couvert et masquage ennemi</div>
                 <p>Utilisez ce subterfuge d'affrontement quand un agent <b>DEATHWATCH</b> ami effectue l'action Tirer. Jusqu'à la fin de l'activation/contre-attaque, ses armes de tir ont la règle <b>Saturation</b> et les agents ennemis ne peuvent pas être masqués.</p>
               </div>
             </div>
@@ -296,6 +315,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               </div>
               <div class="ploy-text">
                 <div class="ploy-name">Physiologie transhumaine</div>
+                <div class="ploy-sum">Renforce une sauvegarde en défense</div>
                 <p>Utilisez ce subterfuge d'affrontement quand un agent tire sur un agent <b>DEATHWATCH</b> ami, à l'étape Jeter les Dés de Défense. Vous pouvez conserver 1 de vos réussites normales comme une réussite critique.</p>
               </div>
             </div>
@@ -788,10 +808,36 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
     </div><!-- /.equip-grid -->
   </div><!-- /.section equipment -->
 
+  <!-- Weapon rules glossary: only rules used by this team, whether in a weapon
+       profile's Règles column or referenced in a ploy / aptitude / faction rule
+       / equipment. (Équilibrée from Tactiques de mission ; Inexorable from Assaut
+       Brutal ; Fatale/Saturation from Munitions Spéciales & Scan d'Auspex.) -->
+  <div class="section weapon-rules">
+    <div class="sec-title">Règles des Armes</div>
+    <div class="wr-glossary">
+      <p class="wr-def"><b>Brutale</b> — Votre adversaire ne peut bloquer qu'avec des réussites critiques.</p>
+      <p class="wr-def"><b>Choc</b> — La première fois de chaque séquence que vous frappez avec une réussite critique, vous défaussez en plus une des réussites normales non résolues de votre adversaire (ou une réussite critique s'il n'y a pas de réussite normale).</p>
+      <p class="wr-def"><b>Déflagration x</b> — La cible que vous avez sélectionnée est la cible principale. Après avoir tiré sur la cible principale, tirez avec cette arme contre chaque cible secondaire, dans l'ordre de votre choix (résolvez chaque séquence séparément). Les cibles secondaires sont les autres agents à x de la cible principale et visibles d'elle, ex : Déflagration 2" (ce sont toutes des cibles éligibles, même avec un ordre de Dissimulation). Les cibles secondaires sont à couvert et masquées si la cible principale l'est aussi.</p>
+      <p class="wr-def"><b>Dévastatrice x</b> — Chaque réussite critique conservée inflige immédiatement x dégâts à l'agent contre lequel cette arme est utilisée, ex : Dévastatrice 3. Si la règle indique en premier une distance (ex : 1" Dévastatrice x), infligez x dégâts à cet agent et à chaque autre agent qui est visible et à cette distance de lui. Notez que cette réussite n'est pas défaussée après cela – elle peut quand même être résolue plus tard lors de cette séquence.</p>
+      <p class="wr-def"><b>Équilibrée</b> — Vous pouvez relancer un de vos dés d'attaque.</p>
+      <p class="wr-def"><b>Étourdissante</b> — Si vous conservez au moins une réussite critique, soustrayez 1 à la caractéristique de LPA de l'agent contre lequel cette arme est utilisée jusqu'à la fin de sa prochaine activation.</p>
+      <p class="wr-def"><b>Fatale</b> — Si vous ne conservez aucune réussite critique, vous pouvez changer une de vos réussites normales en réussite critique. Les règles d'armes Dévastatrice et Perforante Critiques s'appliquent toujours, mais pas Vengeresse et Fracassante.</p>
+      <p class="wr-def"><b>Inexorable</b> — Vous pouvez relancer n'importe lesquels de vos dés d'attaque d'un résultat donné (par exemple, les résultats de 2).</p>
+      <p class="wr-def"><b>Létale x+</b> — Vos réussites dont le résultat est supérieur ou égal à x sont des réussites critiques, ex : Létal 5+.</p>
+      <p class="wr-def"><b>Limitée x</b> — Une fois qu'un agent a utilisé cette arme autant de fois que x pendant la bataille, il ne la possède plus. Si elle est utilisée plusieurs fois en une seule action (par exemple grâce à Déflagration), traitez cela comme une seule utilisation.</p>
+      <p class="wr-def"><b>Lourde</b> — Un agent ne peut pas utiliser cette arme lors d'une activation ou contre-attaque où il s'est déplacé, et il ne peut pas se déplacer lors d'une activation ou contre-attaque où il a utilisé cette arme. Si la règle est Lourde (x seulement), où x est une action de mouvement, seul ce mouvement est autorisé, par exemple Lourde (Sprinter seulement). Cette règle d'arme n'empêche pas l'action Garde.</p>
+      <p class="wr-def"><b>Perforante x</b> — Le défenseur prend x dés de défense en moins, ex : Perforante 1. Si la règle est Perforante Critique x, elle ne s'applique que si vous conservez au moins une réussite critique.</p>
+      <p class="wr-def"><b>Portée x</b> — Seuls les agents à la distance x de l'agent actif peuvent être des cibles éligibles, par exemple Portée 9".</p>
+      <p class="wr-def"><b>Saturation</b> — Le défenseur ne peut pas conserver des sauvegardes de couvert.</p>
+      <p class="wr-def"><b>Surchauffe</b> — Après qu'un agent a utilisé cette arme, jetez un D6. Si le résultat est inférieur à la caractéristique de Touche de l'arme, infligez à l'agent autant de dégâts que le double du résultat du dé. Si elle est utilisée plusieurs fois en une seule action (comme une arme à Déflagration), vous ne jetez qu'un seul D6.</p>
+      <p class="wr-def"><b>Torrent x</b> — Choisissez normalement une cible éligible en tant que cible principale, puis choisissez n'importe quel nombre d'autres cibles éligibles à x de la première en tant que cibles secondaires, mais hors de portée de contrôle de tout agent ami, ex : Torrent 2". Tirez avec cette arme contre toutes ces cibles, dans l'ordre de votre choix (résolvez chaque séquence séparément).</p>
+    </div>
+  </div>
+
 </div><!-- /.page -->
 
 <footer>
-  Deathwatch · Kill Team 2024 · Source : kt.wargamebuilder.com/fr/killteam/view/70
+  Deathwatch · Kill Team 2024 · Source : kt.wargamebuilder.com/fr/killteam/view/70 · Règles des armes : Règles Abrégées de Kill Team (warhammer-community.com)
 </footer>
 
 </body>

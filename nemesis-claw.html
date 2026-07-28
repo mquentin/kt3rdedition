@@ -105,7 +105,11 @@
     .pip-label { font-size: 7px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); margin-top: 1px; }
 
     .ploy-text { padding: 6px 9px; }
-    .ploy-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text); margin-bottom: 3px; }
+    .ploy-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text); margin-bottom: 1px; }
+    /* Editorial 4-5 word summary — the ONLY non-verbatim text on the sheet */
+    .ploy-sum { font-size: 8.5px; font-style: italic; letter-spacing: 0.3px; margin-bottom: 3px; opacity: 0.85; }
+    .ploy-item.strat .ploy-sum { color: var(--blue); }
+    .ploy-item.fight .ploy-sum { color: var(--red); }
     .ploy-text p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; }
     .ploy-text p b { color: var(--text); }
 
@@ -189,6 +193,11 @@
     .eq p { font-size: 11px; color: var(--dim); line-height: 1.5; padding-left: 10px; }
     .eq p b { color: var(--text); }
 
+    /* ── WEAPON RULES GLOSSARY ── */
+    .wr-glossary { column-count: 3; column-gap: 14px; }
+    .wr-def { break-inside: avoid; margin-bottom: 5px; font-size: 10.5px; color: var(--dim); line-height: 1.4; }
+    .wr-def b { color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
+
     footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; border-top: 1px solid var(--border); letter-spacing: 1px; }
 
     /* ── PRINT ── */
@@ -198,7 +207,7 @@
       /* Preserve all colours and backgrounds */
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-      body { font-size: 7px; background: #fff; line-height: 1.15; }
+      body { font-size: 6.5px; background: #fff; line-height: 1.1; }
 
       /* Single-line header */
       header { padding: 2px 8px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--accent2); }
@@ -207,19 +216,19 @@
       .tag { font-size: 6px; padding: 1px 3px; }
 
       .page { padding: 3px 0 0; max-width: 100%; }
-      .section { margin-bottom: 4px; }
+      .section { margin-bottom: 2px; }
 
       /* Info band: composition | rules | strat ploys | fight ploys → 4 horizontal columns */
-      .info-band { display: grid; grid-template-columns: 1fr 2.2fr 1.6fr 1.6fr; gap: 4px; margin-bottom: 4px; align-items: start; }
+      .info-band { display: grid; grid-template-columns: 1fr 2.2fr 1.6fr 1.6fr; gap: 3px; margin-bottom: 3px; align-items: start; }
       .top-row, .ploys-section, .ploys-row { display: contents; }
 
       /* Composition + faction rules */
-      .box-title { padding: 1px 5px; font-size: 6px; }
-      .box-body { padding: 2px 5px; font-size: 6.5px; line-height: 1.15; }
+      .box-title { padding: 1px 5px; font-size: 5.8px; }
+      .box-body { padding: 2px 5px; font-size: 5.8px; line-height: 1.1; }
       .rule-cell { padding: 2px 5px; }
-      .rule-name { font-size: 6.5px; margin-bottom: 1px; }
-      .rule-cell p { font-size: 6.5px; line-height: 1.15; padding-left: 5px; }
-      .sec-title { font-size: 6px; margin-bottom: 2px; padding-bottom: 1px; }
+      .rule-name { font-size: 6px; margin-bottom: 1px; }
+      .rule-cell p { font-size: 5.8px; line-height: 1.08; padding-left: 5px; }
+      .sec-title { font-size: 6px; margin-bottom: 1px; padding-bottom: 1px; }
       .rules-grid { grid-template-columns: 1fr 1fr; }
 
       /* Ploys: each group is its own column — group titles hidden (pip colour distinguishes) */
@@ -230,35 +239,40 @@
       .pip-cost { font-size: 9px; }
       .pip-label { font-size: 6px; }
       .ploy-text { padding: 2px 4px; }
-      .ploy-name { font-size: 6.5px; margin-bottom: 1px; }
-      .ploy-text p { font-size: 6px; line-height: 1.15; padding-left: 4px; }
+      .ploy-name { font-size: 6px; margin-bottom: 0; }
+      .ploy-sum { font-size: 4.8px; margin-bottom: 0.5px; }
+      .ploy-text p { font-size: 5.4px; line-height: 1.05; padding-left: 4px; }
 
       /* Operatives: 4 columns, weapon thead hidden (A/T/D/Règles is self-evident) */
       .ops-grid { grid-template-columns: repeat(4, 1fr); gap: 3px; }
       .op-head { padding: 2px 4px; }
-      .op-name { font-size: 6.5px; }
-      .leader-badge { font-size: 5.5px; padding: 0 2px; }
-      .sl { font-size: 5.5px; }
-      .sv { font-size: 8px; }
+      .op-name { font-size: 6.2px; }
+      .leader-badge { font-size: 5.3px; padding: 0 2px; }
+      .sl { font-size: 5.3px; }
+      .sv { font-size: 7.5px; }
       .sc { padding: 1px 2px; }
-      table.wt { font-size: 6.5px; }
+      table.wt { font-size: 5.8px; }
       table.wt thead { display: none; }
       table.wt td { padding: 1px 3px; }
-      .wr { font-size: 6px; }
-      .rt { font-size: 5.5px; padding: 0 2px; }
+      .wr { font-size: 5.5px; }
+      .rt { font-size: 5.3px; padding: 0 2px; }
       .abilities { padding: 2px 4px; gap: 1px; }
       .ab-head { margin-bottom: 1px; }
-      .ab-name { font-size: 6.5px; }
-      .ab p { font-size: 6px; line-height: 1.15; padding-left: 4px; }
+      .ab-name { font-size: 6px; }
+      .ab p { font-size: 5.4px; line-height: 1.05; padding-left: 4px; }
       .ab ul { margin-left: 4px; }
-      .ab ul li { font-size: 6px; line-height: 1.15; }
-      .ab-cost, .ab-tag { font-size: 5.5px; padding: 0 2px; }
+      .ab ul li { font-size: 5.4px; line-height: 1.05; }
+      .ab-cost, .ab-tag { font-size: 5.3px; padding: 0 2px; }
 
       /* Equipment: 4 columns */
       .equip-grid { grid-template-columns: repeat(4, 1fr); }
-      .eq { padding: 2px 4px; border-top-width: 2px; }
-      .eq-name { font-size: 6.5px; margin-bottom: 1px; }
-      .eq p { font-size: 6px; line-height: 1.15; }
+      .eq { padding: 1px 4px; border-top-width: 2px; }
+      .eq-name { font-size: 6px; margin-bottom: 1px; }
+      .eq p { font-size: 5.4px; line-height: 1.05; }
+
+      .weapon-rules { margin-bottom: 1px; }
+      .wr-glossary { column-count: 5; column-gap: 5px; }
+      .wr-def { font-size: 4.6px; line-height: 1.0; margin-bottom: 1px; }
 
       footer { padding: 2px; font-size: 6.5px; }
 
@@ -267,6 +281,7 @@
       .ploy-item { break-inside: avoid; }
       .eq { break-inside: avoid; }
       .rule-cell { break-inside: avoid; }
+      .wr-def { break-inside: avoid; }
     }
   </style>
 </head>
@@ -327,6 +342,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Retour aux Ténèbres</div>
+              <div class="ploy-sum">Repositionnement gratuit vers couvert</div>
               <p>1 agent GRIFFE NÉMÉSIS ami peut immédiatement effectuer une action Battre en Retraite ou de Repositionnement gratuite, mais il doit finir ce mouvement avec un terrain Lourd à sa portée de contrôle, ou avec n'importe quelle partie de son socle sous un terrain de type Promontoire. De plus, il ne peut pas se déplacer de plus de <b>4"</b> pendant cette action et il ne peut pas finir ce mouvement en se trouvant plus près qu'il ne l'était des agents ennemis.</p>
             </div>
           </div>
@@ -335,6 +351,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Nous sommes venus vous prendre</div>
+              <div class="ploy-sum">Dégâts bonus après une charge</div>
               <p>Quand un agent GRIFFE NÉMÉSIS ami est activé, si la première action qu'il effectue pendant cette activation est l'action Charger, quand il finit son déplacement à cette action, vous pouvez infliger <b>D3 dégâts</b> à un agent ennemi à sa portée de contrôle.</p>
             </div>
           </div>
@@ -343,6 +360,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Thermographe</div>
+              <div class="ploy-sum">Annule le couvert léger ennemi</div>
               <p>Quand vous choisissez une cible éligible pour un agent GRIFFE NÉMÉSIS ami, les agents ennemis à <b>6"</b> de lui ne peuvent pas utiliser le terrain Léger comme couvert. Bien que cela puisse permettre de cibler de tels agents (à condition qu'ils soient visibles), cela ne les prive pas de leur sauvegarde de couvert (le cas échéant).</p>
             </div>
           </div>
@@ -351,6 +369,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">La chasse noire</div>
+              <div class="ploy-sum">Relance offensive contre ennemi blessé</div>
               <p>Quand un agent GRIFFE NÉMÉSIS ami tire sur, combat ou riposte contre un agent ennemi <b>blessé</b>, vous pouvez relancer un de vos dés d'attaque.</p>
             </div>
           </div>
@@ -366,6 +385,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Combattant déloyal</div>
+              <div class="ploy-sum">En riposte, frappe en premier</div>
               <p>Utilisez ce subterfuge quand un agent GRIFFE NÉMÉSIS ami riposte, au début de l'étape Résoudre les Dés d'Attaque. Vous pouvez résoudre une de vos réussites avant l'ordre normal. Dans ce cas, vous ne pouvez pas résoudre d'autre réussite pendant cette séquence.</p>
             </div>
           </div>
@@ -374,6 +394,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Hurlement Vox</div>
+              <div class="ploy-sum">Empêche l'activation d'un ennemi</div>
               <p>Utilisez ce subterfuge quand votre adversaire est censé activer un agent ennemi visible par un agent GRIFFE NÉMÉSIS ami. Jetez un <b>D6</b> ; si le résultat est supérieur à la LPA de l'agent ennemi, l'adversaire ne peut pas l'activer ; si inférieur ou égal, ce subterfuge n'est pas utilisé, le PC est récupéré et vous ne pouvez plus utiliser ce subterfuge à ce tournant.</p>
             </div>
           </div>
@@ -382,6 +403,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Propension au meurtre</div>
+              <div class="ploy-sum">Mouvement gratuit après une neutralisation</div>
               <p>Utilisez ce subterfuge après qu'un agent GRIFFE NÉMÉSIS ami neutralise un agent ennemi à sa portée de contrôle. L'agent ami peut immédiatement effectuer une action <b>Charger</b> ou <b>Sprinter</b> gratuite (pour l'action Charger gratuite, il ne peut pas se déplacer de plus de 3").</p>
             </div>
           </div>
@@ -390,6 +412,7 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Mort au faux Empereur</div>
+              <div class="ploy-sum">Boost offensif contre l'Imperium</div>
               <p>Utilisez ce subterfuge après avoir jeté les dés d'attaque contre un agent ennemi avec le mot-clé <b>IMPERIUM</b>. Les armes de cet agent ami ont la règle <b>Inexorable</b> jusqu'à la fin de cette séquence ; si l'agent ennemi a également le mot-clé <b>ADEPTUS ASTARTES</b>, les armes ont la règle <b>Implacable</b> à la place.</p>
             </div>
           </div>
@@ -692,9 +715,33 @@
     </div>
   </div>
 
+  <!-- Weapon rules glossary: only rules used by this team, whether in a weapon
+       profile's Règles column or referenced in a ploy / aptitude / faction rule.
+       (Inexorable & Implacable from the Mort au faux Empereur ploy.) -->
+  <div class="section weapon-rules">
+    <div class="sec-title">Règles des Armes</div>
+    <div class="wr-glossary">
+      <p class="wr-def"><b>Brutale</b> — Votre adversaire ne peut bloquer qu'avec des réussites critiques.</p>
+      <p class="wr-def"><b>Choc</b> — La première fois de chaque séquence que vous frappez avec une réussite critique, vous défaussez en plus une des réussites normales non résolues de votre adversaire (ou une réussite critique s'il n'y a pas de réussite normale).</p>
+      <p class="wr-def"><b>Déflagration x</b> — La cible que vous avez sélectionnée est la cible principale. Après avoir tiré sur la cible principale, tirez avec cette arme contre chaque cible secondaire, dans l'ordre de votre choix (résolvez chaque séquence séparément). Les cibles secondaires sont les autres agents à x de la cible principale et visibles d'elle, ex : Déflagration 2" (ce sont toutes des cibles éligibles, même avec un ordre de Dissimulation). Les cibles secondaires sont à couvert et masquées si la cible principale l'est aussi.</p>
+      <p class="wr-def"><b>Dévastatrice x</b> — Chaque réussite critique conservée inflige immédiatement x dégâts à l'agent contre lequel cette arme est utilisée, ex : Dévastatrice 3. Si la règle indique en premier une distance (ex : 1" Dévastatrice x), infligez x dégâts à cet agent et à chaque autre agent qui est visible et à cette distance de lui. Notez que cette réussite n'est pas défaussée après cela – elle peut quand même être résolue plus tard lors de cette séquence.</p>
+      <p class="wr-def"><b>Fracassante</b> — Si vous conservez au moins une réussite critique, vous pouvez conserver une de vos réussites normales comme une réussite critique à la place.</p>
+      <p class="wr-def"><b>Implacable</b> — Vous pouvez relancer n'importe lesquels de vos dés d'attaque.</p>
+      <p class="wr-def"><b>Inexorable</b> — Vous pouvez relancer n'importe lesquels de vos dés d'attaque d'un résultat donné (par exemple, les résultats de 2).</p>
+      <p class="wr-def"><b>Létale x+</b> — Vos réussites dont le résultat est supérieur ou égal à x sont des réussites critiques, ex : Létal 5+.</p>
+      <p class="wr-def"><b>Limitée x</b> — Une fois qu'un agent a utilisé cette arme autant de fois que x pendant la bataille, il ne la possède plus. Si elle est utilisée plusieurs fois en une seule action (par exemple grâce à Déflagration), traitez cela comme une seule utilisation.</p>
+      <p class="wr-def"><b>Lourde</b> — Un agent ne peut pas utiliser cette arme lors d'une activation ou contre-attaque où il s'est déplacé, et il ne peut pas se déplacer lors d'une activation ou contre-attaque où il a utilisé cette arme. Si la règle est Lourde (x seulement), où x est une action de mouvement, seul ce mouvement est autorisé, par exemple Lourde (Sprinter seulement). Cette règle d'arme n'empêche pas l'action Garde.</p>
+      <p class="wr-def"><b>Perforante x</b> — Le défenseur prend x dés de défense en moins, ex : Perforante 1. Si la règle est Perforante Critique x, elle ne s'applique que si vous conservez au moins une réussite critique.</p>
+      <p class="wr-def"><b>Portée x</b> — Seuls les agents à la distance x de l'agent actif peuvent être des cibles éligibles, par exemple Portée 9".</p>
+      <p class="wr-def"><b>Saturation</b> — Le défenseur ne peut pas conserver des sauvegardes de couvert.</p>
+      <p class="wr-def"><b>Surchauffe</b> — Après qu'un agent a utilisé cette arme, jetez un D6. Si le résultat est inférieur à la caractéristique de Touche de l'arme, infligez à l'agent autant de dégâts que le double du résultat du dé. Si elle est utilisée plusieurs fois en une seule action (comme une arme à Déflagration), vous ne jetez qu'un seul D6.</p>
+      <p class="wr-def"><b>Torrent x</b> — Choisissez normalement une cible éligible en tant que cible principale, puis choisissez n'importe quel nombre d'autres cibles éligibles à x de la première en tant que cibles secondaires, mais hors de portée de contrôle de tout agent ami, ex : Torrent 2". Tirez avec cette arme contre toutes ces cibles, dans l'ordre de votre choix (résolvez chaque séquence séparément).</p>
+    </div>
+  </div>
+
 </div>
 
-<footer>Griffe Némésis · Kill Team 2024 · Source : kt.wargamebuilder.com/fr/killteam/view/56</footer>
+<footer>Griffe Némésis · Kill Team 2024 · Source : kt.wargamebuilder.com/fr/killteam/view/56 · Règles des armes : Règles Abrégées de Kill Team (warhammer-community.com)</footer>
 
 </body>
 </html>
