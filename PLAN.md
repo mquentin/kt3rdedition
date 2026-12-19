@@ -1,6 +1,13 @@
 # Kill Team One-Pager — Build Plan
 
-Source pattern: `https://kt.wargamebuilder.com/fr/killteam/view/[ID]`
+Primary source (since Dec 2026): the **official French team-rules PDFs** published by Games Workshop at
+<https://www.warhammer-community.com/en-gb/downloads/kill-team/> (filter language = French, e.g.
+`fre_28-10_kill_team_team_rules_nemesis_claw-….pdf`). Each PDF carries the datacards, faction rules,
+ploys, equipment **and** a *Journal de Bord* listing the errata — the card text in the PDF is always the
+current, authoritative wording.
+
+Legacy source: `https://kt.wargamebuilder.com/fr/killteam/view/[ID]` — that site's database has been
+down and its content lags the GW errata, so prefer the GW PDFs above.
 
 ---
 
@@ -29,7 +36,7 @@ With `box-sizing: border-box`, the content area becomes ≈ 277 × 190 mm on A4 
 **Also — never put `opacity`/transparency on text (or on an element wrapping text).** Semi-transparent text is rasterised on PDF export and prints blurry; use a solid (muted) colour instead so glyphs stay crisp vector text. A quick test: after exporting to PDF, the text must be *selectable/extractable* — if it isn't, it was rasterised and will print fuzzy.
 
 **2. Exact wording from the source.**
-Every rule, ability, ploy, and equipment description must be copied verbatim from kt.wargamebuilder.com. Do not paraphrase, summarise, or rewrite. Bold tags may be added on terms already emphasised in the source. No other editorial changes.
+Every rule, ability, ploy, and equipment description must be copied verbatim from the official French team-rules PDF (warhammer-community.com). Do not paraphrase, summarise, or rewrite. Bold tags may be added on terms already emphasised in the source. No other editorial changes.
 
 The **only** permitted exception is the compulsory **summary tags** (see Step 2 → *Summary tags*): a 4–5 word plain-language summary added after the name of each **Subterfuge (ploy)**, each **faction rule**, each **operative ability / aptitude / action**, and each **faction equipment item**. These summaries are the single place on the sheet where you write your own words instead of the source's — nothing else may deviate from the source wording.
 
@@ -37,7 +44,11 @@ The **only** permitted exception is the compulsory **summary tags** (see Step 2 
 
 ## Step 1 — Fetch the page
 
-Use the Agent tool (general-purpose) to fetch the URL and extract **all visible text verbatim**:
+Download the team's French PDF from the Warhammer Community downloads list (the page loads its list
+from `POST /api/search/downloads/` with `{"index":"downloads_v2","gameSystem":"kill-team","language":"French"}`;
+files live under `https://assets.warhammer-community.com/<file>`), then extract **all visible text verbatim**
+(e.g. `pypdf` text extraction). Read the *Journal de Bord* pages too, but remember the datacard text in
+that same PDF wins whenever an older erratum contradicts it. Extract:
 
 - Kill team name, archetype (e.g. Recherche et destruction / Infiltration)
 - Faction keywords (e.g. CHAOS · HERETICUS ASTARTES · NIGHT LORDS)
@@ -84,7 +95,7 @@ Règles des Armes (weapon rules glossary — COMPULSORY, multi-column)
   └── One short entry per weapon rule used by this team (weapon profiles OR other rules text)
 
 Footer
-  └── Source URL + weapon-rules source (e.g. "Source : kt.wargamebuilder.com/fr/killteam/view/56 · Règles des armes : Règles Abrégées de Kill Team (warhammer-community.com)")
+  └── Source + weapon-rules source (e.g. "Source : Règles d'Équipe Griffe Némésis, MAJ 28/10/2026 (warhammer-community.com/downloads/kill-team) · Règles des armes : Règles Abrégées de Kill Team (warhammer-community.com)")
 ```
 
 ### Operative card structure (top to bottom)
@@ -316,10 +327,10 @@ After creating the faction HTML file, add a new card to the `faction-grid` in `i
 Also update the **footer** of the faction HTML file to include the exact source URL:
 
 ```html
-<footer>[Kill team name] · Kill Team 2024 · Source : kt.wargamebuilder.com/fr/killteam/view/[ID]</footer>
+<footer>[Kill team name] · Kill Team · Source : Règles d'Équipe [Kill team name], MAJ [JJ/MM/AAAA] (warhammer-community.com/downloads/kill-team) · Règles des armes : Règles Abrégées de Kill Team (warhammer-community.com)</footer>
 ```
 
-This allows future updates to be traced back to their source directly from the printed sheet.
+This allows future updates to be traced back to their source (and its revision date) directly from the printed sheet.
 
 ---
 

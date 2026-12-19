@@ -211,7 +211,7 @@
       /* Preserve all colours and backgrounds */
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-      body { font-size: 6.5px; background: #fff; line-height: 1.05; padding: 10mm; }
+      body { font-size: 6.5px; background: #fff; line-height: 1.0; padding: 10mm; }
 
       /* Single-line header */
       header { padding: 2px 8px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--accent2); }
@@ -228,10 +228,10 @@
 
       /* Composition + faction rules */
       .box-title { padding: 1px 5px; font-size: 5.8px; }
-      .box-body { padding: 2px 5px; font-size: 5.8px; line-height: 1.05; }
-      .rule-cell { padding: 2px 5px; }
+      .box-body { padding: 2px 5px; font-size: 5.8px; line-height: 1.0; }
+      .rule-cell { padding: 1px 5px; }
       .rule-name { font-size: 6.0px; margin-bottom: 1px; }
-      .rule-cell p { font-size: 5.8px; line-height: 1.05; padding-left: 5px; }
+      .rule-cell p { font-size: 5.8px; line-height: 1.0; padding-left: 5px; }
       .sec-title { font-size: 6.0px; margin-bottom: 1px; padding-bottom: 1px; }
       .rules-grid { grid-template-columns: 1fr 1fr; }
 
@@ -242,16 +242,16 @@
       .ploy-pip { padding: 3px 2px; }
       .pip-cost { font-size: 9.0px; }
       .pip-label { font-size: 6.0px; }
-      .ploy-text { padding: 2px 4px; }
+      .ploy-text { padding: 1px 4px; }
       .ploy-name { font-size: 6.0px; margin-bottom: 0; }
       .ploy-sum { font-size: 5.3px; margin-bottom: 0.5px; }
       .rule-sum { font-size: 5.3px; margin-bottom: 0.5px; }
       .ab-sum { font-size: 5.3px; margin-bottom: 0.3px; }
       .eq-sum { font-size: 5.3px; margin-bottom: 0.3px; }
-      .ploy-text p { font-size: 5.4px; line-height: 1.05; padding-left: 4px; }
+      .ploy-text p { font-size: 5.4px; line-height: 1.0; padding-left: 4px; }
 
       /* Operatives: 4 columns, weapon thead hidden (A/T/D/Règles is self-evident) */
-      .ops-grid { grid-template-columns: repeat(4, 1fr); gap: 3px; }
+      .ops-grid { grid-template-columns: repeat(4, 1fr); gap: 2px; }
       .op-head { padding: 2px 4px; }
       .op-name { font-size: 6.2px; }
       .leader-badge { font-size: 5.3px; padding: 0 2px; }
@@ -263,22 +263,22 @@
       table.wt td { padding: 1px 3px; }
       .wr { font-size: 5.5px; }
       .rt { font-size: 5.3px; padding: 0 2px; }
-      .abilities { padding: 2px 4px; gap: 1px; }
+      .abilities { padding: 1px 4px; gap: 0.5px; }
       .ab-head { margin-bottom: 1px; }
       .ab-name { font-size: 6.0px; }
-      .ab p { font-size: 5.4px; line-height: 1.05; padding-left: 4px; }
+      .ab p { font-size: 5.4px; line-height: 1.0; padding-left: 4px; }
       .ab ul { margin-left: 4px; }
-      .ab ul li { font-size: 5.4px; line-height: 1.05; }
+      .ab ul li { font-size: 5.4px; line-height: 1.0; }
       .ab-cost, .ab-tag { font-size: 5.3px; padding: 0 2px; }
 
       /* Equipment: 4 columns */
       .equip-grid { grid-template-columns: repeat(4, 1fr); }
       .eq { padding: 1px 4px; border-top-width: 2px; }
       .eq-name { font-size: 6.0px; margin-bottom: 1px; }
-      .eq p { font-size: 5.4px; line-height: 1.05; }
+      .eq p { font-size: 5.4px; line-height: 1.0; }
 
       .weapon-rules { margin-bottom: 1px; }
-      .wr-glossary { column-count: 5; column-gap: 5px; }
+      .wr-glossary { column-count: 6; column-gap: 5px; }
       .wr-def { font-size: 4.3px; line-height: 1.0; margin-bottom: 1px; }
 
       footer { padding: 2px; font-size: 6.5px; }
@@ -325,14 +325,14 @@
       <div class="sec-title">Règles de Faction</div>
       <div class="rules-grid">
         <div class="rule-cell">
-          <div class="rule-name">Drapé de nuit</div>
+          <div class="rule-name">Drapés de nuit</div>
           <div class="rule-sum">Masqué à distance, terrain lourd</div>
-          <p>Quand un agent ennemi tire sur un agent GRIFFE NÉMÉSIS ami, cet agent ami est masqué si les deux critères suivants se vérifient : il est à plus de 8" des agents ennemis dont il est visible ; il a un terrain Lourd à portée de contrôle, ou n'importe quelle partie de son socle est sous un terrain de type Promontoire.</p>
+          <p>Quand un agent ennemi tire sur un agent GRIFFE NÉMÉSIS ami, ce dernier est masqué si les deux critères suivants se vérifient : il est à <b>1"</b> d'un terrain Lourd qui n'est pas plus bas que lui, ou n'importe quelle partie de son socle est sous un terrain de type Promontoire ; il est à plus de <b>8"</b> des agents ennemis dont il est visible.</p>
         </div>
         <div class="rule-cell">
           <div class="rule-name">Astartes</div>
           <div class="rule-sum">Double action, contre-attaque libre</div>
-          <p>À chaque activation d'agent GRIFFE NÉMÉSIS ami, il peut effectuer soit deux actions Tirer, soit deux actions Combattre. S'il s'agit de deux actions Tirer, vous devez choisir un pistolet bolter, un bolter ou un pistolet bolter à lunette pour au moins l'une d'elles.<br>Chaque agent GRIFFE NÉMÉSIS ami peut contre-attaquer quel que soit son ordre.</p>
+          <p>À chaque activation d'agent GRIFFE NÉMÉSIS ami, il peut effectuer soit deux actions Combattre, soit deux actions Tirer. S'il s'agit de deux actions Tirer, vous devez choisir un pistolet bolter, un bolter ou un pistolet bolter à lunette pour au moins l'une d'elles.<br>Chaque agent GRIFFE NÉMÉSIS ami peut contre-attaquer quel que soit son ordre.</p>
         </div>
       </div>
     </div>
@@ -352,7 +352,7 @@
             <div class="ploy-text">
               <div class="ploy-name">Retour aux Ténèbres</div>
               <div class="ploy-sum">Repositionnement gratuit vers couvert</div>
-              <p>1 agent GRIFFE NÉMÉSIS ami peut immédiatement effectuer une action Battre en Retraite ou de Repositionnement gratuite, mais il doit finir ce mouvement avec un terrain Lourd à sa portée de contrôle, ou avec n'importe quelle partie de son socle sous un terrain de type Promontoire. De plus, il ne peut pas se déplacer de plus de <b>4"</b> pendant cette action et il ne peut pas finir ce mouvement en se trouvant plus près qu'il ne l'était des agents ennemis.</p>
+              <p>Un agent GRIFFE NÉMÉSIS ami peut immédiatement effectuer une action Battre en Retraite ou Repositionnement gratuite, mais il doit finir ce déplacement avec un terrain Lourd à sa portée de contrôle, ou avec n'importe quelle partie de son socle sous un terrain de type Promontoire. De plus, il ne peut pas se déplacer de plus de <b>4"</b> pendant cette action et il ne peut pas finir ce mouvement en se trouvant plus près qu'il ne l'était des agents ennemis (sur une killzone utilisant les règles d'environnement confiné, comme la Killzone: Monde-nécropole, ignorez les terrains de type Mur pour déterminer cela).</p>
             </div>
           </div>
 
@@ -361,7 +361,7 @@
             <div class="ploy-text">
               <div class="ploy-name">Nous sommes venus vous prendre</div>
               <div class="ploy-sum">Dégâts bonus après une charge</div>
-              <p>Quand un agent GRIFFE NÉMÉSIS ami est activé, si la première action qu'il effectue pendant cette activation est l'action Charger, quand il finit son déplacement à cette action, vous pouvez infliger <b>D3 dégâts</b> à un agent ennemi à sa portée de contrôle.</p>
+              <p>Quand un agent GRIFFE NÉMÉSIS ami est activé, si la première action qu'il effectue à cette activation est l'action Charger, quand il finit son déplacement à cette action, vous pouvez infliger <b>D3 dégâts</b> à un agent ennemi à sa portée de contrôle.</p>
             </div>
           </div>
 
@@ -369,8 +369,8 @@
             <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
             <div class="ploy-text">
               <div class="ploy-name">Thermographe</div>
-              <div class="ploy-sum">Annule le couvert léger ennemi</div>
-              <p>Quand vous choisissez une cible éligible pour un agent GRIFFE NÉMÉSIS ami, les agents ennemis à <b>6"</b> de lui ne peuvent pas utiliser le terrain Léger comme couvert. Bien que cela puisse permettre de cibler de tels agents (à condition qu'ils soient visibles), cela ne les prive pas de leur sauvegarde de couvert (le cas échéant).</p>
+              <div class="ploy-sum">Portée courte, ignore couvert léger</div>
+              <p>Lorsqu'un agent de GRIFFE NÉMÉSIS ami effectue l'action Tirer, vous pouvez utiliser cette règle. Dans ce cas, jusqu'à la fin de cette action, les armes de tir de cet agent ami ont les règles <b>Portée 6"</b> et <b>Traqueuse Légère</b>.</p>
             </div>
           </div>
 
@@ -379,7 +379,7 @@
             <div class="ploy-text">
               <div class="ploy-name">La chasse noire</div>
               <div class="ploy-sum">Relance offensive contre ennemi blessé</div>
-              <p>Quand un agent GRIFFE NÉMÉSIS ami tire sur, combat ou riposte contre un agent ennemi <b>blessé</b>, vous pouvez relancer un de vos dés d'attaque.</p>
+              <p>Quand un agent GRIFFE NÉMÉSIS ami tire sur, combat ou riposte contre un agent ennemi qui était <b>blessé au début de l'action</b>, vous pouvez relancer un de vos dés d'attaque.</p>
             </div>
           </div>
 
@@ -395,7 +395,7 @@
             <div class="ploy-text">
               <div class="ploy-name">Combattant déloyal</div>
               <div class="ploy-sum">En riposte, frappe en premier</div>
-              <p>Utilisez ce subterfuge quand un agent GRIFFE NÉMÉSIS ami riposte, au début de l'étape Résoudre les Dés d'Attaque. Vous pouvez résoudre une de vos réussites avant l'ordre normal. Dans ce cas, vous ne pouvez pas résoudre d'autre réussite pendant cette séquence.</p>
+              <p>Utilisez ce subterfuge d'affrontement quand un agent GRIFFE NÉMÉSIS ami riposte, au début de l'étape Résoudre les Dés d'Attaque. Vous pouvez résoudre une de vos réussites avant l'ordre normal. Dans ce cas, vous ne pouvez pas résoudre d'autre réussite pendant cette séquence.</p>
             </div>
           </div>
 
@@ -404,7 +404,7 @@
             <div class="ploy-text">
               <div class="ploy-name">Hurlement Vox</div>
               <div class="ploy-sum">Empêche l'activation d'un ennemi</div>
-              <p>Utilisez ce subterfuge quand votre adversaire est censé activer un agent ennemi visible par un agent GRIFFE NÉMÉSIS ami. Jetez un <b>D6</b> ; si le résultat est supérieur à la LPA de l'agent ennemi, l'adversaire ne peut pas l'activer ; si inférieur ou égal, ce subterfuge n'est pas utilisé, le PC est récupéré et vous ne pouvez plus utiliser ce subterfuge à ce tournant.</p>
+              <p>Utilisez ce subterfuge d'affrontement quand votre adversaire est censé activer un agent ennemi visible par un agent GRIFFE NÉMÉSIS ami. Jetez un <b>D6</b> ; si le résultat est supérieur à la caractéristique de LPA de l'agent ennemi, l'adversaire ne peut pas l'activer pendant cette activation ; si le résultat est inférieur ou égal à la caractéristique de LPA de l'agent ennemi, ce subterfuge n'est pas utilisé, le PC dépensé est récupéré et vous ne pouvez pas de nouveau utiliser ce subterfuge à ce tournant. S'il n'y a aucun autre agent ennemi éligible pour être activé, ce subterfuge est sans effet.</p>
             </div>
           </div>
 
@@ -413,7 +413,7 @@
             <div class="ploy-text">
               <div class="ploy-name">Propension au meurtre</div>
               <div class="ploy-sum">Mouvement gratuit après une neutralisation</div>
-              <p>Utilisez ce subterfuge après qu'un agent GRIFFE NÉMÉSIS ami neutralise un agent ennemi à sa portée de contrôle. L'agent ami peut immédiatement effectuer une action <b>Charger</b> ou <b>Sprinter</b> gratuite (pour l'action Charger gratuite, il ne peut pas se déplacer de plus de 3").</p>
+              <p>Utilisez ce subterfuge d'affrontement après qu'un agent GRIFFE NÉMÉSIS ami a neutralisé un agent ennemi à sa portée de contrôle. Cet agent ami peut immédiatement effectuer une action <b>Charger</b> ou <b>Sprinter</b> gratuite (de jusqu'à <b>3"</b> pour une action Charger gratuite), même s'il a effectué une action qui l'empêche d'effectuer l'action Charger ou Sprinter.</p>
             </div>
           </div>
 
@@ -422,7 +422,7 @@
             <div class="ploy-text">
               <div class="ploy-name">Mort au faux Empereur</div>
               <div class="ploy-sum">Boost offensif contre l'Imperium</div>
-              <p>Utilisez ce subterfuge après avoir jeté les dés d'attaque contre un agent ennemi avec le mot-clé <b>IMPERIUM</b>. Les armes de cet agent ami ont la règle <b>Inexorable</b> jusqu'à la fin de cette séquence ; si l'agent ennemi a également le mot-clé <b>ADEPTUS ASTARTES</b>, les armes ont la règle <b>Implacable</b> à la place.</p>
+              <p>Utilisez ce subterfuge d'affrontement après avoir jeté les dés d'attaque pour un agent GRIFFE NÉMÉSIS ami s'il tire sur, combat ou riposte contre un agent ennemi avec le mot-clé <b>IMPERIUM</b>. Les armes de cet agent ami ont la règle <b>Inexorable</b> jusqu'à la fin de la séquence ; si l'agent ennemi a également le mot-clé <b>ADEPTUS ASTARTES</b>, à la place les armes de cet agent ami ont la règle <b>Implacable</b> jusqu'à la fin de la séquence.</p>
             </div>
           </div>
 
@@ -510,12 +510,12 @@
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Terrochimique</span></div>
             <div class="ab-sum">Empoisonne sur réussite critique</div>
-            <p>À l'étape Résoudre les Dés d'Attaque, si vous infligez des dégâts grâce à une réussite critique, l'agent contre lequel l'arme est utilisée gagne un de vos pions de Terrochimique (s'il n'en a pas déjà un).</p>
+            <p>À l'étape Résoudre les Dés d'Attaque, si vous infligez des dégâts grâce à une réussite critique (y compris à cause de la règle d'arme Dévastatrice), l'agent contre lequel l'arme est utilisée gagne un de vos pions de Terrochimique (s'il n'en a pas déjà un).</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Empoisonner l'Objectif</span><span class="ab-cost">1 PA</span></div>
             <div class="ab-sum">Piège empoisonné sur objectif</div>
-            <p>Choisissez un marqueur d'objectif que cet agent contrôle, ce marqueur gagne un de vos pions de Terrochimique. La première fois qu'un agent ennemi sans un de vos pions de Terrochimique est à portée de contrôle de ce marqueur, il gagne le pion puis <b>2D3 dégâts</b> lui sont infligés. Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi.</p>
+            <p>Choisissez un marqueur d'objectif que cet agent contrôle, ce marqueur gagne un de vos pions de Terrochimique. Ce ne peut pas être un marqueur d'objectif à portée de contrôle d'un agent ennemi, ou qui a déjà une de vos pions de Terrochimique. La première fois qu'un agent ennemi sans un de vos pions de Terrochimique conteste ce marqueur d'objectif, il gagne le pion de Terrochimique du marqueur puis <b>2D3 dégâts</b> lui sont infligés (si cela se produit pendant une action, les dégâts sont infligés à la fin de cette action). Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi.</p>
           </div>
         </div>
         <div class="keywords">GRIFFE NÉMÉSIS · CHAOS · HERETICUS ASTARTES · ÉPOUVANTEUR</div>
@@ -561,10 +561,10 @@
           <thead><tr><th>Arme</th><th>A</th><th>T</th><th>D/DC</th><th>Règles</th></tr></thead>
           <tbody>
             <tr><td class="wn">Pistolet bolter<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>3/4</td><td class="wr">Portée 8"</td></tr>
-            <tr><td class="wn">Bolter lourd (balayage)<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>4/5</td><td class="wr">Lourde (Repos. seul.), Perforante Critiques 1, Torrent 1"</td></tr>
-            <tr><td class="wn">Bolter lourd (concentré)<span class="rt rt-r">TIR</span></td><td>5</td><td>3+</td><td>4/5</td><td class="wr">Lourde (Repos. seul.), Perforante Critiques 1</td></tr>
-            <tr><td class="wn">Lance-missiles (Frag)<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>3/5</td><td class="wr">Déflagration 2", Lourde (Repos. seul.)</td></tr>
-            <tr><td class="wn">Lance-missiles (Krak)<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>5/7</td><td class="wr">Lourde (Repos. seul.), Perforante 1</td></tr>
+            <tr><td class="wn">Bolter lourd (balayage)<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>4/5</td><td class="wr">Lourde (Repositionnement seulement), Perforante Critique 1, Torrent 1"</td></tr>
+            <tr><td class="wn">Bolter lourd (concentré)<span class="rt rt-r">TIR</span></td><td>5</td><td>3+</td><td>4/5</td><td class="wr">Lourde (Repositionnement seulement), Perforante Critique 1</td></tr>
+            <tr><td class="wn">Lance-missiles (Frag)<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>3/5</td><td class="wr">Déflagration 2", Lourde (Repositionnement seulement)</td></tr>
+            <tr><td class="wn">Lance-missiles (Krak)<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>5/7</td><td class="wr">Lourde (Repositionnement seulement), Perforante 1</td></tr>
             <tr><td class="wn">Poings<span class="rt rt-m">MEL</span></td><td>4</td><td>3+</td><td>3/4</td><td class="wr">—</td></tr>
           </tbody>
         </table>
@@ -597,7 +597,7 @@
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Soif de Cruauté</span></div>
             <div class="ab-sum">Boost mêlée contre blessé</div>
-            <p>Quand cet agent combat contre un agent ennemi <b>blessé</b>, les griffes Lightning de cet agent ont la règle <b>Létale 4+</b>.</p>
+            <p>Quand cet agent combat un agent ennemi <b>blessé</b>, les griffes Lightning de cet agent ont la règle <b>Létale 4+</b>.</p>
           </div>
         </div>
         <div class="keywords">GRIFFE NÉMÉSIS · CHAOS · HERETICUS ASTARTES · CRISSEUR</div>
@@ -658,16 +658,16 @@
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Porte-icône</span></div>
             <div class="ab-sum">Bonus de contrôle d'objectifs</div>
-            <p>Quand vous déterminez le contrôle d'un marqueur, traitez la LPA de cet agent comme <b>supérieure de 1</b>. Il ne s'agit pas d'une modification de sa LPA, d'autres modifications peuvent donc se cumuler avec cette règle.</p>
+            <p>Quand vous déterminez le contrôle d'un marqueur, traitez la caractéristique de LPA de cet agent comme <b>supérieure d'un point</b>. Notez qu'il ne s'agit pas d'un changement à sa caractéristique de LPA, d'autres changements peuvent donc se cumuler avec cette règle.</p>
           </div>
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Imitation Déconcertante</span><span class="ab-cost">1 PA</span><span class="ab-tag">Psychique</span></div>
             <div class="ab-sum">Perturbe un agent ennemi</div>
-            <p>Choisissez 1 agent ennemi à <b>6"</b> de cet agent, puis choisissez 1 des choses suivantes (une fois par bataille chacun) :</p>
+            <p>Choisissez un agent ennemi à <b>6"</b> de cet agent, puis choisissez 1 des choses suivantes pour ledit agent ennemi (vous ne pouvez choisir chaque option qu'une fois par bataille) :</p>
             <ul>
-              <li>Jusqu'à la fin de sa prochaine activation, soustrayez <b>1 à sa LPA</b>.</li>
-              <li>Changez son <b>ordre</b>.</li>
-              <li>Effectuez une action <b>Sprinter</b> gratuite avec lui.</li>
+              <li>Jusqu'à la fin de sa prochaine activation, soustraire <b>1 à sa caractéristique de LPA</b>.</li>
+              <li>Changer son <b>ordre</b>.</li>
+              <li>Lui faire effectuer une action <b>Sprinter</b> gratuite (choisissez la destination où votre adversaire le déplace).</li>
             </ul>
             <p>Cet agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi.</p>
           </div>
@@ -699,7 +699,7 @@
           <div class="ab">
             <div class="ab-head"><span class="ab-name">Tortionnaire cruel</span></div>
             <div class="ab-sum">Létale contre ennemi affaibli</div>
-            <p>Quand cet agent tire sur, combat ou riposte contre un agent ennemi <b>estropié</b>, ou un agent ennemi qui a une caractéristique de Points de Vie de <b>7 ou moins</b>, ses armes ont la règle <b>Létale 5+</b>.</p>
+            <p>Quand cet agent tire sur, combat ou riposte contre un agent ennemi <b>blessé</b>, ou un agent ennemi qui a une caractéristique de Points de Vie de <b>7 ou moins</b>, ses armes ont la règle <b>Létale 5+</b>.</p>
           </div>
         </div>
         <div class="keywords">GRIFFE NÉMÉSIS · CHAOS · HERETICUS ASTARTES · GUERRIER</div>
@@ -716,19 +716,19 @@
       <div class="eq">
         <div class="eq-name">Chaînes de sujétion</div>
         <div class="eq-sum">Empêche la retraite ennemie</div>
-        <p>Quand un agent ennemi va effectuer l'action Battre en Retraite alors qu'il est à portée de contrôle d'un agent GRIFFE NÉMÉSIS ami, s'il n'y a pas d'autre agent ennemi à portée de contrôle de l'agent ami, vous pouvez utiliser cette règle. Jetez <b>deux D6</b>, ou <b>un D6</b> si l'agent ennemi a une caractéristique de PV plus élevée. Si au moins un dé donne <b>4+</b>, l'agent ennemi ne peut pas effectuer cette action, aucun PA n'est dépensé et vous ne pouvez plus utiliser cette règle pendant ce tournant.</p>
+        <p>Quand un agent ennemi va effectuer l'action Battre en Retraite alors qu'il est à portée de contrôle d'un agent GRIFFE NÉMÉSIS ami, s'il n'y a pas d'autre agent ennemi à portée de contrôle de l'agent ami, vous pouvez utiliser cette règle. Dans ce cas, jetez <b>deux D6</b>, ou <b>un D6</b> si l'agent ennemi a une caractéristique de PV plus élevée que celle de l'agent ami. Si au moins un dé donne <b>4+</b>, l'agent ennemi ne peut pas effectuer cette action à cette activation ou contre-attaque, aucun PA n'est dépensé pour l'action et vous ne pouvez plus utiliser cette règle pendant ce tournant.</p>
       </div>
 
       <div class="eq">
         <div class="eq-name">Brouilleurs de transmissions</div>
         <div class="eq-sum">Bloque l'amélioration de LPA</div>
-        <p>Quand un agent ennemi est à <b>3"</b> d'un agent GRIFFE NÉMÉSIS ami, la caractéristique de LPA de l'agent ennemi ne peut pas être améliorée. Notez que cela n'affecte pas les caractéristiques de LPA déjà modifiées.</p>
+        <p>Quand un agent ennemi est à <b>3"</b> d'un agent GRIFFE NÉMÉSIS ami, on ne peut pas augmenter la caractéristique de LPA de cet agent ennemi. Notez que cela n'affecte pas les caractéristiques de LPA déjà modifiées.</p>
       </div>
 
       <div class="eq">
         <div class="eq-name">Trophée macabre</div>
         <div class="eq-sum">Réduit les attaques ennemies</div>
-        <p>Une fois par bataille, quand un agent GRIFFE NÉMÉSIS ami neutralise un agent ennemi à <b>2"</b> de lui, cet agent ami gagne un pion de Trophée Macabre (s'il n'en a pas déjà un). Quand un agent ami avec ce pion est à <b>2"</b> et visible d'un agent ennemi, soustrayez <b>1 à la caractéristique d'Attaques</b> des armes dudit agent ennemi.</p>
+        <p>Une fois par bataille, quand un agent GRIFFE NÉMÉSIS ami neutralise un agent ennemi à <b>2"</b> de lui, vous pouvez utiliser cette règle. Si vous le faites, l'agent ami gagne un de vos pions de Trophée Macabre (s'il n'en a pas déjà un). Quand un agent GRIFFE NÉMÉSIS ami qui a un de vos pions de Trophée Macabre est à <b>2"</b> et visible d'un agent ennemi, soustrayez <b>1 à la caractéristique d'Attaques</b> des armes dudit agent ennemi.</p>
       </div>
 
       <div class="eq">
@@ -761,12 +761,13 @@
       <p class="wr-def"><b>Saturation</b> — Le défenseur ne peut pas conserver des sauvegardes de couvert.</p>
       <p class="wr-def"><b>Surchauffe</b> — Après qu'un agent a utilisé cette arme, jetez un D6. Si le résultat est inférieur à la caractéristique de Touche de l'arme, infligez à l'agent autant de dégâts que le double du résultat du dé. Si elle est utilisée plusieurs fois en une seule action (comme une arme à Déflagration), vous ne jetez qu'un seul D6.</p>
       <p class="wr-def"><b>Torrent x</b> — Choisissez normalement une cible éligible en tant que cible principale, puis choisissez n'importe quel nombre d'autres cibles éligibles à x de la première en tant que cibles secondaires, mais hors de portée de contrôle de tout agent ami, ex : Torrent 2". Tirez avec cette arme contre toutes ces cibles, dans l'ordre de votre choix (résolvez chaque séquence séparément).</p>
+      <p class="wr-def"><b>Traqueuse</b> — Quand vous choisissez une cible éligible, les agents ne peuvent pas utiliser le terrain comme couvert. Si la règle est Traqueuse Légère, les agents ne peuvent pas utiliser le terrain Léger comme couvert. Même si cela permet de cibler ces agents (à condition qu'ils soient visibles), cela ne leur retire pas leur sauvegarde de couvert (s'ils en ont une).</p>
     </div>
   </div>
 
 </div>
 
-<footer>Griffe Némésis · Kill Team 2024 · Source : kt.wargamebuilder.com/fr/killteam/view/56 · Règles des armes : Règles Abrégées de Kill Team (warhammer-community.com)</footer>
+<footer>Griffe Némésis · Kill Team · Source : Règles d'Équipe Griffe Némésis, MAJ 28/10/2026 (warhammer-community.com/downloads/kill-team) · Règles des armes : Règles Abrégées de Kill Team (warhammer-community.com)</footer>
 
 </body>
 </html>

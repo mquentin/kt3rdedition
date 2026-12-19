@@ -104,20 +104,20 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
 @page { size: landscape; margin: 0; }
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { font-size: 7.0px; background: #fff; line-height: 1.1; padding: 10mm; }
+  body { font-size: 7.0px; background: #fff; line-height: 1.05; padding: 10mm; }
   header { padding: 2px 8px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--accent2); }
   header h1 { font-size: 11.0px; }
   .header-sub { font-size: 6.5px; margin-top: 0; }
   .tag { font-size: 6.0px; padding: 1px 3px; }
   .page { padding: 3px 0 0; max-width: 100%; }
   .section { margin-bottom: 4px; }
-  .info-band { display: grid; grid-template-columns: 1fr 2.2fr 1.6fr 1.6fr; gap: 4px; align-items: start; margin-bottom: 4px; }
+  .info-band { display: grid; grid-template-columns: 1fr 2.2fr 1.6fr 1.6fr; gap: 3px; align-items: start; margin-bottom: 3px; }
   .top-row, .ploys-section, .ploys-row { display: contents; }
   .box-title { padding: 1px 5px; font-size: 6.0px; }
-  .box-body { padding: 2px 5px; font-size: 6.5px; line-height: 1.1; }
+  .box-body { padding: 2px 5px; font-size: 6.5px; line-height: 1.05; }
   .rule-cell { padding: 2px 5px; }
   .rule-name { font-size: 6.5px; margin-bottom: 1px; }
-  .rule-cell p { font-size: 6.5px; line-height: 1.1; padding-left: 5px; }
+  .rule-cell p { font-size: 6.5px; line-height: 1.05; padding-left: 5px; }
   .sec-title { font-size: 6.0px; margin-bottom: 2px; padding-bottom: 1px; }
   .rules-grid { grid-template-columns: 1fr 1fr; }
   .ploy-group-title { display: none; }
@@ -132,7 +132,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
   .rule-sum { font-size: 5.3px; margin-bottom: 0.5px; }
   .ab-sum { font-size: 5.3px; margin-bottom: 0.3px; }
   .eq-sum { font-size: 5.3px; margin-bottom: 0.3px; }
-  .ploy-text p { font-size: 6.0px; line-height: 1.1; padding-left: 4px; }
+  .ploy-text p { font-size: 6.0px; line-height: 1.05; padding-left: 4px; }
   .ops-grid { grid-template-columns: repeat(4, 1fr); gap: 3px; }
   .op-head { padding: 2px 4px; }
   .op-name { font-size: 6.5px; }
@@ -148,17 +148,17 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
   .abilities { padding: 2px 4px; gap: 1px; }
   .ab-head { margin-bottom: 1px; }
   .ab-name { font-size: 6.5px; }
-  .ab p { font-size: 6.0px; line-height: 1.1; padding-left: 4px; }
+  .ab p { font-size: 6.0px; line-height: 1.05; padding-left: 4px; }
   .ab ul { margin-left: 4px; }
-  .ab ul li { font-size: 6.0px; line-height: 1.1; }
+  .ab ul li { font-size: 6.0px; line-height: 1.05; }
   .ab-cost, .ab-tag { font-size: 5.5px; padding: 0 2px; }
   .equip-grid { grid-template-columns: repeat(4, 1fr); }
   .eq { padding: 2px 4px; border-top-width: 2px; }
   .eq-name { font-size: 6.5px; margin-bottom: 1px; }
-  .eq p { font-size: 6.0px; line-height: 1.1; }
+  .eq p { font-size: 6.0px; line-height: 1.05; }
   .weapon-rules { margin-bottom: 1px; }
   .wr-glossary { column-count: 5; column-gap: 5px; }
-  .wr-def { font-size: 4.5px; line-height: 1.0; margin-bottom: 1px; }
+  .wr-def { font-size: 4.8px; line-height: 1.0; margin-bottom: 1px; }
   footer { padding: 2px; font-size: 6.5px; }
   .op { break-inside: avoid; }
   .ploy-item { break-inside: avoid; }
@@ -203,12 +203,12 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
           <div class="rule-cell">
             <div class="rule-name">Astartes</div>
             <div class="rule-sum">deux attaques par activation</div>
-            <p>Au cours de l'activation de chaque agent MARINE DE LA PESTE ami, il peut effectuer deux actions Tirer ou deux actions Combattre. Si vous choisissez deux actions Tirer, vous devez choisir un pistolet bolter, un bolter ou une arme PSYCHIQUE pour au moins une de ces actions. Vous ne pouvez pas choisir la même arme de tir PSYCHIQUE plus d'une fois par activation. Chaque agent MARINE DE LA PESTE ami peut contre-attaquer quel que soit son ordre.</p>
+            <p>Au cours de l'activation de chaque agent MARINE DE LA PESTE ami, il peut effectuer deux actions Tirer ou deux actions Combattre. Si vous choisissez deux actions Tirer, vous devez choisir un pistolet bolter, un bolter ou une arme PSYCHIQUE pour au moins une de ces actions. Vous ne pouvez pas choisir la même arme de tir PSYCHIQUE plus d'une fois par activation. Chaque agent MARINE DE LA PESTE ami peut riposter quel que soit son ordre.</p>
           </div>
           <div class="rule-cell">
             <div class="rule-name">Poison</div>
             <div class="rule-sum">empoisonne et blesse les ennemis</div>
-            <p>À l'étape Résoudre les Dés d'Attaque, si vous infligez des dégâts avec une ou plusieurs réussites, l'agent contre lequel est utilisée cette arme (sauf les agents MARINES DE LA PESTE ami) gagne l'un de vos pions de Poison (s'il n'en a pas déjà un). Quand un agent qui a un de vos pions de Poison est activé, infligez-lui 1 dégât.</p>
+            <p>À l'étape Résoudre les Dés d'Attaque, si vous infligez des dégâts avec une ou plusieurs réussites, l'agent contre lequel est utilisée cette arme (sauf les agents MARINES DE LA PESTE) gagne l'un de vos pions de Poison (s'il n'en a pas déjà un). Quand un agent qui a un de vos pions de Poison est activé, infligez-lui 1 dégât.</p>
           </div>
           <div class="rule-cell" style="grid-column: 1 / -1;">
             <div class="rule-name">Affreusement résistant</div>
@@ -234,7 +234,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               <div class="ploy-text">
                 <div class="ploy-name">Contagion</div>
                 <div class="ploy-sum">ralentit et affaiblit l'ennemi</div>
-                <p>Soustrayez 2" à la caractéristique de Mouvement d'un agent ennemi et diminuez la caractéristique de Touche de ses armes de 1 (cela ne se cumule pas avec le fait d'être estropié) chaque fois qu'une ou plusieurs de ces conditions se vérifient : Il a un de vos pions de Poison et est visible de (ou vice versa) et à 3" d'un ou plusieurs agents MARINES DE LA PESTE amis. Il est visible de (ou vice versa) et à 3" d'un agent PORTE-ICÔNE MARINE DE LA PESTE ami.</p>
+                <p>Soustrayez 2" à la caractéristique de Mouvement d'un agent ennemi et diminuez la caractéristique de Touche de ses armes de 1 (cela ne se cumule pas avec le fait d'être estropié) chaque fois qu'une ou plusieurs de ces conditions se vérifient : il a un de vos pions de Poison et est visible de et à 3" (ou vice versa) d'un ou plusieurs agents MARINES DE LA PESTE amis ; il est visible de et à 3" (ou vice versa) d'un agent PORTE-ICÔNE MARINE DE LA PESTE ami.</p>
               </div>
             </div>
             <div class="ploy-item strat">
@@ -245,7 +245,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               <div class="ploy-text">
                 <div class="ploy-name">Mort pesante</div>
                 <div class="ploy-sum">boost offensif : relances d'attaque</div>
-                <p>Quand un agent MARINE DE LA PESTE ami tire sur ou combat au cours d'une activation lors de laquelle il ne s'est pas déplacé de plus de 3", ou quand il riposte, ses armes ont la règle Inexorable.</p>
+                <p>Quand un agent MARINE DE LA PESTE ami tire ou combat au cours d'une activation lors de laquelle il ne s'est pas déplacé de plus de 3", ou quand il riposte, ses armes ont la règle Inexorable.</p>
               </div>
             </div>
             <div class="ploy-item strat">
@@ -376,14 +376,14 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               <span class="ab-name">Bénédiction du Grand-Père</span>
             </div>
             <div class="ab-sum">soin via ennemis empoisonnés</div>
-            <p>Quand un agent ennemi qui a un de vos pions de Poison perd un ou plusieurs points de vie à 7" de cet agent, cet agent regagne autant de points de vie perdus (avec un maximum de 3 points de vie perdus par tournant, et seulement si cet agent n'est pas neutralisé).</p>
+            <p>Quand un agent ennemi qui a un de vos pions de Poison perd un ou plusieurs points de vie à 7" de cet agent, cet agent regagne autant de points de vie perdus (jusqu'à un maximum de 3 points de vie par tournant, et seulement si cet agent n'est pas neutralisé).</p>
           </div>
           <div class="ab">
             <div class="ab-head">
               <span class="ab-name">Toxique</span>
             </div>
             <div class="ab-sum">dégâts accrus contre empoisonnés</div>
-            <p>Quand cet agent utilise cette arme contre un agent ennemi qui a un de vos pions de Poison, ajoutez 1 aux deux caractéristiques de Dégâts de cette arme.</p>
+            <p>Quand cet agent utilise cette arme contre un agent ennemi qui avait un de vos pions de Poison au début de cette action, ajoutez 1 aux deux caractéristiques de Dégâts de cette arme.</p>
           </div>
         </div>
         <div class="keywords"></div>
@@ -433,7 +433,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               <span class="ab-tag">PSYCHIQUE</span>
             </div>
             <div class="ab-sum">empoisonne ou inflige des dégâts</div>
-            <p>Choisissez un agent ennemi visible de cet agent et à 7" de lui, ou un agent ennemi qui est une cible éligible pour cet agent. L'agent ennemi gagne un de vos pions de Poison (s'il n'en a pas déjà un). S'il en a déjà un, infligez 3 dégâts à cet agent ennemi à la place. Un agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi.</p>
+            <p>Choisissez un agent ennemi visible et à 7" de cet agent, ou un agent ennemi qui est une cible éligible pour cet agent. L'agent ennemi gagne un de vos pions de Poison (s'il n'en a pas déjà un). S'il en a déjà un, infligez 3 dégâts à cet agent ennemi à la place. Un agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi.</p>
           </div>
           <div class="ab">
             <div class="ab-head">
@@ -442,7 +442,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               <span class="ab-tag">PSYCHIQUE</span>
             </div>
             <div class="ab-sum">soin d'un allié</div>
-            <p>Choisissez un agent ami visible de cet agent et à 3" de lui, puis jetez 2D6 : si le résultat est 7, l'agent choisi regagne 7 points de vie perdus ; sinon, l'agent choisi regagne un nombre de points de vie égal au plus haut résultat des D6. Un agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi, ou plus d'une fois par tournant.</p>
+            <p>Choisissez un agent ami à 3" et visible de cet agent, puis jetez 2D6 : si le résultat est 7, l'agent choisi regagne 7 points de vie perdus ; sinon, l'agent choisi regagne un nombre de points de vie égal au plus haut résultat des D6. Un agent ne peut pas effectuer cette action tant qu'il est à portée de contrôle d'un agent ennemi, ou plus d'une fois par tournant.</p>
           </div>
         </div>
         <div class="keywords"></div>
@@ -485,14 +485,14 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               <span class="ab-name">Grenadier</span>
             </div>
             <div class="ab-sum">accès amélioré aux grenades</div>
-            <p>Cet agent peut utiliser des grenades buboniques et Krak. Cela ne compte pas dans les utilisations limitées que vous avez. Quand cet agent utilise une grenade bubonique ou Krak, améliorez la caractéristique de Touche de cette arme de 1 et les grenades buboniques ont la règle Toxique.</p>
+            <p>Cet agent peut utiliser des grenades buboniques et Krak (voir les équipements de faction universel). Cela ne compte pas dans les utilisations limitées que vous avez (c.-à-d. si vous avez également choisi ces grenades comme équipement pour d'autres agents). Quand cet agent utilise une grenade bubonique ou Krak, améliorez la caractéristique de Touche de cette arme de 1 et les grenades buboniques ont la règle Toxique (voir ci-contre).</p>
           </div>
           <div class="ab">
             <div class="ab-head">
               <span class="ab-name">Toxique</span>
             </div>
             <div class="ab-sum">dégâts accrus contre empoisonnés</div>
-            <p>Quand cet agent utilise cette arme contre un agent ennemi qui a un de vos pions de Poison, ajoutez 1 aux deux caractéristiques de Dégâts de cette arme.</p>
+            <p>Quand cet agent utilise cette arme contre un agent ennemi qui avait un de vos pions de Poison au début de cette action, ajoutez 1 aux deux caractéristiques de Dégâts de cette arme.</p>
           </div>
         </div>
         <div class="keywords"></div>
@@ -517,6 +517,11 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <td><span class="wn">Pistolet bolter</span><span class="rt rt-r">TIR</span></td>
+              <td>4</td><td>3+</td><td>3/4</td>
+              <td class="wr">Portée 8"</td>
+            </tr>
             <tr>
               <td><span class="wn">Fléau de Corruption</span><span class="rt rt-m">MEL</span></td>
               <td>5</td><td>3+</td><td>4/5</td>
@@ -560,6 +565,11 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               <td><span class="wn">Gerbe-peste</span><span class="rt rt-r">TIR</span></td>
               <td>5</td><td>2+</td><td>3/3</td>
               <td class="wr">Fatale, Portée 7", Saturation, Torrent 2", Poison*</td>
+            </tr>
+            <tr>
+              <td><span class="wn">Pistolet bolter</span><span class="rt rt-r">TIR</span></td>
+              <td>4</td><td>3+</td><td>3/4</td>
+              <td class="wr">Portée 8"</td>
             </tr>
             <tr>
               <td><span class="wn">Poings</span><span class="rt rt-m">MEL</span></td>
@@ -608,14 +618,14 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               <span class="ab-name">Icône de contagion</span>
             </div>
             <div class="ab-sum">Contagion gratuite en territoire adverse</div>
-            <p>Quand cet agent est dans le territoire adverse, le subterfuge stratégique Contagion vous coûte 0 PC.</p>
+            <p>Quand cet agent est sur le territoire adverse, le subterfuge stratégique Contagion vous coûte <b>0 PC</b>.</p>
           </div>
           <div class="ab">
             <div class="ab-head">
               <span class="ab-name">Porte-icône</span>
             </div>
             <div class="ab-sum">bonus de contrôle d'objectifs</div>
-            <p>Quand vous déterminez le contrôle d'un marqueur, traitez la LPA de cet agent comme supérieure de 1. Notez qu'il ne s'agit pas d'une modification de sa LPA, d'autres modifications peuvent donc se cumuler avec cette règle.</p>
+            <p>Quand vous déterminez le contrôle d'un marqueur, considérez la LPA de cet agent comme <b>supérieure de 1</b>. Notez qu'il ne s'agit pas d'une modification à sa caractéristique de LPA, d'autres modifications peuvent donc se cumuler avec cette règle.</p>
           </div>
         </div>
         <div class="keywords"></div>
@@ -665,7 +675,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
               <span class="ab-name">Toxique</span>
             </div>
             <div class="ab-sum">dégâts accrus contre empoisonnés</div>
-            <p>Quand cet agent utilise cette arme contre un agent ennemi qui a un de vos pions de Poison, ajoutez 1 aux deux caractéristiques de Dégâts de cette arme.</p>
+            <p>Quand cet agent utilise cette arme contre un agent ennemi qui avait un de vos pions de Poison au début de cette action, ajoutez 1 aux deux caractéristiques de Dégâts de cette arme.</p>
           </div>
         </div>
         <div class="keywords"></div>
@@ -681,22 +691,26 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
       <div class="eq">
         <div class="eq-name">Cloches de la Peste</div>
         <div class="eq-sum">ignore les malus d'estropié</div>
-        <p>Vous pouvez ignorer les modifications aux caractéristiques des agents MARINE DE LA PESTE amis dues au fait d'être estropiés (y compris les caractéristiques de leurs armes).</p>
+        <p>Vous pouvez ignorer toute modification aux caractéristiques des agents MARINES DE LA PESTE amis, y compris de leurs armes, dues au fait qu'ils sont estropiés.</p>
       </div>
       <div class="eq">
         <div class="eq-name">Grenades buboniques</div>
         <div class="eq-sum">grenade empoisonnée à déflagration</div>
-        <p>Les agents MARINE DE LA PESTE amis ont l'arme de tir suivante (vous ne pouvez pas choisir de l'utiliser plus de deux fois au cours de la bataille) : <b>Grenade bubonique</b> | A 4 | CT 4+ | D 2/4 | Déflagration 2", Fatale, Portée 6", Saturation, Poison*</p>
+        <p>Les agents MARINES DE LA PESTE amis ont l'arme de tir suivante (vous ne pouvez pas choisir de l'utiliser plus de deux fois au cours de la bataille) : <b>Grenades buboniques</b> | A 4 | T 4+ | D 2/4 | Portée 6", Déflagration 2", Saturation, Fatale, Poison*</p>
       </div>
       <div class="eq">
         <div class="eq-name">Balles buboniques</div>
         <div class="eq-sum">bolters empoisonnés et fatals</div>
-        <p>Les bolters et pistolets bolters des agents MARINE DE LA PESTE amis ont les règles Poison et Fatale.</p>
+        <p>Les bolters et pistolets bolters des agents MARINES DE LA PESTE amis ont les règles <b>Poison</b> et <b>Fatale</b>.</p>
       </div>
       <div class="eq">
         <div class="eq-name">Évents pestilentiels</div>
         <div class="eq-sum">empoisonne les ennemis proches</div>
-        <p>Quand un agent ennemi qui n'a pas un de vos pions de Poison est activé à 3" d'un agent MARINE DE LA PESTE ami, jetez un D3 : sur 3, l'agent ennemi gagne un de vos pions de Poison.</p>
+        <p>Quand un agent ennemi est activé à <b>3"</b> d'un agent MARINE DE LA PESTE ami :</p>
+        <ul>
+          <li>Si cet agent ennemi n'a pas un de vos pions de Poison, jetez un D3 : sur 3, il en gagne un.</li>
+          <li>Si cet agent ennemi a un de vos pions de Poison, infligez-lui <b>D3 dégâts</b> (au lieu de 1).</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -725,7 +739,7 @@ footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; 
 </div><!-- /page -->
 
 <footer>
-  Marines de la Peste &middot; Kill Team 2024 &middot; Source&nbsp;: kt.wargamebuilder.com/fr/killteam/view/60 &middot; Règles des armes&nbsp;: Règles Abrégées de Kill Team (warhammer-community.com)
+  Marines de la Peste &middot; Kill Team &middot; Source&nbsp;: Règles d'Équipe Marines de la Peste, MAJ 28/10/2026 (warhammer-community.com/downloads/kill-team) &middot; Règles des armes&nbsp;: Règles Abrégées de Kill Team (warhammer-community.com)
 </footer>
 
 </body>
