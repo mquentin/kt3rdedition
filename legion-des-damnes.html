@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Légion des Damnés — Kill Team</title>
+  <style>
+    :root {
+      --bg:       #f4f2ee;
+      --bg2:      #ffffff;
+      --bg3:      #eeece8;
+      --border:   #d4d0cb;
+      --text:     #1c1a16;
+      --dim:      #6a6258;
+      --accent:   #2e1a5e;
+      --accent2:  #5c3a96;
+      --blue:     #1a3464;
+      --blue-bg:  #e6ecf6;
+      --blue-bdr: #9ab0d8;
+      --red:      #6e1a1a;
+      --red-bg:   #f6e6e6;
+      --red-bdr:  #d89a9a;
+      --gold:     #6a4e08;
+      --gold-bg:  #fdf4dc;
+      --gold-bdr: #c8a020;
+      --melee:    #7a2020;
+      --ranged:   #1a3a6a;
+      --green:    #1a4a2a;
+      --green-bg: #e6f4ea;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 3px solid var(--accent2);
+    }
+    header h1 { font-size: 22px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; line-height: 1; }
+    .header-sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #aba3bf; margin-top: 2px; }
+    .header-tags { margin-left: auto; display: flex; gap: 5px; flex-wrap: wrap; }
+    .tag { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; background: rgba(255,255,255,0.1); color: #fff; padding: 2px 7px; border: 1px solid rgba(255,255,255,0.2); }
+
+    /* ── PAGE ── */
+    .page { max-width: 1400px; margin: 0 auto; padding: 14px 14px 40px; }
+
+    /* ── SECTION TITLE ── */
+    .sec-title {
+      font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); border-bottom: 2px solid var(--accent);
+      padding-bottom: 3px; margin-bottom: 8px;
+    }
+    .section { margin-bottom: 14px; }
+
+    /* ── TOP ROW: Composition + Faction Rules ── */
+    .top-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 750px) { .top-row { grid-template-columns: 1fr; } }
+
+    .box { background: var(--bg2); border: 1px solid var(--border); }
+    .box-title {
+      font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--dim); background: var(--bg3); border-bottom: 1px solid var(--border);
+      padding: 5px 10px;
+    }
+    .box-body { padding: 9px 10px; font-size: 11.5px; line-height: 1.55; }
+    .box-body b { color: var(--accent); }
+
+    .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+    .rule-cell { background: var(--bg2); padding: 9px 10px; }
+    .rule-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .rule-cell p { font-size: 11px; color: var(--text); line-height: 1.5; padding-left: 10px; }
+
+    /* ── PLOYS ── */
+    .ploys-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 700px) { .ploys-row { grid-template-columns: 1fr; } }
+
+    .ploy-group { }
+    .ploy-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+
+    .ploy-item { background: var(--bg2); display: grid; grid-template-columns: 44px 1fr; }
+    .ploy-item.strat .ploy-pip { background: var(--blue-bg); border-right: 3px solid var(--blue); }
+    .ploy-item.fight .ploy-pip { background: var(--red-bg);  border-right: 3px solid var(--red); }
+
+    .ploy-pip {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 6px 4px;
+    }
+    .pip-cost { font-size: 13px; font-weight: 900; line-height: 1; }
+    .ploy-item.strat .pip-cost { color: var(--blue); }
+    .ploy-item.fight .pip-cost { color: var(--red); }
+    .pip-label { font-size: 7px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); margin-top: 1px; }
+
+    .ploy-text { padding: 6px 9px; }
+    .ploy-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text); margin-bottom: 1px; }
+    /* Editorial 4-5 word summary — the ONLY non-verbatim text on the sheet */
+    .ploy-sum { font-size: 8.5px; font-style: italic; letter-spacing: 0.3px; margin-bottom: 3px; }
+    .ploy-item.strat .ploy-sum { color: var(--blue); }
+    .ploy-item.fight .ploy-sum { color: var(--red); }
+    /* Summary tags for faction rules / abilities / equipment (editorial, non-verbatim) */
+    .rule-sum { font-size: 9px; font-style: italic; color: var(--accent2); margin: 0 0 3px; }
+    .ab-sum { font-size: 9px; font-style: italic; color: var(--accent2); margin: 0 0 2px; }
+    .eq-sum { font-size: 9px; font-style: italic; color: var(--gold); margin: 0 0 3px; }
+    .ploy-text p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; }
+    .ploy-text p b { color: var(--text); }
+
+    .ploy-group-title {
+      font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      padding: 5px 8px; border-bottom: 1px solid var(--border);
+    }
+    .strat-title { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-bdr); }
+    .fight-title { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-bdr); }
+
+    /* ── OPERATIVES ── */
+    .ops-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; }
+
+    .op { background: var(--bg2); border: 1px solid var(--border); }
+    .op.leader { border-color: var(--gold-bdr); }
+
+    .op-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 5px 9px; background: var(--bg3); border-bottom: 1px solid var(--border);
+    }
+    .op.leader .op-head { background: var(--gold-bg); border-bottom-color: var(--gold-bdr); }
+
+    .op-name { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+    .op.leader .op-name { color: var(--gold); }
+
+    .op-meta { display: flex; gap: 6px; align-items: center; }
+    .leader-badge {
+      font-size: 8px; letter-spacing: 1px; text-transform: uppercase;
+      background: var(--gold-bg); color: var(--gold);
+      padding: 1px 5px; border: 1px solid var(--gold-bdr);
+    }
+
+    .stat-bar { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); border-bottom: 1px solid var(--border); }
+    .sc { background: var(--bg2); text-align: center; padding: 4px 2px; }
+    .sl { font-size: 7.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); display: block; }
+    .sv { font-size: 14px; font-weight: 800; color: var(--accent); display: block; line-height: 1.1; }
+
+    /* Weapons */
+    table.wt { width: 100%; border-collapse: collapse; font-size: 10.5px; border-bottom: 1px solid var(--border); }
+    table.wt th {
+      font-size: 8px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim);
+      font-weight: 600; text-align: left; padding: 3px 7px 2px;
+      background: var(--bg3); border-bottom: 1px solid var(--border);
+    }
+    table.wt th:not(:first-child) { text-align: center; }
+    table.wt td { padding: 3px 7px; border-bottom: 1px solid #edeae5; vertical-align: top; }
+    table.wt tr:last-child td { border-bottom: none; }
+    table.wt td:not(:first-child) { text-align: center; }
+
+    .wn { font-weight: 600; }
+    .wr { font-size: 10px; color: var(--dim); font-style: italic; }
+    .rt { display: inline-block; font-size: 7.5px; font-weight: 700; padding: 0 3px; margin-left: 3px; vertical-align: middle; }
+    .rt-r { color: var(--ranged); background: var(--blue-bg); }
+    .rt-m { color: var(--melee); background: var(--red-bg); }
+
+    /* Abilities */
+    .abilities { padding: 7px 9px; display: flex; flex-direction: column; gap: 5px; }
+    .ab { }
+    .ab-head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px; }
+    .ab-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent2); }
+    .ab-cost {
+      font-size: 8px; font-weight: 700; background: #ede6f7; color: var(--accent);
+      padding: 0 5px; border: 1px solid var(--accent2); white-space: nowrap;
+    }
+    .ab-tag {
+      font-size: 8px; font-weight: 700; background: var(--green-bg); color: var(--green);
+      padding: 0 5px; border: 1px solid #7ab890; white-space: nowrap;
+    }
+    .ab p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; }
+    .ab p b { color: var(--text); }
+    .ab ul { margin: 3px 0 0 10px; padding-left: 12px; }
+    .ab ul li { font-size: 11px; color: var(--dim); line-height: 1.5; }
+
+    /* Keywords */
+    .keywords { display: none; }
+
+    /* ── EQUIPMENT ── */
+    .equip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; background: var(--border); }
+    .eq { background: var(--bg2); padding: 9px 10px; border-top: 3px solid var(--gold-bdr); }
+    .eq-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .eq p { font-size: 11px; color: var(--dim); line-height: 1.5; padding-left: 10px; }
+    .eq p b { color: var(--text); }
+
+    /* ── WEAPON RULES GLOSSARY ── */
+    .wr-glossary { column-count: 3; column-gap: 14px; }
+    .wr-def { break-inside: avoid; margin-bottom: 5px; font-size: 10.5px; color: var(--dim); line-height: 1.4; }
+    .wr-def b { color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    footer { text-align: center; padding: 12px; color: var(--dim); font-size: 10px; border-top: 1px solid var(--border); letter-spacing: 1px; }
+
+    /* ── PRINT ── */
+    @page { size: landscape; margin: 0; }
+
+
+    /* ── PYROMORTIS LEVELS ── */
+    .pyro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); }
+    .pyro-cell { background: var(--bg2); padding: 9px 10px; border-top: 3px solid var(--accent2); }
+    .pyro-lvl { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .pyro-cell p { font-size: 11px; color: var(--dim); line-height: 1.45; padding-left: 10px; }
+    .pyro-cell p b { color: var(--text); }
+    .pyro-cell ul { margin: 3px 0 0 10px; padding-left: 12px; }
+    .pyro-cell li { font-size: 11px; color: var(--dim); line-height: 1.45; }
+
+    @media print {
+      /* Preserve all colours and backgrounds */
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+      body { font-size: 6.5px; background: #fff; line-height: 1.0; padding: 10mm; }
+
+      /* Single-line header */
+      header { padding: 2px 8px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--accent2); }
+      header h1 { font-size: 11.0px; }
+      .header-sub { font-size: 6.5px; margin-top: 0; }
+      .tag { font-size: 6.0px; padding: 1px 3px; }
+
+      .page { padding: 3px 0 0; max-width: 100%; }
+      .section { margin-bottom: 2px; }
+
+      /* Info band: composition | rules | strat ploys | fight ploys → 4 horizontal columns */
+      .info-band { display: grid; grid-template-columns: 1fr 2.2fr 1.6fr 1.6fr; gap: 3px; margin-bottom: 3px; align-items: start; }
+      .top-row, .ploys-section, .ploys-row { display: contents; }
+
+      /* Composition + faction rules */
+      .box-title { padding: 1px 5px; font-size: 5.8px; }
+      .box-body { padding: 2px 5px; font-size: 5.8px; line-height: 1.0; }
+      .rule-cell { padding: 1px 5px; }
+      .rule-name { font-size: 6.0px; margin-bottom: 1px; }
+      .rule-cell p { font-size: 5.8px; line-height: 1.0; padding-left: 5px; }
+      .sec-title { font-size: 6.0px; margin-bottom: 1px; padding-bottom: 1px; }
+      .rules-grid { grid-template-columns: 1fr 1fr; }
+
+      /* Ploys: each group is its own column — group titles hidden (pip colour distinguishes) */
+      .ploy-group-title { display: none; }
+      .ploy-list { display: flex; flex-direction: column; gap: 1px; }
+      .ploy-item { grid-template-columns: 28px 1fr; }
+      .ploy-pip { padding: 3px 2px; }
+      .pip-cost { font-size: 9.0px; }
+      .pip-label { font-size: 6.0px; }
+      .ploy-text { padding: 1px 4px; }
+      .ploy-name { font-size: 6.0px; margin-bottom: 0; }
+      .ploy-sum { font-size: 5.3px; margin-bottom: 0.5px; }
+      .rule-sum { font-size: 5.3px; margin-bottom: 0.5px; }
+      .ab-sum { font-size: 5.3px; margin-bottom: 0.3px; }
+      .eq-sum { font-size: 5.3px; margin-bottom: 0.3px; }
+      .ploy-text p { font-size: 5.4px; line-height: 1.0; padding-left: 4px; }
+
+      /* Operatives: 4 columns, weapon thead hidden (A/T/D/Règles is self-evident) */
+      .ops-grid { grid-template-columns: repeat(4, 1fr); gap: 2px; }
+      .op-head { padding: 2px 4px; }
+      .op-name { font-size: 6.2px; }
+      .leader-badge { font-size: 5.3px; padding: 0 2px; }
+      .sl { font-size: 5.3px; }
+      .sv { font-size: 7.5px; }
+      .sc { padding: 1px 2px; }
+      table.wt { font-size: 5.8px; }
+      table.wt thead { display: none; }
+      table.wt td { padding: 1px 3px; }
+      .wr { font-size: 5.5px; }
+      .rt { font-size: 5.3px; padding: 0 2px; }
+      .abilities { padding: 1px 4px; gap: 0.5px; }
+      .ab-head { margin-bottom: 1px; }
+      .ab-name { font-size: 6.0px; }
+      .ab p { font-size: 5.4px; line-height: 1.0; padding-left: 4px; }
+      .ab ul { margin-left: 4px; }
+      .ab ul li { font-size: 5.4px; line-height: 1.0; }
+      .ab-cost, .ab-tag { font-size: 5.3px; padding: 0 2px; }
+
+      /* Equipment: 4 columns */
+      .equip-grid { grid-template-columns: repeat(4, 1fr); }
+      .eq { padding: 1px 4px; border-top-width: 2px; }
+      .eq-name { font-size: 6.0px; margin-bottom: 1px; }
+      .eq p { font-size: 5.4px; line-height: 1.0; }
+
+      .weapon-rules { margin-bottom: 1px; }
+      .wr-glossary { column-count: 5; column-gap: 5px; }
+      .wr-def { font-size: 4.8px; line-height: 1.0; margin-bottom: 1px; }
+
+
+      /* Pyromortis levels: 4 compact columns */
+      .pyro-cell { padding: 1px 4px; border-top-width: 2px; }
+      .pyro-lvl { font-size: 6.0px; margin-bottom: 1px; }
+      .pyro-cell p, .pyro-cell li { font-size: 5.4px; line-height: 1.0; }
+      .pyro-cell { break-inside: avoid; }
+      footer { padding: 2px; font-size: 6.5px; }
+
+      /* Prevent cards splitting across pages if content overflows */
+      .op { break-inside: avoid; }
+      .ploy-item { break-inside: avoid; }
+      .eq { break-inside: avoid; }
+      .rule-cell { break-inside: avoid; }
+      .wr-def { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>La Légion des Damnés</h1>
+    <div class="header-sub">Kill Team · Recherche &amp; destruction / Sécurité</div>
+  </div>
+  <div class="header-tags">
+    <span class="tag">Légion des Damnés</span>
+    <span class="tag">Imperium</span>
+    <span class="tag">Adeptus Astartes</span>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- Info band: Composition + Faction Rules + Ploys in one row (print: 4 columns) -->
+  <div class="info-band">
+  <div class="top-row">
+
+    <div class="box">
+      <div class="box-title">Composition</div>
+      <div class="box-body">
+        <b>1 Sergent</b> (chef) avec une des options suivantes : pistolet bolter ; lame flamboyante — ou pistolet à plasma ; épée tronçonneuse.<br>
+        <b>7 agents</b> de la LÉGION DES DAMNÉS choisis parmi :<br>
+        Tireur · Doyen · Incinérateur · Spectral<br><br>
+        Hormis les agents <b>Spectraux</b>, votre kill team ne peut inclure chacun des agents de cette liste qu'une seule fois.
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Règles de Faction</div>
+      <div class="rules-grid">
+        <div class="rule-cell">
+          <div class="rule-name">Apparition Inespérée</div>
+          <div class="rule-sum">arrivée en réserve échelonnée</div>
+          <p>Quand vous placez une kill team de la LÉGION DES DAMNÉS avant la bataille, un agent SERGENT de la LÉGION DES DAMNÉS ami et un autre agent de la LÉGION DES DAMNÉS ami doivent être placés normalement. Tous les autres agents de la LÉGION DES DAMNÉS amis doivent être placés en réserve : mettez-les de côté plutôt que sur la killzone.<br>
+          En tant que MANŒUVRE STRATÉGIQUE au premier, deuxième et troisième tournants, placez deux de vos marqueurs de Manifestation entièrement dans votre portée de manifestation. Votre portée de manifestation est mesurée à l'horizontale depuis votre zone d'insertion, elle est égale en pouces à deux fois le numéro de tournant.<br>
+          À la phase d'Affrontement, les agents de la LÉGION DES DAMNÉS amis en réserve sont activés normalement, mais ils ne peuvent pas l'être avant des agents amis sur la killzone. Quand vous activez un tel agent en réserve, il se matérialise. Pour ce faire, placez-le sur la killzone, à un endroit où il peut être placé en respectant les points suivants (il n'est dès lors plus en réserve) : entièrement à votre portée de manifestation et contestant un de vos marqueurs de Manifestation, ou entièrement sur votre zone d'insertion ; s'il est placé en dehors de votre zone d'insertion ou à portée de contrôle d'un agent ennemi, donnez-lui un ordre d'Engagement, sinon donnez-lui un ordre de votre choix.<br>
+          L'agent compte comme effectuant l'action de Repositionnement (dépensez normalement le PA). Ensuite, retirez un de vos marqueurs de Manifestation (ce doit être celui qui est à portée de contrôle de cet agent, sauf si ce dernier a été placé entièrement sur votre zone d'insertion), puis poursuivez normalement son activation.<br>
+          Vous ne pouvez pas placer plus de deux agents par tournant grâce à cette règle, et une fois que c'est fait, rendez indisponibles tous les autres agents de la LÉGION DES DAMNÉS amis en réserve.</p>
+        </div>
+        <div class="rule-cell">
+          <div class="rule-name">Pyromortis</div>
+          <div class="rule-sum">puissance croissante par tournant</div>
+          <p>Chaque agent de la LÉGION DES DAMNÉS ami a un niveau PYROMORTIS. Ce niveau est égal au numéro de tournant (jusqu'à un maximum de <b>4</b>). Chaque agent de la LÉGION DES DAMNÉS ami suit des règles additionnelles en fonction de son niveau PYROMORTIS. Elles se cumulent, donc si un agent ami a un niveau PYROMORTIS de 3, il suit aussi les règles de niveaux 1 et 2. Le niveau PYROMORTIS d'un agent de la LÉGION DES DAMNÉS ami ne peut pas être supérieur à 4, et peut-être au maximum supérieur de 1 par rapport au numéro de tournant. <i>(Règles additionnelles : voir « Niveaux Pyromortis » ci-dessous.)</i></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Ploys -->
+  <div class="section ploys-section">
+    <div class="ploys-row">
+
+      <div class="ploy-group">
+        <div class="ploy-group-title strat-title">Subterfuges Stratégiques</div>
+        <div class="ploy-list">
+
+          <div class="ploy-item strat">
+            <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
+            <div class="ploy-text">
+              <div class="ploy-name">Bolts Damnation</div>
+              <div class="ploy-sum">bolters létaux selon Pyromortis</div>
+              <p>Quand un agent de la LÉGION DES DAMNÉS ami tire avec un pistolet bolter ou un bolter, si son niveau PYROMORTIS est supérieur ou égal à la caractéristique de LPA de la cible, les armes de cet agent ami ont la règle <b>Létale 5+</b>.</p>
+            </div>
+          </div>
+
+          <div class="ploy-item strat">
+            <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
+            <div class="ploy-text">
+              <div class="ploy-name">Malveillance Brûlante</div>
+              <div class="ploy-sum">points de relance d'attaque</div>
+              <p>Vous gagnez un nombre de points de Malveillance égal au numéro de tournant (jusqu'à un maximum de <b>4</b>). Quand un agent de la LÉGION DES DAMNÉS ami tire sur ou combat contre un agent ennemi, après avoir jeté vos dés d'attaque, mais avant les relances, si le nombre de vos réussites est inférieur au niveau PYROMORTIS de cet agent ami, vous pouvez dépenser un de vos points de Malveillance pour relancer un de vos dés d'attaque. À la fin du tournant, défaussez vos points de Malveillance.</p>
+            </div>
+          </div>
+
+          <div class="ploy-item strat">
+            <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
+            <div class="ploy-text">
+              <div class="ploy-name">Revenants Immortels</div>
+              <div class="ploy-sum">soin selon le Pyromortis</div>
+              <p>Un agent de la LÉGION DES DAMNÉS ami peut récupérer immédiatement jusqu'à <b>x PV perdus</b>. X est le niveau PYROMORTIS de cet agent.</p>
+            </div>
+          </div>
+
+          <div class="ploy-item strat">
+            <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
+            <div class="ploy-text">
+              <div class="ploy-name">Puissance Surnaturelle</div>
+              <div class="ploy-sum">attaque de mêlée supplémentaire</div>
+              <p>Quand un agent de la LÉGION DES DAMNÉS ami combat, ajoutez <b>1 à la caractéristique d'Attaques</b> de ses armes de mêlée (jusqu'à un maximum de 5).</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="ploy-group">
+        <div class="ploy-group-title fight-title">Subterfuges d'Affrontement</div>
+        <div class="ploy-list">
+
+          <div class="ploy-item fight">
+            <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
+            <div class="ploy-text">
+              <div class="ploy-name">Instiller la Peur</div>
+              <div class="ploy-sum">réduit la LPA ennemie</div>
+              <p>Utilisez ce subterfuge d'affrontement quand un agent de la LÉGION DES DAMNÉS ami neutralise un agent ennemi. Choisissez 1 autre agent ennemi visible de et à <b>3"</b> de cet agent ennemi neutralisé (ou vice versa). Soustrayez <b>1 à la caractéristique de LPA</b> de l'agent ennemi choisi jusqu'à la fin de sa prochaine activation.</p>
+            </div>
+          </div>
+
+          <div class="ploy-item fight">
+            <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
+            <div class="ploy-text">
+              <div class="ploy-name">Martyrs Éternels</div>
+              <div class="ploy-sum">dégâts de zone sacrificiels</div>
+              <p>Utilisez ce subterfuge d'affrontement à la fin de l'activation d'un agent de la LÉGION DES DAMNÉS ami s'il a un ordre d'Engagement et s'il n'a pas raté un test de dématérialisation (voir règle de faction Pyromortis, faites en premier ce test le cas échéant). Infligez <b>D3 dégâts PSYCHIQUE</b> à cet agent ami et à chaque agent ennemi à <b>2"</b> et visible de lui (faites un jet séparé pour chacun).</p>
+            </div>
+          </div>
+
+          <div class="ploy-item fight">
+            <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
+            <div class="ploy-text">
+              <div class="ploy-name">Formes Spectrales</div>
+              <div class="ploy-sum">traverse les décors</div>
+              <p>Utilisez ce subterfuge d'affrontement pendant l'activation d'un agent de la LÉGION DES DAMNÉS ami, quand il effectue une action qui le fait se déplacer. Jusqu'à la fin de cette action, soustrayez <b>2"</b> à sa caractéristique de Mouvement, et cet agent peut se déplacer à travers les éléments de terrain comme s'ils n'existaient pas, mais il doit finir ce mouvement à un endroit où il peut être placé.</p>
+            </div>
+          </div>
+
+          <div class="ploy-item fight">
+            <div class="ploy-pip"><span class="pip-cost">1</span><span class="pip-label">PC</span></div>
+            <div class="ploy-text">
+              <div class="ploy-name">La Colère de l'Empereur</div>
+              <div class="ploy-sum">relances sur votre territoire</div>
+              <p>Utilisez ce subterfuge d'affrontement après avoir jeté vos dés d'attaque pour un agent de la LÉGION DES DAMNÉS ami, s'il tire sur, combat ou riposte contre un agent ennemi sur votre territoire. Les armes de cet agent ami ont la règle <b>Inexorable</b> jusqu'à la fin de cette séquence ; si c'est une activation durant laquelle cet agent ami s'est matérialisé, ses armes ont la règle <b>Implacable</b> jusqu'à la fin de cette séquence à la place.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div><!-- end info-band -->
+
+  <!-- Operatives -->
+  <div class="section">
+    <div class="ops-grid">
+
+      <!-- SERGENT -->
+      <div class="op leader">
+        <div class="op-head">
+          <span class="op-name">Sergent Légionnaire</span>
+          <div class="op-meta"><span class="leader-badge">Chef</span></div>
+        </div>
+        <div class="stat-bar">
+          <div class="sc"><span class="sl">LPA</span><span class="sv">2</span></div>
+          <div class="sc"><span class="sl">M</span><span class="sv">6"</span></div>
+          <div class="sc"><span class="sl">SVG</span><span class="sv">3+</span></div>
+          <div class="sc"><span class="sl">PV</span><span class="sv">13</span></div>
+        </div>
+        <table class="wt">
+          <thead><tr><th>Arme</th><th>A</th><th>T</th><th>D/DC</th><th>Règles</th></tr></thead>
+          <tbody>
+            <tr><td class="wn">Pistolet bolter<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>3/4</td><td class="wr">Portée 8"</td></tr>
+            <tr><td class="wn">Pistolet à plasma (standard)<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>3/5</td><td class="wr">Portée 8", Perforante 1</td></tr>
+            <tr><td class="wn">Pistolet à plasma (surcharge)<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>4/5</td><td class="wr">Portée 8", Surchauffe, Létale 5+, Perforante 1</td></tr>
+            <tr><td class="wn">Lame Flamboyante<span class="rt rt-m">MEL</span></td><td>5</td><td>3+</td><td>4/6</td><td class="wr">Létale 5+</td></tr>
+            <tr><td class="wn">Épée tronçonneuse<span class="rt rt-m">MEL</span></td><td>5</td><td>3+</td><td>4/5</td><td class="wr">—</td></tr>
+          </tbody>
+        </table>
+        <div class="abilities">
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Emprise sur la Réalité</span></div>
+            <div class="ab-sum">Pyromortis accru, change d'ordre</div>
+            <p>Augmentez de <b>1</b> le niveau PYROMORTIS de cet agent. Quand cet agent contre-attaque, vous pouvez d'abord changer son ordre.</p>
+          </div>
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Halo de Fer</span></div>
+            <div class="ab-sum">ignore des dégâts une fois</div>
+            <p>Une fois par bataille, quand un dé d'attaque inflige des dégâts Normaux à cet agent, vous pouvez ignorer ces dégâts infligés.</p>
+          </div>
+        </div>
+        <div class="keywords">LÉGION DES DAMNÉS · IMPERIUM · ADEPTUS ASTARTES · LEADER · SERGENT</div>
+      </div>
+
+      <!-- DOYEN -->
+      <div class="op">
+        <div class="op-head">
+          <span class="op-name">Légionnaire Doyen</span>
+        </div>
+        <div class="stat-bar">
+          <div class="sc"><span class="sl">LPA</span><span class="sv">2</span></div>
+          <div class="sc"><span class="sl">M</span><span class="sv">6"</span></div>
+          <div class="sc"><span class="sl">SVG</span><span class="sv">3+</span></div>
+          <div class="sc"><span class="sl">PV</span><span class="sv">12</span></div>
+        </div>
+        <table class="wt">
+          <thead><tr><th>Arme</th><th>A</th><th>T</th><th>D/DC</th><th>Règles</th></tr></thead>
+          <tbody>
+            <tr><td class="wn">Bolter<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>3/4</td><td class="wr">—</td></tr>
+            <tr><td class="wn">Armes spectrales<span class="rt rt-m">MEL</span></td><td>4</td><td>3+</td><td>3/4</td><td class="wr">Brutale</td></tr>
+          </tbody>
+        </table>
+        <div class="abilities">
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Vexilla Mortis</span></div>
+            <div class="ab-sum">augmente le Pyromortis allié</div>
+            <p>Une fois par tournant, quand un agent de la LÉGION DES DAMNÉS ami visible de cet agent et à <b>6"</b> de lui est soit activé, soit se matérialise, vous pouvez utiliser cette règle. Dans ce cas, jusqu'à la fin du tournant, améliorez de <b>1</b> le niveau PYROMORTIS de l'agent ami activé ou qui se matérialise.</p>
+          </div>
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Porte-icône</span></div>
+            <div class="ab-sum">bonus de contrôle d'objectifs</div>
+            <p>Quand vous déterminez le contrôle d'un marqueur, traitez la LPA de cet agent comme <b>supérieure de 1</b>. Notez qu'il ne s'agit pas d'une modification de sa LPA, d'autres modifications peuvent donc se cumuler avec cette règle.</p>
+          </div>
+        </div>
+        <div class="keywords">LÉGION DES DAMNÉS · IMPERIUM · ADEPTUS ASTARTES · DOYEN</div>
+      </div>
+
+      <!-- INCINÉRATEUR -->
+      <div class="op">
+        <div class="op-head">
+          <span class="op-name">Légionnaire Incinérateur</span>
+        </div>
+        <div class="stat-bar">
+          <div class="sc"><span class="sl">LPA</span><span class="sv">2</span></div>
+          <div class="sc"><span class="sl">M</span><span class="sv">6"</span></div>
+          <div class="sc"><span class="sl">SVG</span><span class="sv">3+</span></div>
+          <div class="sc"><span class="sl">PV</span><span class="sv">12</span></div>
+        </div>
+        <table class="wt">
+          <thead><tr><th>Arme</th><th>A</th><th>T</th><th>D/DC</th><th>Règles</th></tr></thead>
+          <tbody>
+            <tr><td class="wn">Pistolet bolter<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>3/4</td><td class="wr">Portée 8"</td></tr>
+            <tr><td class="wn">Lance-flammes lourd (standard)<span class="rt rt-r">TIR</span></td><td>5</td><td>2+</td><td>3/3</td><td class="wr">Portée 8", Lourde (Repositionnement seulement), Saturation, Torrent 2"</td></tr>
+            <tr><td class="wn">Lance-flammes lourd (déluge)<span class="rt rt-r">TIR</span></td><td>4</td><td>2+</td><td>3/3</td><td class="wr">Portée 4", Lourde (Repositionnement seulement), Saturation, Traqueuse Légère, Torrent 0"*</td></tr>
+            <tr><td class="wn">Armes spectrales<span class="rt rt-m">MEL</span></td><td>4</td><td>3+</td><td>3/4</td><td class="wr">Brutale</td></tr>
+          </tbody>
+        </table>
+        <div class="abilities">
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">*Torrent 0"</span></div>
+            <div class="ab-sum">pas de cible secondaire</div>
+            <p>Notez que Torrent 0" signifie que vous ne pouvez pas choisir de cible secondaire, mais que cette arme bénéficie de la règle Torrent pour toutes les autres règles, par exemple la règle Bastion Exigu (voir Killzone : Volkus, Livre de Base de Kill Team).</p>
+          </div>
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Avant-garde Brûlante</span></div>
+            <div class="ab-sum">ignore Lourde en se matérialisant</div>
+            <p>Quand cet agent se matérialise, ignorez la règle <b>Lourde</b> des armes de sa carte technique jusqu'à la fin de l'activation.</p>
+          </div>
+        </div>
+        <div class="keywords">LÉGION DES DAMNÉS · IMPERIUM · ADEPTUS ASTARTES · INCINÉRATEUR</div>
+      </div>
+
+      <!-- TIREUR -->
+      <div class="op">
+        <div class="op-head">
+          <span class="op-name">Légionnaire Tireur</span>
+        </div>
+        <div class="stat-bar">
+          <div class="sc"><span class="sl">LPA</span><span class="sv">2</span></div>
+          <div class="sc"><span class="sl">M</span><span class="sv">6"</span></div>
+          <div class="sc"><span class="sl">SVG</span><span class="sv">3+</span></div>
+          <div class="sc"><span class="sl">PV</span><span class="sv">12</span></div>
+        </div>
+        <table class="wt">
+          <thead><tr><th>Arme</th><th>A</th><th>T</th><th>D/DC</th><th>Règles</th></tr></thead>
+          <tbody>
+            <tr><td class="wn">Pistolet bolter<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>3/4</td><td class="wr">Portée 8"</td></tr>
+            <tr><td class="wn">Fuseur<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>6/3</td><td class="wr">Portée 6", Dévastatrice 4, Perforante 2</td></tr>
+            <tr><td class="wn">Fusil à plasma (standard)<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>4/6</td><td class="wr">Perforante 1</td></tr>
+            <tr><td class="wn">Fusil à plasma (surcharge)<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>5/6</td><td class="wr">Surchauffe, Létale 5+, Perforante 1</td></tr>
+            <tr><td class="wn">Armes spectrales<span class="rt rt-m">MEL</span></td><td>4</td><td>3+</td><td>3/4</td><td class="wr">Brutale</td></tr>
+          </tbody>
+        </table>
+        <div class="keywords">LÉGION DES DAMNÉS · IMPERIUM · ADEPTUS ASTARTES · TIREUR</div>
+      </div>
+
+      <!-- SPECTRAL -->
+      <div class="op">
+        <div class="op-head">
+          <span class="op-name">Légionnaire Spectral</span>
+        </div>
+        <div class="stat-bar">
+          <div class="sc"><span class="sl">LPA</span><span class="sv">2</span></div>
+          <div class="sc"><span class="sl">M</span><span class="sv">6"</span></div>
+          <div class="sc"><span class="sl">SVG</span><span class="sv">3+</span></div>
+          <div class="sc"><span class="sl">PV</span><span class="sv">12</span></div>
+        </div>
+        <table class="wt">
+          <thead><tr><th>Arme</th><th>A</th><th>T</th><th>D/DC</th><th>Règles</th></tr></thead>
+          <tbody>
+            <tr><td class="wn">Bolter<span class="rt rt-r">TIR</span></td><td>4</td><td>3+</td><td>3/4</td><td class="wr">—</td></tr>
+            <tr><td class="wn">Armes spectrales<span class="rt rt-m">MEL</span></td><td>4</td><td>3+</td><td>3/4</td><td class="wr">Brutale</td></tr>
+          </tbody>
+        </table>
+        <div class="abilities">
+          <div class="ab">
+            <div class="ab-head"><span class="ab-name">Vengeance Ardente</span></div>
+            <div class="ab-sum">sprint ou Pyromortis bonus</div>
+            <p>Quand cet agent se matérialise, vous pouvez faire une des choses suivantes :</p>
+            <ul>
+              <li>Cet agent compte comme effectuant l'action Sprinter au lieu de l'action Repositionnement, ce qui prend le pas sur les règles normales d'Apparition Inespérée.</li>
+              <li>Améliorez de <b>1</b> le niveau PYROMORTIS de cet agent jusqu'à la fin de l'activation.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="keywords">LÉGION DES DAMNÉS · IMPERIUM · ADEPTUS ASTARTES · SPECTRAL</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Pyromortis levels (faction rule continuation) -->
+  <div class="section">
+    <div class="sec-title">Niveaux Pyromortis — Règles Additionnelles</div>
+    <div class="pyro-grid">
+      <div class="pyro-cell">
+        <div class="pyro-lvl">Niveau 1</div>
+        <div class="rule-sum">aucun bonus</div>
+        <p>Aucune.</p>
+      </div>
+      <div class="pyro-cell">
+        <div class="pyro-lvl">Niveau 2</div>
+        <div class="rule-sum">LPA 3 et contre-attaque libre</div>
+        <p>La caractéristique de LPA de cet agent devient <b>3</b> (les changements actuels et futurs sont appliqués à cette nouvelle caractéristique).<br>
+        Cet agent peut contre-attaquer quel que soit son ordre.</p>
+      </div>
+      <div class="pyro-cell">
+        <div class="pyro-lvl">Niveau 3</div>
+        <div class="rule-sum">double action Tirer ou Combattre</div>
+        <p>Pendant l'activation de cet agent, il peut effectuer deux actions Tirer ou deux actions Combattre. Si c'est deux actions Tirer, un pistolet bolter ou un bolter doit être choisi pour au moins l'une d'elles.</p>
+      </div>
+      <div class="pyro-cell">
+        <div class="pyro-lvl">Niveau 4</div>
+        <div class="rule-sum">dégâts accrus, risque d'implosion</div>
+        <p>Ajoutez <b>1</b> aux deux caractéristiques de dégâts des armes de cet agent.<br>
+        À la fin de chaque activation/contre-attaque, si cet agent a neutralisé au moins un agent, il effectue un test de dématérialisation. Pour ce faire, jetez un D3 pour chaque agent ennemi qu'il a neutralisé pendant cette activation/contre-attaque. Si au moins un dé donne <b>1</b>, résolvez les points suivants dans l'ordre :</p>
+        <ul>
+          <li>PSYCHIQUE. Infligez <b>D3 dégâts</b> à chaque agent ennemi visible de cet agent et à <b>2"</b> de lui (faites un jet séparé pour chacun).</li>
+          <li>Neutralisez cet agent.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Equipment -->
+  <div class="section">
+    <div class="sec-title">Équipement de Faction</div>
+    <div class="equip-grid">
+
+      <div class="eq">
+        <div class="eq-name">Projectiles phantasmatiques</div>
+        <div class="eq-sum">bolters saturants et dévastateurs</div>
+        <p>Une fois par tournant, quand un agent de la LÉGION DES DAMNÉS ami effectue l'action Tirer et que vous choisissez un pistolet bolter ou un bolter, vous pouvez utiliser cette règle. Dans ce cas, jusqu'à la fin de l'action, cette arme suit les règles <b>Saturation</b> et <b>1" Dévastatrice 1</b>.</p>
+      </div>
+
+      <div class="eq">
+        <div class="eq-name">Liés au Tarot de l'Empereur</div>
+        <div class="eq-sum">gagne des PC par dés</div>
+        <p>À l'étape Préparer de chaque phase de Stratégie, jetez trois D6 : si au moins deux résultats sont identiques, vous gagnez <b>1PC</b>. Ensuite, si trois résultats sont identiques, ou après avoir gagné 2PC grâce à cette règle, vous ne pouvez plus l'utiliser pour le restant de la bataille.</p>
+      </div>
+
+      <div class="eq">
+        <div class="eq-name">Sceaux d'exécration</div>
+        <div class="eq-sum">transforme des échecs en réussite</div>
+        <p>Une fois par tournant, quand un agent de la LÉGION DES DAMNÉS ami tire, combat ou riposte, si vous obtenez au moins deux échecs, vous pouvez en défausser un et en conserver un autre comme s'il s'agissait d'une réussite normale.</p>
+      </div>
+
+      <div class="eq">
+        <div class="eq-name">Flammes fantomatiques</div>
+        <div class="eq-sum">brûle les chargeurs ennemis</div>
+        <p>Une fois par tournant, quand un agent ennemi termine l'action Charger avec un agent de la LÉGION DES DAMNÉS ami à sa portée de contrôle, vous pouvez utiliser cette règle. Dans ce cas, infligez <b>D3 dégâts</b> à l'agent ennemi.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Weapon rules glossary: only rules used by this team, whether in a weapon
+       profile's Règles column or referenced in a ploy / aptitude / faction rule.
+       (Inexorable & Implacable from La Colère de l'Empereur; Saturation & Dévastatrice
+       also from Projectiles phantasmatiques; Létale 5+ from Bolts Damnation.) -->
+  <div class="section weapon-rules">
+    <div class="sec-title">Règles des Armes</div>
+    <div class="wr-glossary">
+      <p class="wr-def"><b>Brutale</b> — Votre adversaire ne peut bloquer qu'avec des réussites critiques.</p>
+      <p class="wr-def"><b>Dévastatrice x</b> — Chaque réussite critique conservée inflige immédiatement x dégâts à l'agent contre lequel cette arme est utilisée, ex : Dévastatrice 3. Si la règle indique en premier une distance (ex : 1" Dévastatrice x), infligez x dégâts à cet agent et à chaque autre agent qui est visible et à cette distance de lui. Notez que cette réussite n'est pas défaussée après cela – elle peut quand même être résolue plus tard lors de cette séquence.</p>
+      <p class="wr-def"><b>Implacable</b> — Vous pouvez relancer n'importe lesquels de vos dés d'attaque.</p>
+      <p class="wr-def"><b>Inexorable</b> — Vous pouvez relancer n'importe lesquels de vos dés d'attaque d'un résultat donné (par exemple, les résultats de 2).</p>
+      <p class="wr-def"><b>Létale x+</b> — Vos réussites dont le résultat est supérieur ou égal à x sont des réussites critiques, ex : Létal 5+.</p>
+      <p class="wr-def"><b>Lourde</b> — Un agent ne peut pas utiliser cette arme lors d'une activation ou contre-attaque où il s'est déplacé, et il ne peut pas se déplacer lors d'une activation ou contre-attaque où il a utilisé cette arme. Si la règle est Lourde (x seulement), où x est une action de mouvement, seul ce mouvement est autorisé, par exemple Lourde (Sprinter seulement). Cette règle d'arme n'empêche pas l'action Garde.</p>
+      <p class="wr-def"><b>Perforante x</b> — Le défenseur prend x dés de défense en moins, ex : Perforante 1. Si la règle est Perforante Critique x, elle ne s'applique que si vous conservez au moins une réussite critique.</p>
+      <p class="wr-def"><b>Portée x</b> — Seuls les agents à la distance x de l'agent actif peuvent être des cibles éligibles, par exemple Portée 9".</p>
+      <p class="wr-def"><b>Saturation</b> — Le défenseur ne peut pas conserver des sauvegardes de couvert.</p>
+      <p class="wr-def"><b>Surchauffe</b> — Après qu'un agent a utilisé cette arme, jetez un D6. Si le résultat est inférieur à la caractéristique de Touche de l'arme, infligez à l'agent autant de dégâts que le double du résultat du dé. Si elle est utilisée plusieurs fois en une seule action (comme une arme à Déflagration), vous ne jetez qu'un seul D6.</p>
+      <p class="wr-def"><b>Torrent x</b> — Choisissez normalement une cible éligible en tant que cible principale, puis choisissez n'importe quel nombre d'autres cibles éligibles à x de la première en tant que cibles secondaires, mais hors de portée de contrôle de tout agent ami, ex : Torrent 2". Tirez avec cette arme contre toutes ces cibles, dans l'ordre de votre choix (résolvez chaque séquence séparément).</p>
+      <p class="wr-def"><b>Traqueuse</b> — Quand vous choisissez une cible éligible, les agents ne peuvent pas utiliser le terrain comme couvert. Si la règle est Traqueuse Légère, les agents ne peuvent pas utiliser le terrain Léger comme couvert. Même si cela permet de cibler ces agents (à condition qu'ils soient visibles), cela ne leur retire pas leur sauvegarde de couvert (s'ils en ont une).</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>La Légion des Damnés · Kill Team · Source : Règles d'Équipe La Légion des Damnés, MAJ 09/12/2026 (warhammer-community.com/downloads/kill-team) · Règles des armes : Règles Abrégées de Kill Team (warhammer-community.com)</footer>
+
+</body>
+</html>
